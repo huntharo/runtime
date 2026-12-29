@@ -4,9 +4,28 @@ Start in `threadpool-study/websvc`. The [web report](../../REPORT-web.md) explai
 
 ## Offline
 
-Run `python3 aws/web_tables.py ../results/web-round2/{x2,a2,x3,a3}` to regenerate the per-pair tables and CSV files. Run `python3 aws/compare.py ../results/web-round2` for the seven-way common sample. Run `python3 aws/charts.py ../results/web-round2` with Matplotlib for the figures. Use `python3 aws/report.py ../results/web-round2/x2/results-file.jsonl` to see pass-by-pass warm-up and individual fixed-rate windows. Each result directory corresponds to a distinct pair. Keep them separate when aggregating.
+Each result directory corresponds to a distinct pair. Keep them separate when aggregating. From `threadpool-study/websvc`, use Python 3.10 or later. Only the chart command needs Matplotlib.
+
+```sh
+results=../results/web-round2
+python3 aws/test_analysis.py
+python3 aws/web_tables.py "$results"/{x2,a2,x3,a3,x4,a4,x5,a5,x6,a6}
+python3 aws/overview.py "$results"
+python3 aws/tails.py "$results"
+python3 aws/thresholds.py "$results"
+python3 aws/compare.py "$results"
+python3 aws/compare.py "$results" x4 a4
+python3 aws/compare.py "$results" x5 a5
+python3 aws/controls.py "$results"
+python3 aws/sensitivity.py "$results"
+python3 aws/charts.py "$results"
+```
+
+The overview checks public digests and counts. The comparisons use seven variants in the primary test and five in each of the two validation tests. The sensitivity results show all observations, including flagged settings. Use `python3 aws/report.py ../results/web-round2/x2/results-file.jsonl` to see pass-by-pass warm-up and individual fixed-rate windows.
 
 On the original controller, `python3 aws/audit_traces.py local-state/x2 smoke netsmoke file net` replays the private CT01 data using NumPy. Add any extra session names as arguments. It checks file and plan digests, arrival times, outcome counts, in-window throughput, expected response byte totals, percentiles and deadline misses. The independent checker sees the driver's recorded verdicts. The live driver checks the body bytes.
+
+`python3 aws/thresholds.py "$results" --traces local-state` repeats the trace audit for all fixed-rate file and socket windows and counts validated replies strictly over 1, 2 and 5 ms from the scheduled arrival. The first two thresholds are retrospective. Without `--traces` the command runs offline using each pair's `latency-counts.csv`. It checks the count order, configured 5 ms misses, bounds from the recorded percentiles, trace digests and block identities. The public summaries alone do not contain enough information to recalculate an arbitrary new threshold.
 
 ## New measurements
 
@@ -59,12 +78,30 @@ The first command records UTC microseconds for GC events in private files. It fa
 
 ## Rebuilding the candidate
 
-The fourth revision is the managed CoreLib diff between the study base and local commit `3e60b5c6783`. Generate `defer4.patch` from the repository root with the following command. The tree includes the adaptive spin changes as well as deferral.
+Revisions 4 and 5 are independent managed CoreLib diffs from the same study base. Each includes the adaptive spin patch. Generate them at the repository root.
 
 ```sh
 git diff --abbrev=11 9dc8f5c93b2838af1b63d5c410698d6df3951b28 3e60b5c6783 -- src/libraries/System.Private.CoreLib >threadpool-study/websvc/local-state/defer4.patch
+git diff --abbrev=11 9dc8f5c93b2838af1b63d5c410698d6df3951b28 156a6d4d1ac -- src/libraries/System.Private.CoreLib >threadpool-study/websvc/local-state/defer5.patch
 ```
 
-Use a separately checked-out single On-Demand 8xlarge build guest in the same family and region. No benchmark guests may be in use by this study in that region. Use the same launch and cleanup helpers. Send the patch to `~/in/patches/` and the [build script](rebuild.sh) to `~/in/`. Run it there with Bash. Compare the input digests, copy `extra.tar.zst` and `extra.sha` back, verify and close the guest and checkout. Run `bash aws/repack.sh ORIGINAL_DIR EXTRA_DIR OUTPUT_DIR ARCH` from websvc. The helper adds candidate and repeat stock libraries to a copy of the original bundle. Check all original digests and the new manifest. Use `python3 aws/confirm.py "$PAIR_DIR"` on freshly generated primary configs to prepare the candidate comparison. Switch the socket smoke to the same candidate. Recheck the short-width result in reverse order only if sufficient time remains.
+Use a separately checked-out single On-Demand 8xlarge build guest in the same family and region. No benchmark guests may be in use by this study in that region. Use the same launch and cleanup helpers. For the first x86 validation bundle, use only the first patch. For the combined bundle, send both patches in the same build session. Send the patch files to `~/in/patches/` and the [build script](rebuild.sh) to `~/in/`. Run it there with Bash. Compare the input digests, copy `extra.tar.zst` and `extra.sha` back, verify and close the guest and checkout. Run `bash aws/repack.sh ORIGINAL_DIR EXTRA_DIR OUTPUT_DIR ARCH` from websvc. The helper adds candidate and repeat stock libraries to a copy of the original bundle. Check all original digests and the new manifest. Use `python3 aws/confirm.py "$PAIR_DIR"` on freshly generated primary configs to compare R4 against R3. For the R5 versus R4 comparison, append `5` to the command and use the combined bundle. Switch the socket smoke to the same candidate. Recheck the short-width result in reverse order only if sufficient time remains.
 
-Run `python3 aws/test_analysis.py` for offline regression tests. Use `python3 aws/sensitivity.py ../results/web-round2` to rebuild the settings summary. All offline summary tools operate on the redacted files unless explicitly described as requiring private traces.
+The validation sessions use six-second windows, two fixed-rate blocks in opposite order for each database and the original 128- and 512-lane unrestricted tests after the first block. The file calibration runs all four default variants on one, two and four processors. At wider settings and for sockets it compares stock with the candidate. The draft runs with both features enabled in the unrestricted tests.
+
+## Eight-CPU and spin controls
+
+On a fresh pair use the combined R5 bundle and the same original `round2.py` generation step. Run `python3 aws/spincheck.py local-state/x6 ../results/web-round2/x5` for x86 or `python3 aws/spincheck.py local-state/a6 ../results/web-round2/a5` on Arm. Keep the same candidate in the socket smoke. The controller gets 37 minutes after the first launch, including setup. Close the hosts immediately after export, boot verification and the idle link check.
+
+The fixed rates reuse the preceding R5 pair's stock one-CPU reference for each mode. They leave all 16 CPUs available. Each block uses fresh service processes, keeps the same within-process order and reverses the order of the five runtime settings between blocks. The file sweep uses eight CPUs and each of 32, 128 and 512 connections. The socket control uses unrestricted affinity and 128 connections immediately after the 4× fixed-rate window. The earlier R5 pair had also run 8× before this point. Compare variants within the new pair. The offline control script checks the driver plan hashes against the earlier pair. The paired CSV uses default stock as the baseline, and the controls table also compares each setting to stock with zero spin.
+
+## Local functional checks
+
+The five library suites use a previously built Release testhost and test assemblies as described in [the handoff](../../HANDOFF.md). The [mode checks](../../deferral-check/Program.cs) use separate processes for each worker request mode and processor count. On the Mac, from the repository root, after installing each matching testhost under `artifacts/tp-arms`, run the following. Neither command measures performance.
+
+```sh
+bash threadpool-study/deferprobe/suites.sh defer5
+bash threadpool-study/deferral-check/run.sh defer5
+```
+
+Use `defer4` in both commands to verify that version. The one-processor default in these two versions differs from revision 3. Any run of the [timing probe](../../deferprobe/Program.cs) on the study machine requires its own whole-machine CPU reservation through command exit.
