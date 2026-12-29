@@ -1,0 +1,23 @@
+{
+ "dll": "/tmp/threadpool-study/bench-out/tpbench.dll",
+ "timeout": 40,
+ "arms": {
+  "stock": {
+   "host": "/tmp/threadpool-study/arms/stock/dotnet"
+  },
+  "standalone": {
+   "host": "/tmp/threadpool-study/arms/pws3/dotnet"
+  },
+  "with-pr": {
+   "host": "/tmp/threadpool-study/arms/pw4/dotnet"
+  }
+ },
+ "cases": {
+  "m-chain-c7": "scen=chain c=7 work=80 ops=400000",
+  "m-chain-c40": "scen=chain c=40 work=50 ops=600000",
+  "m-chain-c3": "scen=chain c=3 work=60 ops=300000",
+  "m-chain-c20-3us": "scen=chain c=20 work=1500 ops=120000",
+  "m-tcs-c16": "scen=chain hop=tcs c=16 work=70 ops=250000",
+  "m-tcs-c4": "scen=chain hop=tcs c=4 work=60 ops=150000"
+ }
+}

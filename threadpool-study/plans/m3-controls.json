@@ -1,0 +1,26 @@
+{
+ "dll": "/tmp/threadpool-study/bench-out/tpbench.dll",
+ "timeout": 40,
+ "arms": {
+  "stock": {
+   "host": "/tmp/threadpool-study/arms/stock/dotnet"
+  },
+  "standalone": {
+   "host": "/tmp/threadpool-study/arms/pws3/dotnet"
+  },
+  "with-pr": {
+   "host": "/tmp/threadpool-study/arms/pw4/dotnet"
+  }
+ },
+ "cases": {
+  "m-rate-4k": "scen=rate rate=4000 ops=1600 work=300 warm=300",
+  "m-rate-25k-b6": "scen=rate rate=25000 burst=6 ops=7500 work=300 warm=1800",
+  "m-rate-110k": "scen=rate rate=110000 ops=33000 work=300 warm=8000",
+  "m-mixed-5cpu-10blk": "scen=mixed rate=2000 ops=800 work=400 warm=60 cpu=5 block=10",
+  "m-mixed-cpu18": "scen=mixed rate=2000 ops=800 work=400 warm=60 cpu=18 block=0",
+  "m-mixed-block28": "scen=mixed rate=2000 ops=800 work=400 warm=60 cpu=2 block=28",
+  "m-mixed-3cpu-block20": "scen=mixed rate=2000 ops=800 work=400 warm=60 cpu=3 block=20",
+  "m-chain-c24-3ms": "scen=chain c=24 work=1500000 ops=2400 warm=120",
+  "m-idle": "scen=idle ops=400 warm=10 warmms=1"
+ }
+}
