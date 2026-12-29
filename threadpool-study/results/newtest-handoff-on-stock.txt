@@ -1,0 +1,6 @@
+  Discovering: System.Threading.ThreadPool.Tests (method display = ClassAndMethod, method display options = None)
+  Discovered:  System.Threading.ThreadPool.Tests (found 1 of 52 test case)
+  Starting:    System.Threading.ThreadPool.Tests (parallel test collections = on [18 threads], stop on fail = off)
+  Finished:    System.Threading.ThreadPool.Tests
+=== TEST EXECUTION SUMMARY ===
+   System.Threading.ThreadPool.Tests  Total: 1, Errors: 0, Failed: 0, Skipped: 0, Time: 0.082s

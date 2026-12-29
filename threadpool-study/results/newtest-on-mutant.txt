@@ -1,0 +1,125 @@
+  Discovering: System.Threading.ThreadPool.Tests (method display = ClassAndMethod, method display options = None)
+  Discovered:  System.Threading.ThreadPool.Tests (found 1 of 52 test case)
+  Starting:    System.Threading.ThreadPool.Tests (parallel test collections = on [18 threads], stop on fail = off)
+[createdump] Gathering state for process 550 
+[createdump] Writing full dump to file /var/folders/07/183kkj1d7l59l67s4tq0dmyr0000gn/T/tmp1lS9bb.tmp
+[createdump] Written 7567741128 bytes (461898 pages) to core file
+[createdump] Target process is alive
+[createdump] Dump successfully written in 20007ms
+Unhandled exception. Xunit.Sdk.TrueException: Assert.True() Failure
+Expected: True
+Actual:   False
+   at Xunit.Assert.True(Nullable`1 condition, String userMessage) in /_/src/arcade/src/Microsoft.DotNet.XUnitAssert/src/BooleanAsserts.cs:line 135
+   at Xunit.Assert.True(Boolean condition) in /_/src/arcade/src/Microsoft.DotNet.XUnitAssert/src/BooleanAsserts.cs:line 89
+   at System.Threading.Tests.ThreadTestHelpers.CheckedWait(WaitHandle wh) in /workspace/runtime/src/libraries/Common/tests/System/Threading/ThreadTestHelpers.cs:line 175
+   at System.Threading.ThreadPools.Tests.ThreadPoolTests.<>c__DisplayClass50_0.<WorkItemQueuedByWorkerThatThenBlocksOrKeepsRunningIsRunByAnotherWorkerTest>b__1(Object _) in /workspace/runtime/src/libraries/System.Threading.ThreadPool/tests/ThreadPoolTests.cs:line 1567
+   at System.Threading.ThreadPoolWorkQueue.Dispatch(Boolean ensureNextWorker)
+   at System.Threading.PortableThreadPool.WorkerThread.WorkerDoWork(PortableThreadPool threadPoolInstance, Int32 claimCapStep)
+   at System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()
+   at System.Threading.Thread.StartCallback(Thread* pThread)
+Unhandled exception. Xunit.Sdk.TrueException: Assert.True() Failure
+Expected: True
+Actual:   False
+   at Xunit.Assert.True(Nullable`1 condition, String userMessage) in /_/src/arcade/src/Microsoft.DotNet.XUnitAssert/src/BooleanAsserts.cs:line 135
+   at Xunit.Assert.True(Boolean condition) in /_/src/arcade/src/Microsoft.DotNet.XUnitAssert/src/BooleanAsserts.cs:line 89
+   at System.Threading.Tests.ThreadTestHelpers.CheckedWait(WaitHandle wh) in /workspace/runtime/src/libraries/Common/tests/System/Threading/ThreadTestHelpers.cs:line 175
+   at System.Threading.ThreadPools.Tests.ThreadPoolTests.<>c.<WorkItemQueuedByWorkerThatThenBlocksOrKeepsRunningIsRunByAnotherWorkerTest>b__50_0() in /workspace/runtime/src/libraries/System.Threading.ThreadPool/tests/ThreadPoolTests.cs:line 1570
+   at System.Reflection.IntrinsicInvokeHelper.Instance_Void_0(IntPtr fn, Object obj, IntPtr* _, RuntimeType __)
+   at System.Reflection.IntrinsicInvokeHelper.Invoke(InvokeState& state, InvokerStrategy& strategy, InvokeFunc_RefArgs& invokeFunc, MethodBase method, RuntimeType[] argumentTypes, Object obj, IntPtr* args, Boolean backwardsCompat)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Microsoft.DotNet.RemoteExecutor.Program.Main(String[] args) in /_/src/arcade/src/Microsoft.DotNet.RemoteExecutor/src/Program.cs:line 97
+    System.Threading.ThreadPools.Tests.ThreadPoolTests.WorkItemQueuedByWorkerThatThenBlocksOrKeepsRunningIsRunByAnotherWorkerTest [FAIL]
+      Microsoft.DotNet.RemoteExecutor.RemoteExecutionException : Half-way through waiting for remote process.
+      Timed out at 12/29/2026 12:11:15 AM after 60000ms waiting for remote process.
+      	Process ID: 550
+      	Name: dotnet
+      	MainModule: /tmp/threadpool-study/arms/mutant/dotnet
+      	StartTime: 12/29/2026 12:10:15 AM
+      	TotalProcessorTime: 00:00:00.0503000
+      	Threads:
+      		Thread #1 (OS 0xD73CE5A)   
+      			[PrestubMethodFrame] (System.Reflection.Internal.MemoryBlock.GetUtf8NullTerminatedLength)
+      			System.Reflection.Internal.MemoryBlock.PeekUtf8NullTerminated(Int32, Byte[], System.Reflection.Metadata.MetadataStringDecoder, Int32 ByRef, Char)
+      			System.Reflection.Metadata.BlobReader.ReadUtf8NullTerminated()
+      			System.Reflection.PortableExecutable.PEReader.DecodeCodeViewDebugDirectoryData(System.Reflection.Internal.AbstractMemoryBlock)
+      			System.Reflection.PortableExecutable.PEReader.ReadCodeViewDebugDirectoryData(System.Reflection.PortableExecutable.DebugDirectoryEntry)
+      			System.Reflection.PortableExecutable.PEReader.TryOpenCodeViewPortablePdb(System.Reflection.PortableExecutable.DebugDirectoryEntry, System.String, System.Func`2<System.String,System.IO.Stream>, System.Reflection.Metadata.MetadataReaderProvider ByRef, System.String ByRef, System.Exception ByRef)
+      			System.Reflection.PortableExecutable.PEReader.TryOpenAssociatedPortablePdb(System.String, System.Func`2<System.String,System.IO.Stream>, System.Reflection.Metadata.MetadataReaderProvider ByRef, System.String ByRef)
+      			System.Diagnostics.StackTraceSymbols.TryOpenReaderFromAssemblyFile(System.String, IntPtr, Int32, Boolean)
+      			System.Diagnostics.StackTraceSymbols.TryGetReader(System.Reflection.Assembly, System.String, IntPtr, Int32, Boolean, IntPtr, Int32)
+      			System.Diagnostics.StackTraceSymbols.GetSourceLineInfo(System.Reflection.Assembly, System.String, IntPtr, Int32, Boolean, IntPtr, Int32, Int32, Int32, System.String ByRef, Int32 ByRef, Int32 ByRef)
+      			System.Diagnostics.StackFrameHelper.GetSourceLineInfo(System.Object, System.Reflection.Assembly, System.String, IntPtr, Int32, Boolean, IntPtr, Int32, Int32, Int32, System.String ByRef, Int32 ByRef, Int32 ByRef)
+      			System.Diagnostics.StackFrameHelper.InitializeSourceInfo(Boolean, System.Exception)
+      			System.Diagnostics.StackTrace.CaptureStackTrace(Int32, Boolean, System.Exception)
+      			System.Exception.get_StackTrace()
+      			Xunit.Sdk.XunitException.ToString()
+      			Microsoft.DotNet.RemoteExecutor.Program.Main(System.String[])
+      			[SoftwareExceptionFrame]
+      			System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(System.Object, System.Reflection.BindingFlags)
+      			[SoftwareExceptionFrame]
+      			Xunit.Assert.True(System.Nullable`1<Boolean>, System.String)
+      			Xunit.Assert.True(Boolean)
+      			System.Threading.Tests.ThreadTestHelpers.CheckedWait(System.Threading.WaitHandle)
+      			System.Threading.ThreadPools.Tests.ThreadPoolTests+<>c.<WorkItemQueuedByWorkerThatThenBlocksOrKeepsRunningIsRunByAnotherWorkerTest>b__50_0()
+      			System.Reflection.IntrinsicInvokeHelper.Instance_Void_0(IntPtr, System.Object, IntPtr*, System.RuntimeType)
+      			System.Reflection.IntrinsicInvokeHelper.Invoke(InvokeState ByRef, InvokerStrategy ByRef, InvokeFunc_RefArgs ByRef, System.Reflection.MethodBase, System.RuntimeType[], System.Object, IntPtr*, Boolean)
+      			System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(System.Object, System.Reflection.BindingFlags)
+      			System.Reflection.RuntimeMethodInfo.Invoke(System.Object, System.Reflection.BindingFlags, System.Reflection.Binder, System.Object[], System.Globalization.CultureInfo)
+      			Microsoft.DotNet.RemoteExecutor.Program.Main(System.String[])
+      			System.Environment.CallEntryPoint(IntPtr, System.String[]*, Int32*, Boolean, System.Exception*)
+      		Thread #2 (OS 0xD73CE5F) [Finalizer] [Background] 
+      			[DebuggerU2MCatchHandlerFrame]
+      		Thread #4 (OS 0xD73CE64) [Thread pool worker] [Background] 
+      			[PrestubMethodFrame] (System.Reflection.Internal.MemoryBlock.GetUtf8NullTerminatedLength)
+      			System.Reflection.Internal.MemoryBlock.PeekUtf8NullTerminated(Int32, Byte[], System.Reflection.Metadata.MetadataStringDecoder, Int32 ByRef, Char)
+      			System.Reflection.Metadata.BlobReader.ReadUtf8NullTerminated()
+      			System.Reflection.PortableExecutable.PEReader.DecodeCodeViewDebugDirectoryData(System.Reflection.Internal.AbstractMemoryBlock)
+      			System.Reflection.PortableExecutable.PEReader.ReadCodeViewDebugDirectoryData(System.Reflection.PortableExecutable.DebugDirectoryEntry)
+      			System.Reflection.PortableExecutable.PEReader.TryOpenCodeViewPortablePdb(System.Reflection.PortableExecutable.DebugDirectoryEntry, System.String, System.Func`2<System.String,System.IO.Stream>, System.Reflection.Metadata.MetadataReaderProvider ByRef, System.String ByRef, System.Exception ByRef)
+      			System.Reflection.PortableExecutable.PEReader.TryOpenAssociatedPortablePdb(System.String, System.Func`2<System.String,System.IO.Stream>, System.Reflection.Metadata.MetadataReaderProvider ByRef, System.String ByRef)
+      			System.Diagnostics.StackTraceSymbols.TryOpenReaderFromAssemblyFile(System.String, IntPtr, Int32, Boolean)
+      			System.Diagnostics.StackTraceSymbols.TryGetReader(System.Reflection.Assembly, System.String, IntPtr, Int32, Boolean, IntPtr, Int32)
+      			System.Diagnostics.StackTraceSymbols.GetSourceLineInfo(System.Reflection.Assembly, System.String, IntPtr, Int32, Boolean, IntPtr, Int32, Int32, Int32, System.String ByRef, Int32 ByRef, Int32 ByRef)
+      			System.Diagnostics.StackFrameHelper.GetSourceLineInfo(System.Object, System.Reflection.Assembly, System.String, IntPtr, Int32, Boolean, IntPtr, Int32, Int32, Int32, System.String ByRef, Int32 ByRef, Int32 ByRef)
+      			System.Diagnostics.StackFrameHelper.InitializeSourceInfo(Boolean, System.Exception)
+      			System.Diagnostics.StackTrace.CaptureStackTrace(Int32, Boolean, System.Exception)
+      			System.Exception.get_StackTrace()
+      			Xunit.Sdk.XunitException.ToString()
+      			System.Runtime.CompilerServices.RuntimeHelpers.CallToString(System.Object*, System.String*, System.Exception*)
+      			[InlinedCallFrame]
+      			[InlinedCallFrame]
+      			System.Runtime.EH.DispatchEx(System.Runtime.StackFrameIterator ByRef, ExInfo ByRef)
+      			System.Runtime.EH.RhThrowEx(System.Object*, ExInfo*)
+      			[SoftwareExceptionFrame]
+      			Xunit.Assert.True(System.Nullable`1<Boolean>, System.String)
+      			Xunit.Assert.True(Boolean)
+      			System.Threading.Tests.ThreadTestHelpers.CheckedWait(System.Threading.WaitHandle)
+      			System.Threading.ThreadPools.Tests.ThreadPoolTests+<>c__DisplayClass50_0.<WorkItemQueuedByWorkerThatThenBlocksOrKeepsRunningIsRunByAnotherWorkerTest>b__1(System.Object)
+      			System.Threading.ThreadPoolWorkQueue.Dispatch(Boolean)
+      			System.Threading.PortableThreadPool+WorkerThread.WorkerDoWork(System.Threading.PortableThreadPool, Int32)
+      			System.Threading.PortableThreadPool+WorkerThread.WorkerThreadStart()
+      			System.Threading.Thread.StartCallback(System.Threading.Thread*)
+      			[DebuggerU2MCatchHandlerFrame]
+      		Thread #5 (OS 0xD73CE65) [Thread pool worker] [Background] 
+      			[InlinedCallFrame]
+      			[InlinedCallFrame]
+      			System.Threading.WaitSubsystem+ThreadWaitInfo.Wait(Int32, Boolean, Boolean, LockHolder ByRef)
+      			System.Threading.WaitSubsystem.Wait(IWaitableObject, ThreadWaitInfo, Int32, Boolean)
+      			System.Threading.WaitHandle.WaitOneNoCheck(Int32, Boolean, System.Object, Boolean)
+      			System.Threading.PortableThreadPool+GateThread.GateThreadStart()
+      			System.Threading.Thread.StartCallback(System.Threading.Thread*)
+      			[DebuggerU2MCatchHandlerFrame]
+      		Thread #3 (OS 0xD73FBC3)  [Background] 
+      			[DebuggerU2MCatchHandlerFrame]
+      
+      Stack Trace:
+        /_/src/arcade/src/Microsoft.DotNet.RemoteExecutor/src/RemoteInvokeHandle.cs(157,0): at Microsoft.DotNet.RemoteExecutor.RemoteInvokeHandle.Dispose(Boolean disposing)
+        /_/src/arcade/src/Microsoft.DotNet.RemoteExecutor/src/RemoteInvokeHandle.cs(58,0): at Microsoft.DotNet.RemoteExecutor.RemoteInvokeHandle.Dispose()
+        /workspace/runtime/src/libraries/System.Threading.ThreadPool/tests/ThreadPoolTests.cs(1556,0): at System.Threading.ThreadPools.Tests.ThreadPoolTests.WorkItemQueuedByWorkerThatThenBlocksOrKeepsRunningIsRunByAnotherWorkerTest()
+           at System.Reflection.IntrinsicInvokeHelper.Static_Void_0(IntPtr fn, Object _, IntPtr* __, RuntimeType ___)
+           at System.Reflection.IntrinsicInvokeHelper.Invoke(InvokeState& state, InvokerStrategy& strategy, InvokeFunc_RefArgs& invokeFunc, MethodBase method, RuntimeType[] argumentTypes, Object obj, IntPtr* args, Boolean backwardsCompat)
+           at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Finished:    System.Threading.ThreadPool.Tests
+=== TEST EXECUTION SUMMARY ===
+   System.Threading.ThreadPool.Tests  Total: 1, Errors: 0, Failed: 1, Skipped: 0, Time: 81.123s

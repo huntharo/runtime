@@ -1,0 +1,15 @@
+pws4-System.Collections.Concurrent.Tests: Total: 2468, Errors: 0, Failed: 0, Skipped: 0, Time: 8.787s
+pws4-System.Threading.Channels.Tests: Total: 1597, Errors: 0, Failed: 0, Skipped: 2, Time: 1.203s
+pws4-System.Threading.Tasks.Tests: Total: 998, Errors: 0, Failed: 0, Skipped: 8, Time: 37.290s
+pws4-System.Threading.Tests: Total: 758, Errors: 0, Failed: 0, Skipped: 17, Time: 16.250s
+pws4-System.Threading.ThreadPool.Tests: Total: 75, Errors: 0, Failed: 0, Skipped: 2, Time: 9.498s
+pws4assert-System.Collections.Concurrent.Tests: Total: 2468, Errors: 0, Failed: 0, Skipped: 0, Time: 8.693s
+pws4assert-System.Threading.Channels.Tests: Total: 1597, Errors: 0, Failed: 0, Skipped: 2, Time: 1.150s
+pws4assert-System.Threading.Tasks.Tests: Total: 998, Errors: 0, Failed: 0, Skipped: 8, Time: 35.498s
+pws4assert-System.Threading.Tests: Total: 758, Errors: 0, Failed: 0, Skipped: 17, Time: 15.750s
+pws4assert-System.Threading.ThreadPool.Tests: Total: 75, Errors: 0, Failed: 0, Skipped: 2, Time: 8.469s
+pw5-System.Collections.Concurrent.Tests: Total: 2468, Errors: 0, Failed: 0, Skipped: 0, Time: 8.723s
+pw5-System.Threading.Channels.Tests: Total: 1597, Errors: 0, Failed: 0, Skipped: 2, Time: 1.106s
+pw5-System.Threading.Tasks.Tests: Total: 998, Errors: 0, Failed: 0, Skipped: 8, Time: 36.688s
+pw5-System.Threading.Tests: Total: 758, Errors: 0, Failed: 0, Skipped: 17, Time: 15.427s
+pw5-System.Threading.ThreadPool.Tests: Total: 75, Errors: 0, Failed: 0, Skipped: 2, Time: 9.373s
