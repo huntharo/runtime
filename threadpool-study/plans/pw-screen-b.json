@@ -1,0 +1,22 @@
+{
+ "dll": "/tmp/threadpool-study/bench-out/tpbench.dll",
+ "timeout": 40,
+ "arms": {
+  "combo": {
+   "host": "/tmp/threadpool-study/arms/combo/dotnet"
+  },
+  "pw1": {
+   "host": "/tmp/threadpool-study/arms/pw1/dotnet"
+  }
+ },
+ "cases": {
+  "io-c10": "scen=io c=10 work=100 ops=80000",
+  "io-c64": "scen=io c=64 work=100 ops=150000",
+  "fan64-10us": "scen=fan c=64 work=5000 ops=30000",
+  "fan16-10us-ext": "scen=fan ext=1 c=16 work=5000 ops=30000",
+  "rate-20k-b16": "scen=rate rate=20000 burst=16 ops=8000 work=500 warm=1600",
+  "rate-150k": "scen=rate rate=150000 ops=45000 work=300 warm=10000",
+  "mixed-4cpu-8blk": "scen=mixed rate=2000 ops=800 work=400 warm=60",
+  "mixed-cpu18": "scen=mixed rate=2000 ops=800 work=400 warm=60 cpu=18 block=0"
+ }
+}
