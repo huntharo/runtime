@@ -1,0 +1,30 @@
+{
+  "record": 2048,
+  "mode": "net",
+  "routes": "routes-2048.json",
+  "driver": "./crush-driver",
+  "workers": 12,
+  "deadline_us": 5000,
+  "results": "results-netsmoke.jsonl",
+  "steps": [
+    {
+      "server": {
+        "arm": "defer4",
+        "cores": 0,
+        "env": {}
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 2,
+        "rate": 4000,
+        "tag": "smoke"
+      }
+    }
+  ],
+  "keep": true,
+  "audit_client": true,
+  "budget_s": 65
+}
