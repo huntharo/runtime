@@ -1,0 +1,1 @@
+{"observer": "server", "flows": 8, "warm_mib": 4, "sample_mib": 128, "gbps": {"client_to_server": [14.93, 14.91, 14.9], "server_to_client": [14.795, 15.086, 14.958]}, "ena": {"bw_in_allowance_exceeded": 22059, "bw_out_allowance_exceeded": 44657, "pps_allowance_exceeded": 0, "conntrack_allowance_exceeded": 0, "linklocal_allowance_exceeded": 0}}

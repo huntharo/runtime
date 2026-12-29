@@ -2,7 +2,7 @@
 
 **At the same file request rate, revision 3 cut service CPU by 59% on x86 and 52% on Arm.** That comparison lets the service use all 16 CPUs. The offered rate equals the most work stock completed on one CPU. At that rate x86 p99 increased by 162 µs and Arm p99 decreased by 115 µs. At eight times the rate, the CPU savings shrank to 1% and 4%.
 
-**The CPU result held up. The stricter test of unchanged throughput and p99 did not.** R3 used less CPU than stock and upstream #138808 in **all 29** comparable partial-load windows on the first two pairs. At the same time, R3 lost one-CPU capacity in both orders on both machines. Its Arm file p99 increased in both blocks at four times the reference rate. [Disabling spin and capping the workers](#which-settings-help) saved CPU but had different effects on capacity. We rebuilt twice to address small-machine overhead and tasks that keep computing after they queue more work.
+**Deferral saved CPU consistently at partial load. Some tests also showed lower peak throughput or higher p99 latency.** R3 used less CPU than stock and upstream #138808 in **all 29** comparable partial-load windows on the first two pairs. At the same time, R3 lost one-CPU capacity in both orders on both machines. Its Arm file p99 increased in both blocks at four times the reference rate. [Disabling spin and capping the workers](#which-settings-help) saved CPU but had different effects on capacity. We rebuilt twice to address small-machine overhead and tasks that keep computing after they queue more work.
 
 The latest build, **R5**, saved **51–63% versus stock and 22–35% versus #138808** at the reference rates on its own fresh hosts. The practical trade depends on the latency target. All 717,528 R5 replies at those rates met 5 ms. At four times that demand, 1.074% of x86 socket replies exceeded 2 ms on R5, compared with 0.218% on stock. A 2 ms p99 target would change the decision.
 
@@ -36,7 +36,7 @@ A private client sent HTTP/1.1 orders to Kestrel on another EC2 guest. The [ASP.
 * **File** uses asynchronous random reads of 4,096-byte records from a 16 MiB file. Sixteen deterministic orders select a small working set. The file fits in the Linux page cache. This case exercises async completion and CPU work with very little storage delay.
 * **Socket** sends an eight-byte key over pooled TCP connections to a [Rust database stub](websvc/dbstub.rs) on the client guest. It returns a 2,048-byte record from memory. This adds a network round trip and shifts work to the client guest. Different record sizes mean that a file-to-socket difference cannot be attributed solely to the extra hop.
 
-Each pair consisted of two On-Demand guests on one subnet in one availability zone. The x86 hosts were c7a.4xlarge in us-east-1b. The launcher did not offer c7i.4xlarge. The Arm hosts were c7g.4xlarge in us-east-2b, where the lab had enabled Arm. Each guest exposed 16 processors with one hardware thread per core. Placement checks distinguish guests, disks and boots. They do not establish separate physical chassis. Architecture, host and region change together, so compare runtimes **within** a pair.
+Each pair consisted of two On-Demand guests on one subnet in one availability zone. In the evidence, `x` and `a` identify x86 and Arm. Pair 2 tested R3, pair 3 varied settings, pairs 4 and 5 tested the two new builds, and pair 6 repeated selected tests with and without spin. The x86 hosts were c7a.4xlarge in us-east-1b. The launcher did not offer c7i.4xlarge. The Arm hosts were c7g.4xlarge in us-east-2b, where the lab had enabled Arm. Each guest exposed 16 processors with one hardware thread per core. Placement checks distinguish guests, disks and boots. They do not establish separate physical chassis. Architecture, host and region change together, so compare runtimes **within** a pair.
 
 **What is a lane?** One persistent HTTP/1.1 connection, with at most one request in flight. At 512 lanes a single driver process normally uses 12 driver workers on a single client guest. The live checks saw 13 OS threads including the control thread. Separate checks of the load generator used eight workers. [The controller](websvc/aws/ctl.py) directly starts the Rust executable on that guest for each run. Changing the lane count does not provision additional AWS resources or set the server worker count. We ran no Lambda functions and provisioned no Lambda pool. The socket backend used a single TCP stub process on the same client guest.
 
@@ -135,7 +135,7 @@ Each cell gives peak correct replies/s over the measured concurrency settings. T
 | Socket #139674 on | — | — | — | — | — | 183,585 |
 
 * **Increasing concurrency eventually buys queueing.** With stock on one CPU, 32, 128 and 512 lanes gave 18,520, 18,928 and 17,964 file replies/s. P99 rose from 2.81 to 11.58 to 43.34 ms. On two CPUs the rates were 33,462, 34,312 and 33,086, with p99 of 1.92, 6.80 and 21.40 ms. Beyond 128 lanes neither width collapsed or got faster. With 16 CPUs, concurrency still helped at 512 lanes.
-* **The first two file comparisons favor stock at one CPU.** R3 trailed by 2.7% in the scale pass. In [reverse order](results/web-round2/x2/TABLES.md#recheck) it reached 18,527 against 18,759, down 1.2%. R3 was 2.1% lower with one CPU and sockets. In the file test with 2, 4 and 8 CPUs it was 3.5% ahead, 0.5% behind and 0.5% behind.
+* **The one-CPU file test favored stock in both orders.** R3 trailed by 2.7% in the scale pass. In [reverse order](results/web-round2/x2/TABLES.md#recheck) it reached 18,527 against 18,759, down 1.2%. R3 was 2.1% lower with one CPU and sockets. In the file test with 2, 4 and 8 CPUs it was 3.5% ahead, 0.5% behind and 0.5% behind.
 * **A 16-CPU gain depends on the comparison.** R3 was 9.9% ahead of the first stock file peak but only 4.6% ahead on unrestricted affinity. Stock itself differed by 6.4% between these two tests. R3 led #138808 by 2.1% unrestricted. At the same 128 lanes, R3 handled 214,972 replies/s against 176,554 on stock, with p99 of 1.62 versus 2.08 ms. See [the full concurrency sweep](results/web-round2/x2/TABLES.md#file).
 * **Socket peaks require caution.** R3 trailed stock by 1.6% at 16 CPUs and led by 2.6% unrestricted. Twelve capacity windows crossed the bandwidth screen. These are achieved rates on this pair. They do not establish the ThreadPool's CPU limit.
 
@@ -317,7 +317,7 @@ In the socket capacity test, R4 trailed stock at one CPU (11,162 versus 11,270/s
 
 A worker can post a short task and then do equally long work on its own. If we defer its first wake, those two pieces can run serially. R5 records the first enqueue time on the worker. At completion it updates the average remaining time after that enqueue, giving the latest sample one eighth of the weight. If the average reaches one eighth of the short-item threshold (6.25 µs by default), R5 asks for help. It keeps sampling so it can defer again after a return to short continuations. This adds a timestamp read to the first enqueue on an eligible worker. The policy for external producers is unchanged.
 
-In [two](results/deferral/rev5-cost1.txt) [orders](results/deferral/rev5-cost2.txt) under the whole-machine checkout, the 10 µs fork/join case improved from 20 µs on R4 to 14–15 µs on R5. Stock took 12 µs. The 25 µs case still took 27–30 µs against 27 µs for stock. R5's single chain used 1.00–1.01 CPUs at 899–944 thousand items/s across global and local queues. Sixteen local chains varied from 12.49 to 13.19 million/s on R5. R4's 7.95–11.25 million/s in this run was below its earlier result, so these measurements cannot establish a parallel-throughput gain. The [blocking probe](results/deferral/rev5-stall.txt) still reached 1,163 µs. The [library and override checks](results/deferral/rev5-library-suites.txt) reproduced the R4 outcome.
+Across [the first run](results/deferral/rev5-cost1.txt) and [the reverse order](results/deferral/rev5-cost2.txt) under the whole-machine checkout, the 10 µs fork/join case improved from 20 µs on R4 to 14–15 µs on R5. Stock took 12 µs. The 25 µs case still took 27–30 µs against 27 µs for stock. R5's single chain used 1.00–1.01 CPUs at 899–944 thousand items/s across global and local queues. Sixteen local chains varied from 12.49 to 13.19 million/s on R5. R4's 7.95–11.25 million/s in this run was below its earlier result, so these measurements cannot establish a parallel-throughput gain. The [blocking probe](results/deferral/rev5-stall.txt) still reached 1,163 µs. The [library and override checks](results/deferral/rev5-library-suites.txt) reproduced the R4 outcome.
 
 ### Revision 5 at equal demand
 
@@ -408,7 +408,7 @@ At 11,730 socket requests/s, stock used 3.203 CPUs, #138808 used 1.990 and R5 us
 
 ## What I would use
 
-* **For a service that spins by default**, first measure stock with `DOTNET_ThreadPool_UnfairSemaphoreSpinLimit=0`, keeping the worker count unrestricted. At the reference load this alone saved 40–55% on the last four comparisons. It used less CPU than #138808 in all four. Validate p99 on the actual service, including bursts and slow dependencies. A pin to one or two workers substantially reduced headroom here.
+* **For a service that spins by default**, first measure stock with `DOTNET_ThreadPool_UnfairSemaphoreSpinLimit=0`, keeping the worker count unrestricted. At the reference load this alone saved 40–55% on the last four comparisons. Stock with spin disabled used less CPU than #138808 with its default settings in all four. Validate p99 on the actual service, including bursts and slow dependencies. A pin to one or two workers substantially reduced headroom here.
 * **For a service that already disables spin**, use that configuration as the baseline. With spin off on both builds, R5 saved another 13–24% at 1×. At 4× the differences ranged from 1.4% more CPU to 4.4% less. Those smaller effects matter when deciding whether to take on a custom runtime. Worker caps and a smaller CPU allocation can change the comparison further.
 * **For a runtime default**, I would keep deferral experimental. Its CPU benefit is real on this workload and survives comparison with #138808. That upstream change often delivered excellent throughput with fewer changes to wake policy. The enabled #139674 draft sometimes led on p99 but saved much less CPU at 1×, especially on sockets. Neither local revision consistently dominated the other. R5 reduced the short fork/join delay and sometimes gave back CPU relative to R4. The watcher, blocking delay and repeated p99 increases need a better solution before general rollout.
 
@@ -431,13 +431,38 @@ At the 29 December 2026 check, both upstream PRs were drafts. [#138808](https://
 
 The upstream [draft #139674](https://github.com/dotnet/runtime/pull/139674) includes a run-next slot and a 100 µs watcher setting. We set both `DOTNET_ThreadPool_RunNext=1` and `DOTNET_ThreadPool_DeferWorkerRequests=1` and installed the draft’s own `libSystem.Native.so`. The other arms shared the same native code. “Spin 0” means `DOTNET_ThreadPool_UnfairSemaphoreSpinLimit=0`. No other worker or spin settings apply unless shown. All variants used the same published service, .NET 12 development runtime family and ASP.NET Core framework within a pair.
 
-The [archive digests](results/web-round2/build/artifacts.sha256), [source digests](results/web-round2/build/inputs.sha256) and per-binary SHA-256 manifests for [x86](results/web-round2/build/SHA256SUMS-b2-x64.txt) and [Arm](results/web-round2/build/SHA256SUMS-b2-arm64.txt) include the CoreLibs, shared runtime, native libraries, database stub and Crush Test driver. The service assembly SHA-256 was `ddddf6794b65237d1ad0c61912c48dfad3350d752ecd313a9e7b66d9528e298c`. The driver was built from revision `d069dbc`. The [reproduction notes](websvc/aws/ROUND2.md) cover the controller, export and audit.
+The [build record](results/web-round2/build/README.md) covers the original and rebuilt bundles. The [archive digests](results/web-round2/build/artifacts.sha256), [source digests](results/web-round2/build/inputs.sha256) and per-binary SHA-256 manifests for [x86](results/web-round2/build/SHA256SUMS-b2-x64.txt) and [Arm](results/web-round2/build/SHA256SUMS-b2-arm64.txt) include the CoreLibs, shared runtime, native libraries, database stub and Crush Test driver. The service assembly SHA-256 was `ddddf6794b65237d1ad0c61912c48dfad3350d752ecd313a9e7b66d9528e298c`. The driver was built from revision `d069dbc`. The [reproduction notes](websvc/aws/ROUND2.md) cover the controller, export and audit.
 
 Crush Test Dev MCP 0.2.0 validated the profiles offline. Its independent quick reference estimate was 32 trials, 1,094 seconds of measurements and administration, 1,494 seconds scheduled, 954,097,152 bytes of trace storage and a $3.62 planning reserve. That reference uses a different application. The actual experiments used the custom order profiles in the result directories. The driver ran on EC2, with one controller at a time per pair. Private traces, credentials and deployment records stay outside Git. The public results include per-window counts, timing distributions, trace digests and checked plan hashes so the reported tables can be recomputed.
 
 ## Spend and cleanup
 
-As of 22:34 UTC the infrastructure estimate was USD 18.03, including the prior USD 4.80 allowance for round 1 and the original builds. If both remaining guests run for one hour, the estimate is USD 18.47 of USD 20 before any charge for data transfer or tax. Twelve new checkouts, including the three additional builders, were closed and released after verifying termination. The last Arm pair exported all HTTP traces and results before the AWS session expired. Its idle link test, end-of-session boot check, shutdown, temporary group removal and checkout release await renewed authentication. The results are complete. Cleanup remains unverified.
+The cost estimate uses the AWS Price List for Linux On-Demand. The hourly rates were USD 0.82112 per c7a.4xlarge and 0.57810 per c7g.4xlarge. The corresponding 8xlarge builders cost twice as much. Each table row sums host seconds from the EC2 launch receipt through the local shutdown record, rounded up to the one-minute minimum per guest. The disk and address column allows for 100 GiB of [gp3](https://aws.amazon.com/ebs/pricing/) at USD 0.08 per GiB-month using 720 hours, plus one [public IPv4](https://aws.amazon.com/vpc/pricing/) at USD 0.005 per hour per host.
+
+| Study run | Host type | Host seconds | EC2 USD | Disk and address USD | Total USD |
+|---|---|---:|---:|---:|---:|
+| x2 | c7a.4xlarge | 6,641 | 1.5147 | 0.0297 | 1.5445 |
+| x3 | c7a.4xlarge | 6,753 | 1.5403 | 0.0302 | 1.5705 |
+| x86 R4 build | c7a.8xlarge | 771 | 0.3517 | 0.0035 | 0.3552 |
+| x4 | c7a.4xlarge | 6,634 | 1.5131 | 0.0297 | 1.5428 |
+| a2 | c7g.4xlarge | 6,603 | 1.0603 | 0.0296 | 1.0899 |
+| x86 R4 and R5 build | c7a.8xlarge | 835 | 0.3809 | 0.0037 | 0.3846 |
+| a3 | c7g.4xlarge | 6,535 | 1.0494 | 0.0292 | 1.0787 |
+| x5 | c7a.4xlarge | 6,645 | 1.5157 | 0.0297 | 1.5454 |
+| Arm R4 and R5 build | c7g.8xlarge | 968 | 0.3109 | 0.0043 | 0.3152 |
+| a4 | c7g.4xlarge | 6,669 | 1.0709 | 0.0298 | 1.1008 |
+| a5 | c7g.4xlarge | 6,602 | 1.0602 | 0.0295 | 1.0897 |
+| x6 | c7a.4xlarge | 3,725 | 0.8496 | 0.0167 | 0.8663 |
+| a6 | c7g.4xlarge | 5,084 | 0.8164 | 0.0228 | 0.8392 |
+| New work | | 64,465 | 13.0342 | 0.2885 | 13.3227 |
+
+**Estimated cumulative spend is USD 18.12 of USD 20.** We kept the operator’s earlier USD 4.80 estimate for round 1 and both original round 2 builders. Repricing those earlier receipts yields about USD 4.26. The higher carry leaves room for incidental costs. With all receipts priced the same way, the infrastructure estimate is USD 17.59.
+
+The service and its client communicated over private interfaces in the [same availability zone](https://docs.aws.amazon.com/en_en/vpc/latest/userguide/vpc-share-billing.html). [Session Manager](https://aws.amazon.com/systems-manager/pricing/) adds no session fee on EC2. Any [internet transfer](https://aws.amazon.com/ec2/pricing/on-demand/) for collecting artifacts depends on account-wide usage. The estimate excludes unverified transfer charges and tax. Actual billing may differ.
+
+The a6 total includes about 12 minutes after the HTTP export while we renewed the AWS sign-in and ran the final checks. We verified both boots, collected the idle link data and closed the pair before the reaper. The delay added no measured service windows.
+
+We verified termination before releasing each checkout. The final sweep checked 31 study launch receipts, all 24 recorded peer groups and the possible temporary group names. It found no live study hosts or temporary groups. All 23 boot volumes from the new runs were gone. Each shared lab group had zero inbound rules. The final inventory showed zero held or queued checkouts in either regional pool or the Mac CPU pool.
 
 ## Implications for Tokio and Hyper
 

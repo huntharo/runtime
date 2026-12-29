@@ -2,6 +2,13 @@
 
 See [all windows](windows.csv) for timing phases, per-window delivery, driver usage and trace digests. These tables retain flagged windows. The checks flag incorrect or dropped replies, scheduled delivery below 99%, one-second goodput CV over 3%, connection changes, client CPU over 80%, traffic over 3,125 Mbit/s in one direction and missing or exceeded ENA counters. The link threshold screens against half the lower baseline across the two instance types.
 
+After the service stopped, eight parallel TCP flows measured burst throughput in each direction. These are medians of three samples in Gbit/s. The allowance counters here cover only the link test. They are separate from the counters recorded during the HTTP runs.
+
+| Observer | Toward server | Toward client | Allowance counter increase |
+| --- | ---: | ---: | ---: |
+| [server](link-server.json) | 14.91 | 14.96 | 66716 |
+| [client](link-client.json) | 14.96 | 14.91 | 75090 |
+
 ## File
 
 [Controller rows](results-file.jsonl) · [Config](file.json) · [Plan checks](file-plans.json)
