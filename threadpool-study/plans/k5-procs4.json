@@ -1,0 +1,24 @@
+{
+ "dll": "/tmp/threadpool-study/bench-out/tpbench.dll",
+ "timeout": 40,
+ "arms": {
+  "stock": {
+   "host": "/tmp/threadpool-study/arms/stock/dotnet",
+   "env": {
+    "DOTNET_PROCESSOR_COUNT": "4"
+   }
+  },
+  "standalone": {
+   "host": "/tmp/threadpool-study/arms/pws/dotnet",
+   "env": {
+    "DOTNET_PROCESSOR_COUNT": "4"
+   }
+  }
+ },
+ "cases": {
+  "p4-chain-c8": "scen=chain c=8 work=50 ops=400000",
+  "p4-chain-c1": "scen=chain c=1 work=50 ops=200000",
+  "p4-io-c10": "scen=io c=10 work=100 ops=80000",
+  "p4-fan-c32-4us": "scen=fan c=32 work=2000 ops=40000"
+ }
+}

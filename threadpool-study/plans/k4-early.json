@@ -1,0 +1,20 @@
+{
+ "dll": "/tmp/threadpool-study/bench-out/tpbench.dll",
+ "timeout": 40,
+ "arms": {
+  "stock": {
+   "host": "/tmp/threadpool-study/arms/stock/dotnet"
+  },
+  "standalone": {
+   "host": "/tmp/threadpool-study/arms/pws/dotnet"
+  },
+  "with-pr": {
+   "host": "/tmp/threadpool-study/arms/pw2/dotnet"
+  }
+ },
+ "cases": {
+  "k-e-chain-c30": "scen=chain c=30 work=50 ops=600000 warmms=1",
+  "k-e-tcs-c12": "scen=chain hop=tcs c=12 work=60 ops=250000 warmms=1",
+  "k-e-io-c40-h2": "scen=io c=40 hops=2 work=90 ops=150000 warmms=1"
+ }
+}
