@@ -1,0 +1,18 @@
+scen=chain c=1 work=50 ops=200000 sample=1 | tput 4305361 cpus 5.81 running 7.0
+   per op: signal=0.647 fastclaim=0.144 spinstart=0.503 spinclaim=0.500 spinout=0.003 park=0.009 wake=0.009 wakenosignal=0.007 disp_regular=0.241 disp_spurious=0.406 items=1.000 global=1.000 spin_us=1.099 disp_us=0.422 reqfirst=0.241 ensurecall=1.241 newrequest=0.647
+   spurious dispatch 63%  spins ending in park 1%  spin time/(spin+dispatch) 72%
+scen=pingpong c=1 work=50 ops=150000 sample=1 | tput 2307475 cpus 4.84 running 6.0
+   per op: signal=0.987 fastclaim=0.220 spinstart=0.767 spinclaim=0.761 spinout=0.005 park=0.019 wake=0.019 wakenosignal=0.014 disp_regular=0.138 disp_spurious=0.849 items=0.987 local=0.849 steal=0.138 stealfail=0.115 spin_us=1.281 disp_us=0.565 reqfirst=0.138 ensurecall=1.240 newrequest=0.987
+   spurious dispatch 86%  spins ending in park 1%  spin time/(spin+dispatch) 69%
+scen=chain c=8 work=50 ops=600000 workers=18 sample=1 | tput 5898328 cpus 14.39 running 18.5
+   per op: signal=0.004 fastclaim=0.001 spinstart=0.003 spinclaim=0.003 disp_regular=0.004 disp_spurious=0.001 items=1.000 global=1.000 spin_us=0.021 disp_us=3.334 reqfirst=0.004 ensurecall=1.004 newrequest=0.005
+   spurious dispatch 19%  spins ending in park 3%  spin time/(spin+dispatch) 1%
+scen=chain c=8 work=50 ops=600000 workers=4 sample=1 | tput 10803981 cpus 3.95 running 5.0
+   per op: items=1.000 global=1.000 spin_us=0.001 disp_us=0.391 ensurecall=1.000
+   spurious dispatch 41%  spins ending in park 9%  spin time/(spin+dispatch) 0%
+scen=io c=10 work=100 ops=80000 sample=1 | tput 607274 cpus 8.06 running 9.9
+   per op: signal=0.636 fastclaim=0.077 spinstart=0.558 spinclaim=0.509 spinout=0.050 park=0.125 wake=0.125 wakenosignal=0.075 disp_regular=0.518 disp_spurious=0.118 items=3.000 global=3.000 spin_us=9.116 disp_us=3.657 reqfirst=0.518 ensurecall=3.518 newrequest=0.636
+   spurious dispatch 19%  spins ending in park 9%  spin time/(spin+dispatch) 71%
+scen=fan c=64 work=5000 ops=30000 sample=1 | tput 851494 cpus 13.60 running 15.0
+   per op: signal=0.496 fastclaim=0.160 spinstart=0.306 spinclaim=0.299 spinout=0.007 nospinpark=0.031 park=0.082 wake=0.082 wakenosignal=0.044 disp_regular=0.392 disp_spurious=0.104 items=1.016 local=0.079 steal=0.936 stealfail=0.294 spin_us=3.859 disp_us=9.690 reqfirst=0.392 ensurecall=1.701 newrequest=0.496
+   spurious dispatch 21%  spins ending in park 2%  spin time/(spin+dispatch) 28%

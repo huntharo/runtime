@@ -1,0 +1,4 @@
+{"scen":"cal","threads":1,"wall":0.4194,"rusage_cpu":0.4151,"thread_cpu":0.4141,"ns_per_iter":2.0704,"sink":5}
+{"scen":"cal","threads":6,"wall":0.4463,"rusage_cpu":2.5928,"thread_cpu":2.5912,"ns_per_iter":2.1593,"sink":2}
+{"scen":"cal","threads":12,"wall":0.4385,"rusage_cpu":5.1408,"thread_cpu":5.1385,"ns_per_iter":2.1410,"sink":3}
+{"scen":"cal","threads":18,"wall":0.4707,"rusage_cpu":7.4360,"thread_cpu":7.4315,"ns_per_iter":2.0643,"sink":6}

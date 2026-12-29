@@ -1,0 +1,30 @@
+scen=chain c=1 work=50 ops=150000 sample=1 | tput 3018541 cpus 4.30 running 5.3
+   per op: signal=0.754 fastclaim=0.083 spinstart=0.672 spinclaim=0.669 spinout=0.003 park=0.012 wake=0.011 wakenosignal=0.009 disp_regular=0.146 disp_spurious=0.608 items=1.000 global=1.000 spin_us=1.308 disp_us=0.555 reqfirst=0.146
+   spurious dispatch 81%  spins ending in park 0%  spin time/(spin+dispatch) 70%
+scen=chain c=1 work=50 ops=150000 workers=1 sample=1 | tput 1288196 cpus 1.01 running 2.0
+   per op: items=1.000 global=1.000 disp_us=0.436
+   spurious dispatch 50%  spins ending in park 100%  spin time/(spin+dispatch) 0%
+scen=chain c=8 work=50 ops=600000 sample=1 | tput 2072385 cpus 6.90 running 7.8
+   per op: signal=0.007 fastclaim=0.001 spinstart=0.006 spinclaim=0.005 park=0.001 wake=0.001 disp_regular=0.005 disp_spurious=0.002 items=1.000 global=1.000 spin_us=0.032 disp_us=3.526 reqfirst=0.005
+   spurious dispatch 30%  spins ending in park 2%  spin time/(spin+dispatch) 1%
+scen=pingpong c=1 work=50 ops=100000 sample=1 | tput 1027476 cpus 3.67 running 4.7
+   per op: signal=1.037 fastclaim=0.066 spinstart=0.971 spinclaim=0.963 spinout=0.008 park=0.034 wake=0.034 wakenosignal=0.027 disp_regular=0.060 disp_spurious=0.977 items=0.974 local=0.914 steal=0.060 stealfail=0.033 spin_us=2.307 disp_us=0.776 reqfirst=0.060
+   spurious dispatch 94%  spins ending in park 1%  spin time/(spin+dispatch) 75%
+scen=chain hop=tcs c=1 work=50 ops=80000 sample=1 | tput 1434983 cpus 4.86 running 5.7
+   per op: signal=1.474 fastclaim=0.395 spinstart=1.079 spinclaim=1.069 spinout=0.010 park=0.037 wake=0.037 wakenosignal=0.029 disp_regular=0.541 disp_spurious=0.933 items=1.972 local=0.822 global=1.000 steal=0.150 stealfail=0.031 spin_us=3.123 disp_us=1.245 reqfirst=0.541
+   spurious dispatch 63%  spins ending in park 1%  spin time/(spin+dispatch) 71%
+scen=io c=10 work=100 ops=80000 sample=1 | tput 442464 cpus 6.85 running 8.4
+   per op: signal=0.732 fastclaim=0.081 spinstart=0.651 spinclaim=0.582 spinout=0.069 park=0.144 wake=0.144 wakenosignal=0.076 disp_regular=0.592 disp_spurious=0.140 items=3.000 global=3.000 spin_us=10.507 disp_us=6.895 reqfirst=0.592
+   spurious dispatch 19%  spins ending in park 11%  spin time/(spin+dispatch) 60%
+scen=io c=64 work=100 ops=150000 sample=1 | tput 442825 cpus 3.66 running 5.0
+   per op: signal=0.077 fastclaim=0.006 spinstart=0.067 spinclaim=0.045 spinout=0.022 nospinpark=0.004 park=0.030 wake=0.030 wakenosignal=0.004 disp_regular=0.067 disp_spurious=0.012 items=2.999 global=2.999 spin_us=1.469 disp_us=9.748 reqfirst=0.067
+   spurious dispatch 15%  spins ending in park 33%  spin time/(spin+dispatch) 13%
+scen=fan c=64 work=5000 ops=30000 sample=1 | tput 819297 cpus 14.51 running 14.7
+   per op: signal=0.436 fastclaim=0.125 spinstart=0.264 spinclaim=0.257 spinout=0.007 nospinpark=0.046 park=0.088 wake=0.087 wakenosignal=0.034 disp_regular=0.365 disp_spurious=0.071 items=1.016 local=0.073 steal=0.943 stealfail=0.195 spin_us=3.780 disp_us=12.725 reqfirst=0.365
+   spurious dispatch 16%  spins ending in park 3%  spin time/(spin+dispatch) 23%
+scen=fan c=64 work=50 ops=300000 sample=1 | tput 4592958 cpus 6.17 running 7.0
+   per op: signal=0.429 fastclaim=0.294 spinstart=0.135 spinclaim=0.132 spinout=0.004 park=0.014 wake=0.014 wakenosignal=0.011 disp_regular=0.230 disp_spurious=0.199 items=1.016 local=0.397 steal=0.619 stealfail=0.383 spin_us=0.836 disp_us=0.660 reqfirst=0.230
+   spurious dispatch 46%  spins ending in park 3%  spin time/(spin+dispatch) 56%
+scen=rate rate=10000 ops=3000 work=500 sample=1 | tput 9897 cpus 0.58 running 2.5
+   per op: signal=2.726 fastclaim=0.837 spinstart=1.892 spinclaim=0.433 spinout=1.458 nospinpark=0.001 park=2.359 wake=2.356 wakenosignal=0.900 disp_regular=1.310 disp_spurious=1.417 items=3.000 global=3.000 spin_us=63.111 disp_us=11.824 reqfirst=1.310
+   spurious dispatch 52%  spins ending in park 77%  spin time/(spin+dispatch) 84%
