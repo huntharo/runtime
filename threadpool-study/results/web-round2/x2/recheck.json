@@ -1,0 +1,94 @@
+{
+  "record": 4096,
+  "mode": "file",
+  "routes": "routes-4096.json",
+  "driver": "./crush-driver",
+  "workers": 12,
+  "deadline_us": 5000,
+  "results": "results-recheck.jsonl",
+  "steps": [
+    {
+      "server": {
+        "arm": "defer3",
+        "cores": 1,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 12,
+        "max": 26,
+        "tol": 0.03
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 32,
+        "seconds": 6,
+        "tag": "cap"
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6,
+        "tag": "cap"
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6,
+        "tag": "cap"
+      }
+    },
+    {
+      "server": {
+        "arm": "stock",
+        "cores": 1,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 12,
+        "max": 26,
+        "tol": 0.03
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 32,
+        "seconds": 6,
+        "tag": "cap"
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6,
+        "tag": "cap"
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6,
+        "tag": "cap"
+      }
+    }
+  ],
+  "keep": true,
+  "audit_client": true,
+  "budget_s": 230
+}

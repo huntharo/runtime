@@ -1,0 +1,18 @@
+# Build and plan identities
+
+The same service archive went to both architectures. The [outer archive digests](artifacts.sha256) identify the private bundles. Inside each bundle, [the x86 manifest](SHA256SUMS-b2-x64.txt) and [the Arm manifest](SHA256SUMS-b2-arm64.txt) cover the driver, TCP stub, CoreLibs and shared native code. All the included CoreLibs were installed, including development versions that were never used in a measurement. Only variants appearing in a run row have data. Compare each pair’s `server-hashes.txt` and `client-info.txt` against these manifests. The directory name `roots/VARIANT` identifies each runtime. Only the enabled draft uses a distinct native support library.
+
+Check [the study inputs](inputs.sha256) with `shasum -c -a 256 threadpool-study/results/web-round2/build/inputs.sha256` at the repository root. The [measurement notes](../../../websvc/aws/ROUND2.md) describe the procedure.
+
+## Crush Test checks
+
+The offline Crush Test Dev MCP v0.2.0 reference checks below are provided to distinguish the bundled examples from the measured service. The quick estimate covers the reference application only.
+
+| Reference | Scheduled arrivals | SHA-256 |
+|---|---:|---|
+| Steady | 100,000 | `9561723d405c84dee9a3a74cbf56bc06266ce721055043b21dccfff433b092db` |
+| Burst | 100,000 | `8f08ca2bdfa6bd07b8fef138ebc225fc92d0bb3516a8a4233f5800eebcac3242` |
+| Capacity | Closed loop | `db0f589a226bbd646bdd8b7514e961cbb0f37831e708ffe74d683136d712a651` |
+| Quick estimate | 32 windows | `074b1b91e45063bd117b845e3c50c17388ab46bf29147f1463e8c3c4ba9d05d5` |
+
+Each pair’s `*-plans.json` contains the actual custom driver plan parameters, fixture size and verified SHA-256. Insert the contents of the matching `routes-*.json` in the routes field and remove record and sha256 before checking a plan. A capacity plan has zero scheduled arrivals by design. The HTTP driver still records every attempted request. No AWS identifiers are needed to reproduce a plan check.
