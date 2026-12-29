@@ -78,7 +78,16 @@ Controls, 4 blocks (`results/m3-controls.jsonl`). Completed rate equals offered 
 | 24 chains with 3 ms steps | throughput 1.03x [0.98..1.15] | | |
 | Idle | both under 0.001 CPUs | | |
 
-HOLDER_SECTION
+The first version of the controls did not measure the blocking holders themselves, so better job latency could have come at their expense. A follow-up run counted their iterations (`results/holders.jsonl`, seed 81, 4 blocks, 32 launches, none failed):
+
+| Mix | Holder iterations per second, stock to change | Ratio [min..max] | Background CPU loops, ratio |
+|---|---|---|---|
+| 6 CPU loops + 12 holders | 1,110 to 1,110 | 1.00x [0.99..1.00] | 1.00x |
+| 3 CPU loops + 20 holders | 1,601 to 1,662 | 1.04x [0.90..1.08] | 1.26x [0.39..2.41] |
+| 2 CPU loops + 24 holders | 1,625 to 1,671 | 1.02x [1.00..1.15] | 1.09x [0.99..2.46] |
+| 2 CPU loops + 28 holders | 1,656 to 1,889 | 1.05x [0.96..1.52] | 1.74x [0.85..4.50] |
+
+Holders are not starved. The background-loop rate is too noisy in the blocking-heavy mixes to claim a gain.
 
 Liveness (`results/m-probes.jsonl`): self-requeuing chains keep every queue busy while items arrive from a non-pool thread, from a worker, and from a worker that blocks until the item it queued has run. 45 launches at 2, 4, 10, 18 and 36 processors on three builds, 0 of 9,000 probes left unstarted, worst single start 489 µs.
 
@@ -143,10 +152,12 @@ In the seed-6161 holdout, four launches of a paced-burst case showed millisecond
 
 ## For Hyper, Tokio and Unslow (hypotheses, not measurements)
 
+A separate note, `JVM-IDEAS.md`, reads the scheduling paths of a typical JVM service stack from source and maps five mechanisms onto .NET, Tokio and Unslow.
+
 1. Two workers losing to one on independent work was a shared-queue effect, not stealing and not wake storms. A per-worker first-in-first-out queue for re-queued tasks fixed it.
 2. Stealing the single task a busy worker just queued for itself is worse than useless. Watching the victim queue's dequeue position for a fraction of a microsecond distinguishes "owner is about to run it" from "owner is stuck", with no cooperation from the owner.
 3. Affinity only pays when tasks are short. For long or blocking tasks, a shared first-in-first-out queue served by whichever worker is free is better, and applying affinity there caused a 4x tail-latency regression that only a long-poll control caught.
-4. Measure the holders as well as the short jobs in a head-of-line control. I initially did not.
+4. Measure the holders as well as the short jobs in a head-of-line control. I initially did not, and had to add it before I could say the long-poll result was not bought at their expense.
 5. The remaining serial cost is wake requests for work the requester is about to do itself. Avoiding it needs a bounded-time watchdog; there is no free version.
 
 ## Reproduce
