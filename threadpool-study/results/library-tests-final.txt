@@ -1,0 +1,10 @@
+fix5-System.Collections.Concurrent.Tests: Total: 2468, Errors: 0, Failed: 0, Skipped: 0, Time: 15.178s
+fix5-System.Threading.Channels.Tests: Total: 1597, Errors: 0, Failed: 0, Skipped: 2, Time: 4.069s
+fix5-System.Threading.Tasks.Tests: Total: 998, Errors: 0, Failed: 0, Skipped: 8, Time: 44.361s
+fix5-System.Threading.Tests: Total: 758, Errors: 0, Failed: 0, Skipped: 17, Time: 38.872s
+fix5-System.Threading.ThreadPool.Tests: Total: 72, Errors: 0, Failed: 0, Skipped: 2, Time: 11.150s
+fix5assert-System.Collections.Concurrent.Tests: Total: 2468, Errors: 0, Failed: 0, Skipped: 0, Time: 10.541s
+fix5assert-System.Threading.Channels.Tests: Total: 1597, Errors: 0, Failed: 0, Skipped: 2, Time: 1.980s
+fix5assert-System.Threading.Tasks.Tests: Total: 998, Errors: 0, Failed: 0, Skipped: 8, Time: 36.735s
+fix5assert-System.Threading.Tests: Total: 758, Errors: 0, Failed: 0, Skipped: 17, Time: 25.630s
+fix5assert-System.Threading.ThreadPool.Tests: Total: 72, Errors: 0, Failed: 0, Skipped: 2, Time: 9.102s

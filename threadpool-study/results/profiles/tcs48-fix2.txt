@@ -1,0 +1,19 @@
+active samples 4312, waiting 3777
+ 21.4%  mach_absolute_time
+ 18.9%  uint64 [tpbench] Program::Work(uint64,int32)[Optimized]
+  8.3%  swtch_pri
+  6.7%  instance bool ConcurrentQueueSegment`1[System.__Canon]::TryEnqueue(!0)[Optimized]
+  6.3%  stub WriteBarrier<WriteBarrier>
+  5.6%  instance bool ConcurrentQueueSegment`1[System.__Canon]::TryDequeue(!0&,int32&)[Optimized]
+  2.5%  mach_timebase_info
+  2.0%  __psynch_mutexwait
+  2.0%  ErectWriteBarrier(Object**, Object*)
+  2.0%  void System.Runtime.CompilerServices.TaskAwaiter::UnsafeOnCompletedInternal(class Tasks.Task,class System.Ru
+  1.9%  Thread_SpinWait
+  1.8%  void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[System.UInt64]::AwaitUnsafeOnCompleted(!!0&,class System.Runtim
+  1.8%  instance void [tpbench] Program+<TcsChain>d__23::MoveNext()[Optimized]
+  1.7%  instance void [tpbench] Program+<>c::<TcsChain>b__23_0(valuetype [System.Runtime]System.ValueTuple`3<class [System.Runtime]Tasks.Tas
+  1.4%  instance void Tasks.Task::RunContinuations(object)[Optimized]
+  1.2%  _platform_memset
+  1.2%  object System.Runtime.CompilerServices.CastHelpers::IsInstanceOfInterface(void*,object)[Optimized]
+  1.1%  valuetype ThreadPoolWorkQueue/DispatchResult ThreadPoolWorkQueue::Dispatch()[Optimized]
