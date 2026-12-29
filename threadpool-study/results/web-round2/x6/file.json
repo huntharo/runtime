@@ -1,0 +1,906 @@
+{
+  "record": 4096,
+  "mode": "file",
+  "routes": "routes-4096.json",
+  "driver": "./crush-driver",
+  "workers": 12,
+  "deadline_us": 5000,
+  "results": "results-file.jsonl",
+  "steps": [
+    {
+      "set": {
+        "name": "R1",
+        "value": 18962
+      }
+    },
+    {
+      "server": {
+        "arm": "stock",
+        "cores": 8,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 32,
+        "seconds": 6,
+        "tag": "eight0",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6,
+        "tag": "eight0",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6,
+        "tag": "eight0",
+        "workers": 12
+      }
+    },
+    {
+      "server": {
+        "arm": "defer5",
+        "cores": 8,
+        "env": {
+          "DOTNET_ThreadPool_UnfairSemaphoreSpinLimit": "0"
+        }
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 32,
+        "seconds": 6,
+        "tag": "eight0",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6,
+        "tag": "eight0",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6,
+        "tag": "eight0",
+        "workers": 12
+      }
+    },
+    {
+      "server": {
+        "arm": "pr138808",
+        "cores": 8,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 32,
+        "seconds": 6,
+        "tag": "eight0",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6,
+        "tag": "eight0",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6,
+        "tag": "eight0",
+        "workers": 12
+      }
+    },
+    {
+      "server": {
+        "arm": "stock",
+        "cores": 8,
+        "env": {
+          "DOTNET_ThreadPool_UnfairSemaphoreSpinLimit": "0"
+        }
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 32,
+        "seconds": 6,
+        "tag": "eight0",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6,
+        "tag": "eight0",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6,
+        "tag": "eight0",
+        "workers": 12
+      }
+    },
+    {
+      "server": {
+        "arm": "defer5",
+        "cores": 8,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 32,
+        "seconds": 6,
+        "tag": "eight0",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6,
+        "tag": "eight0",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6,
+        "tag": "eight0",
+        "workers": 12
+      }
+    },
+    {
+      "server": {
+        "arm": "defer5",
+        "cores": 8,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 32,
+        "seconds": 6,
+        "tag": "eight1",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6,
+        "tag": "eight1",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6,
+        "tag": "eight1",
+        "workers": 12
+      }
+    },
+    {
+      "server": {
+        "arm": "stock",
+        "cores": 8,
+        "env": {
+          "DOTNET_ThreadPool_UnfairSemaphoreSpinLimit": "0"
+        }
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 32,
+        "seconds": 6,
+        "tag": "eight1",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6,
+        "tag": "eight1",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6,
+        "tag": "eight1",
+        "workers": 12
+      }
+    },
+    {
+      "server": {
+        "arm": "pr138808",
+        "cores": 8,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 32,
+        "seconds": 6,
+        "tag": "eight1",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6,
+        "tag": "eight1",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6,
+        "tag": "eight1",
+        "workers": 12
+      }
+    },
+    {
+      "server": {
+        "arm": "defer5",
+        "cores": 8,
+        "env": {
+          "DOTNET_ThreadPool_UnfairSemaphoreSpinLimit": "0"
+        }
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 32,
+        "seconds": 6,
+        "tag": "eight1",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6,
+        "tag": "eight1",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6,
+        "tag": "eight1",
+        "workers": 12
+      }
+    },
+    {
+      "server": {
+        "arm": "stock",
+        "cores": 8,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 32,
+        "seconds": 6,
+        "tag": "eight1",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6,
+        "tag": "eight1",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6,
+        "tag": "eight1",
+        "workers": 12
+      }
+    },
+    {
+      "server": {
+        "arm": "defer5",
+        "cores": 0,
+        "env": {
+          "DOTNET_ThreadPool_UnfairSemaphoreSpinLimit": "0"
+        }
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*1",
+        "k": 1,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*2",
+        "k": 2,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*4",
+        "k": 4,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "server": {
+        "arm": "pr138808",
+        "cores": 0,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*1",
+        "k": 1,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*2",
+        "k": 2,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*4",
+        "k": 4,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "server": {
+        "arm": "stock",
+        "cores": 0,
+        "env": {
+          "DOTNET_ThreadPool_UnfairSemaphoreSpinLimit": "0"
+        }
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*1",
+        "k": 1,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*2",
+        "k": 2,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*4",
+        "k": 4,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "server": {
+        "arm": "defer5",
+        "cores": 0,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*1",
+        "k": 1,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*2",
+        "k": 2,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*4",
+        "k": 4,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "server": {
+        "arm": "stock",
+        "cores": 0,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*1",
+        "k": 1,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*2",
+        "k": 2,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*4",
+        "k": 4,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "server": {
+        "arm": "stock",
+        "cores": 0,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*1",
+        "k": 1,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*2",
+        "k": 2,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*4",
+        "k": 4,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "server": {
+        "arm": "defer5",
+        "cores": 0,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*1",
+        "k": 1,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*2",
+        "k": 2,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*4",
+        "k": 4,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "server": {
+        "arm": "stock",
+        "cores": 0,
+        "env": {
+          "DOTNET_ThreadPool_UnfairSemaphoreSpinLimit": "0"
+        }
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*1",
+        "k": 1,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*2",
+        "k": 2,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*4",
+        "k": 4,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "server": {
+        "arm": "pr138808",
+        "cores": 0,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*1",
+        "k": 1,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*2",
+        "k": 2,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*4",
+        "k": 4,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "server": {
+        "arm": "defer5",
+        "cores": 0,
+        "env": {
+          "DOTNET_ThreadPool_UnfairSemaphoreSpinLimit": "0"
+        }
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*1",
+        "k": 1,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*2",
+        "k": 2,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*4",
+        "k": 4,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    }
+  ],
+  "keep": true,
+  "audit_client": true,
+  "budget_s": 1150
+}

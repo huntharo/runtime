@@ -1,0 +1,54 @@
+[
+  {
+    "record": 2048,
+    "sha256": "5e24b3ff87a6686169781d7546d4b82db8428e5ed074989a4d6053e588910810",
+    "mode": "queued",
+    "lanes": 256,
+    "rate": 16454,
+    "seconds": 6,
+    "warmup_ms": 1000,
+    "burst": 1,
+    "deadline_us": 5000,
+    "workers": 12,
+    "seed": 20261229
+  },
+  {
+    "record": 2048,
+    "sha256": "45e4697d60c493bf78122cc1a5b4bd51edce3ad64d388df21f06c185d079e319",
+    "mode": "queued",
+    "lanes": 256,
+    "rate": 32908,
+    "seconds": 6,
+    "warmup_ms": 1000,
+    "burst": 1,
+    "deadline_us": 5000,
+    "workers": 12,
+    "seed": 20261229
+  },
+  {
+    "record": 2048,
+    "sha256": "61e8cbf9cf21971c34cc1971fd860d32f4e75e0c1ec25f08f06a1fa819b9223b",
+    "mode": "queued",
+    "lanes": 256,
+    "rate": 65816,
+    "seconds": 6,
+    "warmup_ms": 1000,
+    "burst": 1,
+    "deadline_us": 5000,
+    "workers": 12,
+    "seed": 20261229
+  },
+  {
+    "record": 2048,
+    "sha256": "c6b9cd9ea7e0d3fe8a21e3b324a43017540eaf00389c619ee6cfeb42d9d76d98",
+    "mode": "capacity",
+    "lanes": 128,
+    "rate": 0,
+    "seconds": 6,
+    "warmup_ms": 1000,
+    "burst": 1,
+    "deadline_us": 5000,
+    "workers": 12,
+    "seed": 20261229
+  }
+]
