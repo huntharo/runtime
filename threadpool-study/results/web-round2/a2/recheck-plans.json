@@ -1,0 +1,41 @@
+[
+  {
+    "record": 4096,
+    "sha256": "bc6d760a933e664684e88785a743c0802c43cae2734ca79b426d279033520eaa",
+    "mode": "capacity",
+    "lanes": 32,
+    "rate": 0,
+    "seconds": 6,
+    "warmup_ms": 1000,
+    "burst": 1,
+    "deadline_us": 5000,
+    "workers": 12,
+    "seed": 20261229
+  },
+  {
+    "record": 4096,
+    "sha256": "e5c600677c19c3fe5d29a4884ada80ea49c4b7b34654f3ada9b10c2cfb51321a",
+    "mode": "capacity",
+    "lanes": 128,
+    "rate": 0,
+    "seconds": 6,
+    "warmup_ms": 1000,
+    "burst": 1,
+    "deadline_us": 5000,
+    "workers": 12,
+    "seed": 20261229
+  },
+  {
+    "record": 4096,
+    "sha256": "68b334fc86bab2d0b8ab7b6ce2bc7996547f3f111348101856f3d6c7e672d44f",
+    "mode": "capacity",
+    "lanes": 512,
+    "rate": 0,
+    "seconds": 6,
+    "warmup_ms": 1000,
+    "burst": 1,
+    "deadline_us": 5000,
+    "workers": 12,
+    "seed": 20261229
+  }
+]
