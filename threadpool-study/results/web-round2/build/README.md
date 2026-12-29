@@ -22,3 +22,9 @@ Each pair’s `*-plans.json` contains the actual custom driver plan parameters, 
 Use [the rebuild instructions](../../../websvc/aws/ROUND2.md#rebuilding-the-candidate) to generate the managed patch. Its SHA-256 is `1160b16bcaeaf20a1f1feb93749217dbef29031a44923bd44c42123553864fb5`. The builder reports the resulting Git tree after applying it to the same base as the original bundles. The validation bundles add the candidate and a separate rebuild of stock. Only the original stock variant is used in the comparison.
 
 * The x86 [archive](bundle-x64.sha), [library hashes](SHA256SUMS-b4-x64.txt), [source tree](trees-b4-x64.txt) and [toolchain](BUILD-INFO-b4-x64.txt) show the inputs to the validation pair. Both stock builds have the same digest, and the 14 original entries still match.
+
+## Combined revisions 4 and 5
+
+The [rebuild instructions](../../../websvc/aws/ROUND2.md#rebuilding-the-candidate) specify the two independent patches. The revision 5 patch SHA-256 is `759beff009cbae5a630bfec2a4102a1ce0b68bc141f2ffca54158f4d3b43d7f3`. The second x86 build used both patches, each applied separately to the original base. The combined bundle preserves all 16 hashes in the earlier revision 4 manifest.
+
+* The x86 [archive](bundle-b5-x64.sha), [library hashes](SHA256SUMS-b5-x64.txt), [source trees](trees-b5-x64.txt) and [toolchain](BUILD-INFO-b5-x64.txt) correspond to x5.
