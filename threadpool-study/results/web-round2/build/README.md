@@ -16,3 +16,9 @@ The offline Crush Test Dev MCP v0.2.0 reference checks below are provided to dis
 | Quick estimate | 32 windows | `074b1b91e45063bd117b845e3c50c17388ab46bf29147f1463e8c3c4ba9d05d5` |
 
 Each pair’s `*-plans.json` contains the actual custom driver plan parameters, fixture size and verified SHA-256. Insert the contents of the matching `routes-*.json` in the routes field and remove record and sha256 before checking a plan. A capacity plan has zero scheduled arrivals by design. The HTTP driver still records every attempted request. No AWS identifiers are needed to reproduce a plan check.
+
+## Revision 4
+
+Use [the rebuild instructions](../../../websvc/aws/ROUND2.md#rebuilding-the-candidate) to generate the managed patch. Its SHA-256 is `1160b16bcaeaf20a1f1feb93749217dbef29031a44923bd44c42123553864fb5`. The builder reports the resulting Git tree after applying it to the same base as the original bundles. The validation bundles add the candidate and a separate rebuild of stock. Only the original stock variant is used in the comparison.
+
+* The x86 [archive](bundle-x64.sha), [library hashes](SHA256SUMS-b4-x64.txt), [source tree](trees-b4-x64.txt) and [toolchain](BUILD-INFO-b4-x64.txt) show the inputs to the validation pair. Both stock builds have the same digest, and the 14 original entries still match.
