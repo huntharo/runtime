@@ -1,0 +1,19 @@
+active samples 1449, waiting 29576
+ 61.6%  uint64 [tpbench] Program::Work(uint64,int32)[Optimized]
+ 19.7%  mach_absolute_time
+  4.8%  __psynch_cvsignal
+  1.9%  instance object ThreadPoolWorkQueue::Dequeue(class ThreadPoolWorkQueueThreadLocals,bool&)[O
+  1.9%  swtch_pri
+  0.8%  instance uint64 [tpbench] Program+<>c__DisplayClass16_0::<Expected>b__0(int32)[Optimized]
+  0.8%  instance bool ConcurrentQueueSegment`1[System.__Canon]::TryEnqueue(!0)[Optimized]
+  0.8%  stub WriteBarrier<WriteBarrier>
+  0.6%  instance void PortableThreadPool::EnsureWorkerRequested()[Optimized]
+  0.5%  __psynch_mutexwait
+  0.5%  instance void System.Runtime.CompilerServices.YieldAwaitable+YieldAwaiter::System.Runtime.CompilerServices.IStateMach
+  0.5%  void ExecutionContext::RunFromThreadPoolDispatchLoop(class Thread,class Ex
+  0.5%  valuetype ThreadPoolWorkQueue/DispatchResult ThreadPoolWorkQueue::Dispatch(bool)[Optimized]
+  0.4%  instance void ThreadPoolWorkQueue::Enqueue(object,bool)[Optimized]
+  0.4%  _tlv_get_addr
+  0.3%  void PortableThreadPool+WorkerThread::MaybeAddWorkingWorker(class PortableThreadPool)[Optim
+  0.3%  ???
+  0.3%  class Tasks.TaskScheduler Tasks.TaskScheduler::get_InternalCurrent()[Optimized]

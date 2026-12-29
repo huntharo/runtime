@@ -1,0 +1,6 @@
+scen=io c=10 work=100 ops=80000 warmms=1 | tput 174028 cpus 0.58
+   per op: signal=0.299 fastclaim=0.095 spinstart=0.193 spinclaim=0.184 spinout=0.009 caprefuse=0.009 nospinwait=0.002 park=0.047 wake=0.047 wakenosignal=0.027 disp_regular=0.200 disp_spurious=0.099 nospin_ret=0.002 next_yes=0.298 next_no=0.001 ensurecall=3.000 newrequest=0.159 items=3.000 spin_us=7.002 disp_us=1.575 park_us=63.283
+   gauges: {'g_spinnercap_x100': 419, 'g_spinlimit_us': 25, 'g_wake_us': 7} | avg spin 36.4 us, avg park 1350 us
+scen=chain c=1 work=50 ops=200000 warmms | tput 9063033 cpus 1.23
+   per op: signal=0.006 fastclaim=0.003 nospinwait=0.002 park=0.002 wake=0.002 disp_regular=0.003 disp_spurious=0.002 nospin_ret=0.002 next_yes=0.006 ensurecall=1.000 newrequest=0.006 items=1.000 spin_us=0.001 disp_us=0.220 park_us=3.236
+   gauges: {'g_spinnercap_x100': 100, 'g_spinlimit_us': 10, 'g_wake_us': 7} | avg spin 3.3 us, avg park 1396 us
