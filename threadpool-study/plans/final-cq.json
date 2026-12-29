@@ -1,0 +1,17 @@
+{
+ "dll": "/tmp/threadpool-study/bench-out/tpbench.dll",
+ "timeout": 30,
+ "arms": {
+  "stock": {
+   "host": "/tmp/threadpool-study/arms/stock/dotnet"
+  },
+  "fix": {
+   "host": "/tmp/threadpool-study/arms/fix2/dotnet"
+  }
+ },
+ "cases": {
+  "cq-c1": "scen=cq c=1 ops=20000000",
+  "cq-c4": "scen=cq c=4 ops=4000000",
+  "cq-c18": "scen=cq c=18 ops=2000000"
+ }
+}
