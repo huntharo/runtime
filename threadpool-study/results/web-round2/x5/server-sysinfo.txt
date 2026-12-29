@@ -1,0 +1,17 @@
+Linux 7.0.0-1021-aws x86_64
+16
+Model name:                              AMD EPYC 9R14
+Thread(s) per core:                      1
+Core(s) per socket:                      16
+Socket(s):                               1
+BogoMIPS:                                5199.99
+L2 cache:                                16 MiB (16 instances)
+L3 cache:                                64 MiB (2 instances)
+Mem:              30           0          29           0           0          29
+Current hardware settings:
+RX:		n/a
+TX:		n/a
+Other:		n/a
+Combined:	8
+always [madvise] never
+no cpufreq
