@@ -1,0 +1,65 @@
+                                              stock                  | pr138808               | defer3base             | defer3                
+chains=8  links=20000 work=1us local=False    16.18 cpus   3931k/s   |  8.71 cpus   4228k/s   |  7.83 cpus   4474k/s   |  7.80 cpus   4458k/s  
+chains=1  links=400000 work=1us local=False    7.72 cpus    630k/s   |  1.65 cpus    684k/s   |  1.01 cpus    930k/s   |  1.01 cpus    912k/s  
+chains=2  links=400000 work=1us local=False    8.75 cpus   1187k/s   |  2.64 cpus   1440k/s   |  2.00 cpus   1624k/s   |  2.01 cpus   1625k/s  
+chains=4  links=400000 work=1us local=False   11.18 cpus   2167k/s   |  4.43 cpus   2456k/s   |  3.97 cpus   3035k/s   |  3.98 cpus   3061k/s  
+chains=8  links=400000 work=1us local=False   15.57 cpus   4024k/s   |  9.57 cpus   4125k/s   |  7.91 cpus   4648k/s   |  7.92 cpus   4513k/s  
+chains=16 links=400000 work=1us local=False   15.79 cpus   5500k/s   | 15.94 cpus   5658k/s   | 15.76 cpus   5706k/s   | 15.48 cpus   5633k/s  
+chains=1  links=400000 work=1us local=True     7.73 cpus    679k/s   |  1.64 cpus    745k/s   |  1.01 cpus    947k/s   |  1.01 cpus    948k/s  
+chains=2  links=400000 work=1us local=True     8.92 cpus   1439k/s   |  2.72 cpus   1665k/s   |  2.00 cpus   1888k/s   |  2.00 cpus   1886k/s  
+chains=4  links=400000 work=1us local=True    11.00 cpus   2993k/s   |  4.73 cpus   3512k/s   |  3.96 cpus   3743k/s   |  3.95 cpus   3736k/s  
+chains=8  links=400000 work=1us local=True    15.24 cpus   5903k/s   |  8.33 cpus   6694k/s   |  7.78 cpus   7237k/s   |  7.60 cpus   7016k/s  
+chains=16 links=400000 work=1us local=True    15.49 cpus  12940k/s   | 14.31 cpus  12217k/s   | 14.30 cpus  13169k/s   | 14.69 cpus  13493k/s  
+chains=1  links=100000 work=20us local=False   2.11 cpus     48k/s   |  1.11 cpus     47k/s   |  1.01 cpus     50k/s   |  1.00 cpus     50k/s  
+chains=4  links=100000 work=20us local=False   5.18 cpus    194k/s   |  4.14 cpus    191k/s   |  4.00 cpus    197k/s   |  3.99 cpus    197k/s  
+fork-join rounds=20000 work=10us              11 us/round            | 12 us/round            | 20 us/round            | 20 us/round           
+fork-join rounds=20000 work=25us              27 us/round            | 28 us/round            | 44 us/round            | 27 us/round           
+fork-join rounds=20000 work=50us              51 us/round            | 52 us/round            | 52 us/round            | 52 us/round           
+fork-join rounds=10000 work=100us             102 us/round           | 102 us/round           | 102 us/round           | 102 us/round          
+fork-join rounds=10000 work=200us             205 us/round           | 203 us/round           | 202 us/round           | 202 us/round          
+fork-join rounds=2000 work=2000us             2005 us/round          | 2003 us/round          | 2018 us/round          | 2003 us/round         
+burst items=20000 work=20us:                  wall 25.6 ms cpu 408   | wall 24.9 ms cpu 408   | wall 24.3 ms cpu 414   | wall 24.1 ms cpu 413  
+burst items=20000 work=20us:                  wall 25.9 ms cpu 375   | wall 23.6 ms cpu 410   | wall 23.6 ms cpu 412   | wall 23.9 ms cpu 413  
+burst items=20000 work=20us:                  wall 25.2 ms cpu 387   | wall 23.9 ms cpu 409   | wall 24.7 ms cpu 364   | wall 26.2 ms cpu 413  
+burst items=2000 work=200us:                  wall 24.4 ms cpu 394   | wall 23.4 ms cpu 397   | wall 26.3 ms cpu 398   | wall 23.6 ms cpu 395  
+burst items=2000 work=200us:                  wall 24.4 ms cpu 393   | wall 22.7 ms cpu 397   | wall 23.2 ms cpu 394   | wall 23.2 ms cpu 393  
+burst items=2000 work=200us:                  wall 24.2 ms cpu 396   | wall 23.1 ms cpu 397   | wall 23.2 ms cpu 391   | wall 24.1 ms cpu 394  
+burst from a worker items=20000 work=20us:    wall 26.0 ms cpu 408   | wall 24.0 ms cpu 411   | wall 25.4 ms cpu 403   | wall 25.5 ms cpu 411  
+burst from a worker items=20000 work=20us:    wall 25.1 ms cpu 407   | wall 23.8 ms cpu 408   | wall 25.2 ms cpu 411   | wall 26.3 ms cpu 408  
+burst from a worker items=20000 work=20us:    wall 24.9 ms cpu 407   | wall 23.8 ms cpu 410   | wall 25.0 ms cpu 357   | wall 25.6 ms cpu 409  
+== defer3base stall
+procs=18 minWorkers=18 corelib=efc6eab8-b5a8-4c7d-845c-b8dbae295cf9 deferral=default
+chains=8  links=20000 work=1us local=False wall=37ms cpu=285ms cpus=7.78 items/s=4357902
+queue, then return                           local=False n=60 p50=1us p90=2us max=47us
+queue, then wait on a kernel event           local=False n=60 p50=742us p90=1123us max=1144us
+queue, then wait on a slim event             local=False n=60 p50=741us p90=1117us max=1136us
+queue, then Thread.Sleep(20)                 local=False n=30 p50=478us p90=1100us max=1143us
+queue, then compute for 20 ms                local=False n=30 p50=1064us p90=1122us max=1125us
+queue two, then compute for 20 ms            local=False n=30 p50=2us p90=5us max=125us
+Task.Run(...).Wait()                         local=False n=60 p50=2us p90=4us max=343us
+queue, then return                           local=True  n=60 p50=3us p90=5us max=7us
+queue, then wait on a kernel event           local=True  n=60 p50=723us p90=1091us max=1132us
+queue, then wait on a slim event             local=True  n=60 p50=714us p90=1119us max=2487us
+queue, then Thread.Sleep(20)                 local=True  n=30 p50=652us p90=1100us max=1115us
+queue, then compute for 20 ms                local=True  n=30 p50=1025us p90=1124us max=1124us
+queue two, then compute for 20 ms            local=True  n=30 p50=4us p90=10us max=11us
+Task.Run(...).Wait()                         local=True  n=60 p50=3us p90=8us max=34us
+queued from outside during a long item       local=False n=30 p50=1068us p90=1122us max=1124us
+== defer3 stall
+procs=18 minWorkers=18 corelib=d1e86b62-5527-4997-8802-ca125dad19e0 deferral=default
+chains=8  links=20000 work=1us local=False wall=36ms cpu=282ms cpus=7.79 items/s=4427636
+queue, then return                           local=False n=60 p50=1us p90=2us max=44us
+queue, then wait on a kernel event           local=False n=60 p50=726us p90=1114us max=1145us
+queue, then wait on a slim event             local=False n=60 p50=758us p90=1119us max=1138us
+queue, then Thread.Sleep(20)                 local=False n=30 p50=710us p90=1106us max=1126us
+queue, then compute for 20 ms                local=False n=30 p50=859us p90=1120us max=1127us
+queue two, then compute for 20 ms            local=False n=30 p50=2us p90=7us max=12us
+Task.Run(...).Wait()                         local=False n=60 p50=5us p90=11us max=306us
+queue, then return                           local=True  n=60 p50=3us p90=5us max=9us
+queue, then wait on a kernel event           local=True  n=60 p50=736us p90=1109us max=1124us
+queue, then wait on a slim event             local=True  n=60 p50=758us p90=1118us max=1150us
+queue, then Thread.Sleep(20)                 local=True  n=30 p50=426us p90=1103us max=1152us
+queue, then compute for 20 ms                local=True  n=30 p50=1085us p90=1123us max=1124us
+queue two, then compute for 20 ms            local=True  n=30 p50=2us p90=11us max=31us
+Task.Run(...).Wait()                         local=True  n=60 p50=2us p90=6us max=11us
+queued from outside during a long item       local=False n=30 p50=1034us p90=1118us max=1121us

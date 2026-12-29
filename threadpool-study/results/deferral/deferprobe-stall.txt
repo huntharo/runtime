@@ -1,0 +1,36 @@
+== pr138808
+procs=18 minWorkers=18 corelib=5334f591-1265-42bb-b17d-1a6719e7c1cf deferral=default
+chains=8  links=20000 work=1us local=False wall=39ms cpu=353ms cpus=9.15 items/s=4149118
+queue, then return                           local=False n=60 p50=1us p90=7us max=46us
+queue, then wait on a kernel event           local=False n=60 p50=4us p90=6us max=11us
+queue, then wait on a slim event             local=False n=60 p50=5us p90=7us max=25us
+queue, then Thread.Sleep(20)                 local=False n=30 p50=5us p90=9us max=17us
+queue, then compute for 20 ms                local=False n=30 p50=2us p90=10us max=12us
+queue two, then compute for 20 ms            local=False n=30 p50=1us p90=3us max=4us
+Task.Run(...).Wait()                         local=False n=60 p50=7us p90=10us max=14us
+queue, then return                           local=True  n=60 p50=2us p90=6us max=7us
+queue, then wait on a kernel event           local=True  n=60 p50=2us p90=7us max=12us
+queue, then wait on a slim event             local=True  n=60 p50=4us p90=7us max=17us
+queue, then Thread.Sleep(20)                 local=True  n=30 p50=2us p90=5us max=6us
+queue, then compute for 20 ms                local=True  n=30 p50=4us p90=21us max=416us
+queue two, then compute for 20 ms            local=True  n=30 p50=4us p90=11us max=15us
+Task.Run(...).Wait()                         local=True  n=60 p50=2us p90=4us max=7us
+queued from outside during a long item       local=False n=30 p50=5us p90=19us max=228us
+== defer
+procs=18 minWorkers=18 corelib=da5f3a75-afd1-46f6-8316-c9ad0b3d3669 deferral=default
+chains=8  links=20000 work=1us local=False wall=39ms cpu=310ms cpus=7.87 items/s=4057258
+queue, then return                           local=False n=60 p50=4us p90=8us max=46us
+queue, then wait on a kernel event           local=False n=60 p50=495us p90=1241us max=1266us
+queue, then wait on a slim event             local=False n=60 p50=497us p90=1248us max=1266us
+queue, then Thread.Sleep(20)                 local=False n=30 p50=974us p90=1232us max=1249us
+queue, then compute for 20 ms                local=False n=30 p50=972us p90=1252us max=1256us
+queue two, then compute for 20 ms            local=False n=30 p50=3us p90=11us max=89us
+Task.Run(...).Wait()                         local=False n=60 p50=2us p90=13us max=265us
+queue, then return                           local=True  n=60 p50=2us p90=4us max=7us
+queue, then wait on a kernel event           local=True  n=60 p50=504us p90=1245us max=1256us
+queue, then wait on a slim event             local=True  n=60 p50=508us p90=1250us max=1262us
+queue, then Thread.Sleep(20)                 local=True  n=30 p50=790us p90=1244us max=1255us
+queue, then compute for 20 ms                local=True  n=30 p50=628us p90=1251us max=1252us
+queue two, then compute for 20 ms            local=True  n=30 p50=2us p90=10us max=13us
+Task.Run(...).Wait()                         local=True  n=60 p50=4us p90=9us max=36us
+queued from outside during a long item       local=False n=30 p50=1020us p90=1248us max=1254us

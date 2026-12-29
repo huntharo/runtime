@@ -1,0 +1,80 @@
+== stock
+procs=18 minWorkers=18 corelib=186bf116-d1e6-4a40-abf4-c205a065df32 deferral=default
+chains=8  links=20000 work=1us local=False wall=40ms cpu=594ms cpus=14.68 items/s=3956866
+chains=1  links=400000 work=1us local=False wall=644ms cpu=4786ms cpus=7.43 items/s=620658
+chains=2  links=400000 work=1us local=False wall=680ms cpu=6089ms cpus=8.96 items/s=1177326
+chains=4  links=400000 work=1us local=False wall=723ms cpu=8209ms cpus=11.35 items/s=2212858
+chains=8  links=400000 work=1us local=False wall=797ms cpu=12621ms cpus=15.84 items/s=4016672
+chains=1  links=400000 work=1us local=True  wall=606ms cpu=4824ms cpus=7.96 items/s=660385
+chains=2  links=400000 work=1us local=True  wall=552ms cpu=4926ms cpus=8.92 items/s=1448594
+chains=4  links=400000 work=1us local=True  wall=532ms cpu=5882ms cpus=11.06 items/s=3007628
+chains=8  links=400000 work=1us local=True  wall=544ms cpu=8261ms cpus=15.19 items/s=5885530
+chains=1  links=100000 work=20us local=False wall=2079ms cpu=4399ms cpus=2.12 items/s=48106
+chains=4  links=100000 work=20us local=False wall=2066ms cpu=10710ms cpus=5.18 items/s=193641
+fork-join rounds=20000 work=50us each: wall=1023ms cpu=2860ms per round=51us (serial would be 100us)
+fork-join rounds=10000 work=200us each: wall=2022ms cpu=4463ms per round=202us (serial would be 400us)
+fork-join rounds=2000 work=2000us each: wall=4007ms cpu=8097ms per round=2003us (serial would be 4000us)
+== pr138808
+procs=18 minWorkers=18 corelib=5334f591-1265-42bb-b17d-1a6719e7c1cf deferral=default
+chains=8  links=20000 work=1us local=False wall=38ms cpu=334ms cpus=8.89 items/s=4264942
+chains=1  links=400000 work=1us local=False wall=576ms cpu=976ms cpus=1.69 items/s=694346
+chains=2  links=400000 work=1us local=False wall=553ms cpu=1474ms cpus=2.67 items/s=1447349
+chains=4  links=400000 work=1us local=False wall=545ms cpu=2579ms cpus=4.73 items/s=2937633
+chains=8  links=400000 work=1us local=False wall=763ms cpu=7245ms cpus=9.49 items/s=4192602
+chains=1  links=400000 work=1us local=True  wall=546ms cpu=826ms cpus=1.51 items/s=732466
+chains=2  links=400000 work=1us local=True  wall=477ms cpu=1279ms cpus=2.68 items/s=1675624
+chains=4  links=400000 work=1us local=True  wall=454ms cpu=2140ms cpus=4.72 items/s=3528019
+chains=8  links=400000 work=1us local=True  wall=471ms cpu=3961ms cpus=8.40 items/s=6788318
+chains=1  links=100000 work=20us local=False wall=2074ms cpu=2323ms cpus=1.12 items/s=48209
+chains=4  links=100000 work=20us local=False wall=2061ms cpu=8550ms cpus=4.15 items/s=194034
+fork-join rounds=20000 work=50us each: wall=1033ms cpu=2119ms per round=52us (serial would be 100us)
+fork-join rounds=10000 work=200us each: wall=2024ms cpu=4079ms per round=202us (serial would be 400us)
+fork-join rounds=2000 work=2000us each: wall=4039ms cpu=8004ms per round=2020us (serial would be 4000us)
+== deferbase
+procs=18 minWorkers=18 corelib=bfb87268-a667-43f2-bb3e-7f6145f4194e deferral=default
+chains=8  links=20000 work=1us local=False wall=44ms cpu=328ms cpus=7.46 items/s=3641654
+chains=1  links=400000 work=1us local=False wall=435ms cpu=441ms cpus=1.01 items/s=920378
+chains=2  links=400000 work=1us local=False wall=520ms cpu=1042ms cpus=2.00 items/s=1538442
+chains=4  links=400000 work=1us local=False wall=562ms cpu=2254ms cpus=4.01 items/s=2846531
+chains=8  links=400000 work=1us local=False wall=787ms cpu=6312ms cpus=8.02 items/s=4068116
+chains=1  links=400000 work=1us local=True  wall=420ms cpu=423ms cpus=1.01 items/s=952495
+chains=2  links=400000 work=1us local=True  wall=461ms cpu=925ms cpus=2.01 items/s=1735272
+chains=4  links=400000 work=1us local=True  wall=457ms cpu=1832ms cpus=4.01 items/s=3499992
+chains=8  links=400000 work=1us local=True  wall=544ms cpu=4354ms cpus=8.00 items/s=5882790
+chains=1  links=100000 work=20us local=False wall=2008ms cpu=2019ms cpus=1.01 items/s=49810
+chains=4  links=100000 work=20us local=False wall=2035ms cpu=8138ms cpus=4.00 items/s=196603
+fork-join rounds=20000 work=50us each: wall=1184ms cpu=2118ms per round=59us (serial would be 100us)
+fork-join rounds=10000 work=200us each: wall=2050ms cpu=4303ms per round=205us (serial would be 400us)
+fork-join rounds=2000 work=2000us each: wall=4006ms cpu=8098ms per round=2003us (serial would be 4000us)
+== defer
+procs=18 minWorkers=18 corelib=da5f3a75-afd1-46f6-8316-c9ad0b3d3669 deferral=default
+chains=8  links=20000 work=1us local=False wall=40ms cpu=312ms cpus=7.84 items/s=4013021
+chains=1  links=400000 work=1us local=False wall=438ms cpu=444ms cpus=1.01 items/s=913239
+chains=2  links=400000 work=1us local=False wall=523ms cpu=1049ms cpus=2.01 items/s=1530799
+chains=4  links=400000 work=1us local=False wall=536ms cpu=2132ms cpus=3.98 items/s=2985883
+chains=8  links=400000 work=1us local=False wall=771ms cpu=6104ms cpus=7.92 items/s=4152526
+chains=1  links=400000 work=1us local=True  wall=420ms cpu=422ms cpus=1.01 items/s=951858
+chains=2  links=400000 work=1us local=True  wall=458ms cpu=915ms cpus=2.00 items/s=1747237
+chains=4  links=400000 work=1us local=True  wall=459ms cpu=1826ms cpus=3.98 items/s=3485686
+chains=8  links=400000 work=1us local=True  wall=547ms cpu=4311ms cpus=7.88 items/s=5850168
+chains=1  links=100000 work=20us local=False wall=2008ms cpu=2022ms cpus=1.01 items/s=49789
+chains=4  links=100000 work=20us local=False wall=2031ms cpu=8119ms cpus=4.00 items/s=196947
+fork-join rounds=20000 work=50us each: wall=1974ms cpu=2032ms per round=99us (serial would be 100us)
+fork-join rounds=10000 work=200us each: wall=3782ms cpu=4053ms per round=378us (serial would be 400us)
+fork-join rounds=2000 work=2000us each: wall=4008ms cpu=8022ms per round=2004us (serial would be 4000us)
+== defer level 1
+procs=18 minWorkers=18 corelib=da5f3a75-afd1-46f6-8316-c9ad0b3d3669 deferral=1
+chains=8  links=20000 work=1us local=False wall=40ms cpu=313ms cpus=7.85 items/s=4013563
+chains=1  links=400000 work=1us local=False wall=437ms cpu=442ms cpus=1.01 items/s=915378
+chains=2  links=400000 work=1us local=False wall=520ms cpu=1044ms cpus=2.01 items/s=1538291
+chains=4  links=400000 work=1us local=False wall=565ms cpu=2249ms cpus=3.98 items/s=2830061
+chains=8  links=400000 work=1us local=False wall=795ms cpu=6276ms cpus=7.90 items/s=4026985
+chains=1  links=400000 work=1us local=True  wall=421ms cpu=423ms cpus=1.01 items/s=950052
+chains=2  links=400000 work=1us local=True  wall=459ms cpu=917ms cpus=2.00 items/s=1741056
+chains=4  links=400000 work=1us local=True  wall=465ms cpu=1848ms cpus=3.97 items/s=3438458
+chains=8  links=400000 work=1us local=True  wall=549ms cpu=4329ms cpus=7.89 items/s=5829811
+chains=1  links=100000 work=20us local=False wall=2008ms cpu=2019ms cpus=1.01 items/s=49795
+chains=4  links=100000 work=20us local=False wall=2035ms cpu=8137ms cpus=4.00 items/s=196539
+fork-join rounds=20000 work=50us each: wall=1973ms cpu=2031ms per round=99us (serial would be 100us)
+fork-join rounds=10000 work=200us each: wall=3782ms cpu=4056ms per round=378us (serial would be 400us)
+fork-join rounds=2000 work=2000us each: wall=4013ms cpu=8016ms per round=2007us (serial would be 4000us)

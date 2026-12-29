@@ -1,0 +1,39 @@
+20 runs, 0 errors/stops, arms: stock+UnfairSemaphoreSpinLimit=0, pr138808+UnfairSemaphoreSpinLimit=0, ours+UnfairSemaphoreSpinLimit=0
+runs with a wrong or failed reply: 0; network allowance exceeded in: 0; max load generator CPUs: 2.611; max steal: 0.0
+  R1 = 12842
+  CAP = 130664
+  warm stock+UnfairSemaphoreSpinLimit=0 cores=0  passes [33012, 136908, 145054, 141269, 143646]
+  warm pr138808+UnfairSemaphoreSpinLimit=0 cores=0  passes [50052, 142880, 140318, 144616, 142708]
+  warm stock+UnfairSemaphoreSpinLimit=0 cores=2  passes [4472, 19070, 23049, 24139, 23131, 24197, 23064, 22191, 23000, 23226, 23044, 22764]
+  warm stock+UnfairSemaphoreSpinLimit=0 cores=4  passes [9530, 40504, 45548, 43076, 42803]
+  warm ours+UnfairSemaphoreSpinLimit=0 cores=2  passes [4169, 17471, 18951, 19430, 19646, 19741, 20584, 20140, 20451, 20220, 19920, 20513]
+  warm ours+UnfairSemaphoreSpinLimit=0 cores=4  passes [8935, 37939, 41360, 40379, 41485]
+
+Closed loop: requests/s (CPUs used by the service; whole-system busy CPUs), best lane count per cell
+  2 cpu    | stock+UnfairSemaphoreSpinLimit=0:    22806 ( 1.99;  1.99) L128 | pr138808+UnfairSemaphoreSpinLimit=0: - | ours+UnfairSemaphoreSpinLimit=0:    20362 ( 1.98;  1.99) L32
+  4 cpu    | stock+UnfairSemaphoreSpinLimit=0:    45606 ( 3.95;  3.95) L128 | pr138808+UnfairSemaphoreSpinLimit=0: - | ours+UnfairSemaphoreSpinLimit=0:    42039 ( 3.95;  3.94) L128
+  default  | stock+UnfairSemaphoreSpinLimit=0:   149318 (14.24; 14.19) L512 | pr138808+UnfairSemaphoreSpinLimit=0:   159768 (14.62; 14.56) L512 | ours+UnfairSemaphoreSpinLimit=0: - | pr138808+UnfairSemaphoreSpinLimit=0/stock+UnfairSemaphoreSpinLimit=0 1.070
+  by lane count:
+     2 stock+UnfairSemaphoreSpinLimit=0 L32: 22694 p99 2.8ms  L128: 22806 p99 9.1ms
+     2 ours+UnfairSemaphoreSpinLimit=0 L32: 20362 p99 4.1ms  L128: 20144 p99 10.4ms
+     4 stock+UnfairSemaphoreSpinLimit=0 L32: 41783 p99 2.0ms  L128: 45606 p99 5.5ms
+     4 ours+UnfairSemaphoreSpinLimit=0 L32: 39788 p99 2.0ms  L128: 42039 p99 6.2ms
+     0 stock+UnfairSemaphoreSpinLimit=0 L512: 149318 p99 6.9ms
+     0 pr138808+UnfairSemaphoreSpinLimit=0 L512: 159768 p99 6.2ms
+
+Fixed arrival rate on defaults: CPUs used by the service / whole system, CPU microseconds per request, p50 / p99 / p99.9 latency (ms)
+  0.25 x R1 = 3210/s
+    stock+UnfairSemaphoreSpinLimit=0 ladder-spin0   0.53 /   0.51 CPUs   165.7 us/req     0.18 /    0.21 /    0.99  switches/s   22332  threads 70
+    pr138808+UnfairSemaphoreSpinLimit=0 ladder-spin0   0.50 /   0.48 CPUs   155.1 us/req     0.18 /    0.26 /    1.02  switches/s   18321  threads 74
+  1 x R1 = 12842/s
+    stock+UnfairSemaphoreSpinLimit=0 ladder-spin0   1.81 /   1.73 CPUs   141.3 us/req     0.17 /    0.42 /    0.86  switches/s   66430  threads 69
+    pr138808+UnfairSemaphoreSpinLimit=0 ladder-spin0   1.81 /   1.74 CPUs   141.3 us/req     0.17 /    0.47 /    1.02  switches/s   65042  threads 71
+  2 x R1 = 25684/s
+    stock+UnfairSemaphoreSpinLimit=0 ladder-spin0   3.37 /   3.25 CPUs   131.3 us/req     0.17 /    1.24 /    1.49  switches/s   99154  threads 63
+    pr138808+UnfairSemaphoreSpinLimit=0 ladder-spin0   3.38 /   3.28 CPUs   131.7 us/req     0.17 /    0.79 /    0.93  switches/s  103663  threads 71
+  4 x R1 = 51368/s
+    stock+UnfairSemaphoreSpinLimit=0 ladder-spin0   6.04 /   5.90 CPUs   117.5 us/req     0.17 /    0.96 /    1.21  switches/s  125413  threads 64
+    pr138808+UnfairSemaphoreSpinLimit=0 ladder-spin0   6.13 /   6.00 CPUs   119.3 us/req     0.17 /    1.06 /    2.62  switches/s  121543  threads 68
+  8 x R1 = 102736/s
+    stock+UnfairSemaphoreSpinLimit=0 ladder-spin0  11.08 /  10.81 CPUs   107.8 us/req     0.22 /    2.17 /    3.57  switches/s   96650  threads 62
+    pr138808+UnfairSemaphoreSpinLimit=0 ladder-spin0  11.07 /  10.78 CPUs   107.8 us/req     0.23 /    2.48 /    5.25  switches/s   89169  threads 64

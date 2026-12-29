@@ -1,0 +1,5 @@
+e1cfb866181eddd7a372e6b3a94a7b80000d5a81c9a8d787c85a9c6170f9b221  roots/ours-pr/shared/Microsoft.NETCore.App/12.0.0-alpha.1.26609.104/System.Private.CoreLib.dll
+2456adaa2afabb1dbc69c2c7350e0de28d88c52c2a0fafe42a845f04271f3820  roots/ours/shared/Microsoft.NETCore.App/12.0.0-alpha.1.26609.104/System.Private.CoreLib.dll
+de32f1f0fe3fb1fb82bdfeb895fc314cfaa9661155fb9b9a3ae9676689ed862e  roots/pr138808/shared/Microsoft.NETCore.App/12.0.0-alpha.1.26609.104/System.Private.CoreLib.dll
+ffd90b417376ea57738d614f30dbe48996c65d1f020780755a22fca6abe3a087  roots/stock/shared/Microsoft.NETCore.App/12.0.0-alpha.1.26609.104/System.Private.CoreLib.dll
+ddddf6794b65237d1ad0c61912c48dfad3350d752ecd313a9e7b66d9528e298c  app/ordersvc.dll

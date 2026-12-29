@@ -1,0 +1,99 @@
+78 runs, 0 errors/stops, arms: stock, ours, pr138808, ours-pr
+runs with a wrong or failed reply: 0; network allowance exceeded in: 0; max load generator CPUs: 2.616; max steal: 0.0
+  warm stock     cores=1  passes [2096, 1716, 1535, 2118, 2618, 3419, 6581, 7578, 11572, 13034, 12986, 12866]
+  warm ours      cores=1  passes [2093, 1562, 1729, 2214, 2191, 4107, 7298, 12549, 13404, 13185, 13286, 13467]
+  warm ours      cores=2  passes [3965, 17333, 20994, 21176, 20840, 21002, 20417, 20475, 20249, 20367, 19909, 21026]
+  warm stock     cores=2  passes [4090, 18558, 22865, 22343, 24759, 24740, 24169, 24342, 24423, 23474, 22801, 23093]
+  warm stock     cores=4  passes [9076, 39473, 45044, 42870, 45288]
+  warm ours      cores=4  passes [11960, 38942, 43010, 42854, 43095]
+  warm ours      cores=8  passes [19836, 77783, 82010, 82907, 82554]
+  warm stock     cores=8  passes [22030, 82040, 85473, 84875, 84996]
+  warm stock     cores=16 passes [41302, 145330, 145770, 144886, 145429]
+  warm ours      cores=16 passes [36212, 137668, 142709, 142950, 144456]
+  R1 = 12842
+  CAP = 130664
+  warm stock     cores=0  passes [43114, 141549, 146710, 147300, 144869]
+  warm ours      cores=0  passes [34558, 137934, 143063, 143288, 144298]
+  warm pr138808  cores=0  passes [46566, 144514, 143632, 144607, 147665]
+  warm ours-pr   cores=0  passes [41501, 144392, 147437, 148816, 147394]
+  warm ours-pr   cores=0  passes [42323, 143217, 140349, 144175, 145852]
+  warm pr138808  cores=0  passes [46234, 143974, 145111, 142444, 146956]
+  warm ours      cores=0  passes [35436, 138205, 145242, 145290, 142838]
+  warm stock     cores=0  passes [39227, 141214, 146549, 146653, 147110]
+
+Closed loop: requests/s (CPUs used by the service; whole-system busy CPUs), best lane count per cell
+  1 cpu    | stock:    12842 ( 1.00;  1.00) L128 | ours:    13398 ( 1.00;  1.00) L128 | pr138808: - | ours-pr: - | ours/stock 1.043
+  2 cpu    | stock:    24402 ( 1.99;  2.00) L128 | ours:    20857 ( 1.99;  1.99) L512 | pr138808: - | ours-pr: - | ours/stock 0.855
+  4 cpu    | stock:    45472 ( 3.96;  3.96) L128 | ours:    42258 ( 3.93;  3.92) L128 | pr138808: - | ours-pr: - | ours/stock 0.929
+  8 cpu    | stock:    89716 ( 7.91;  7.91) L512 | ours:    84090 ( 7.86;  7.87) L512 | pr138808: - | ours-pr: - | ours/stock 0.937
+  16 cpu   | stock:   153723 (14.29; 14.19) L512 | ours:   153723 (14.39; 14.30) L512 | pr138808: - | ours-pr: - | ours/stock 1.000
+  by lane count:
+     1 stock     L32: 12623 p99 4.7ms  L128: 12842 p99 18.2ms  L512: 11007 p99 61.3ms
+     1 ours      L32: 12942 p99 4.8ms  L128: 13398 p99 17.0ms  L512: 11463 p99 59.3ms
+     2 stock     L32: 22907 p99 3.0ms  L128: 24402 p99 9.4ms  L512: 23898 p99 30.3ms
+     2 ours      L32: 20448 p99 4.2ms  L128: 20538 p99 9.9ms  L512: 20857 p99 42.9ms
+     4 stock     L32: 41886 p99 1.9ms  L128: 45472 p99 5.3ms  L512: 45225 p99 16.7ms
+     4 ours      L32: 41333 p99 2.0ms  L128: 42258 p99 5.7ms  L512: 42196 p99 20.9ms
+     8 stock     L32: 78901 p99 1.1ms  L128: 84058 p99 3.8ms  L512: 89716 p99 9.2ms
+     8 ours      L32: 74744 p99 1.2ms  L128: 82828 p99 3.9ms  L512: 84090 p99 10.7ms
+    16 stock     L32: 122864 p99 1.0ms  L128: 143288 p99 2.9ms  L512: 153723 p99 6.5ms
+    16 ours      L32: 115839 p99 1.1ms  L128: 143914 p99 3.0ms  L512: 153723 p99 7.5ms
+  throughput per processor relative to one processor:
+    stock     1: 1.00  2: 0.95  4: 0.89  8: 0.87  16: 0.75
+    ours      1: 1.00  2: 0.78  4: 0.79  8: 0.78  16: 0.72
+
+Fixed arrival rate on defaults: CPUs used by the service / whole system, CPU microseconds per request, p50 / p99 / p99.9 latency (ms)
+  0.25 x R1 = 3210/s
+    stock     ladder0    0.99 /   0.98 CPUs   308.1 us/req     0.17 /    0.20 /    0.95  switches/s   21313  threads 72
+    stock     ladder1    0.99 /   0.97 CPUs   308.1 us/req     0.17 /    0.20 /    0.93  switches/s   21565  threads 73
+    ours      ladder0    1.01 /   0.99 CPUs   314.3 us/req     0.18 /    0.20 /    0.74  switches/s   20863  threads 71
+    ours      ladder1    1.01 /   0.99 CPUs   314.3 us/req     0.18 /    0.21 /    0.97  switches/s   21221  threads 74
+    pr138808  ladder0    0.56 /   0.56 CPUs   175.4 us/req     0.18 /    0.21 /    0.88  switches/s   19513  threads 71
+    pr138808  ladder1    0.57 /   0.55 CPUs   177.3 us/req     0.18 /    0.21 /    0.95  switches/s   19250  threads 73
+    ours-pr   ladder0    0.56 /   0.55 CPUs   175.7 us/req     0.18 /    0.21 /    0.73  switches/s   19048  threads 74
+    ours-pr   ladder1    0.56 /   0.55 CPUs   175.1 us/req     0.18 /    0.21 /    0.80  switches/s   18848  threads 76
+  0.5 x R1 = 6421/s
+    stock     ladder0    1.92 /   1.90 CPUs   298.9 us/req     0.17 /    0.23 /    0.83  switches/s   38349  threads 67
+    stock     ladder1    1.92 /   1.88 CPUs   299.6 us/req     0.17 /    0.21 /    0.90  switches/s   39804  threads 67
+    ours      ladder0    1.98 /   1.94 CPUs   309.0 us/req     0.17 /    0.23 /    0.87  switches/s   36262  threads 67
+    ours      ladder1    1.96 /   1.97 CPUs   305.4 us/req     0.17 /    0.23 /    1.00  switches/s   37353  threads 70
+    pr138808  ladder0    1.08 /   1.23 CPUs   168.8 us/req     0.18 /    0.23 /    0.81  switches/s   38522  threads 71
+    pr138808  ladder1    1.09 /   1.02 CPUs   169.3 us/req     0.18 /    0.23 /    0.76  switches/s   37745  threads 70
+    ours-pr   ladder0    1.11 /   1.07 CPUs   173.5 us/req     0.18 /    0.23 /    0.86  switches/s   35888  threads 68
+    ours-pr   ladder1    1.10 /   1.04 CPUs   171.5 us/req     0.18 /    0.23 /    0.88  switches/s   35556  threads 72
+  1 x R1 = 12842/s
+    stock     ladder0    3.03 /   2.92 CPUs   236.3 us/req     0.16 /    0.67 /    0.86  switches/s   55121  threads 65
+    stock     ladder1    2.99 /   2.88 CPUs   232.8 us/req     0.16 /    0.59 /    0.93  switches/s   55917  threads 66
+    ours      ladder0    3.13 /   3.06 CPUs   243.8 us/req     0.16 /    0.71 /    1.00  switches/s   55576  threads 64
+    ours      ladder1    3.10 /   3.02 CPUs   241.8 us/req     0.16 /    0.66 /    0.91  switches/s   55829  threads 70
+    pr138808  ladder0    2.09 /   2.02 CPUs   162.8 us/req     0.17 /    0.67 /    0.87  switches/s   56887  threads 67
+    pr138808  ladder1    2.12 /   2.04 CPUs   165.5 us/req     0.17 /    0.66 /    0.85  switches/s   55644  threads 64
+    ours-pr   ladder0    2.19 /   2.10 CPUs   170.3 us/req     0.17 /    0.68 /    1.08  switches/s   57280  threads 66
+    ours-pr   ladder1    2.15 /   2.08 CPUs   167.7 us/req     0.17 /    0.51 /    0.83  switches/s   58343  threads 64
+  2 x R1 = 25684/s
+    stock     ladder0    5.66 /   5.57 CPUs   220.5 us/req     0.15 /    1.16 /    1.50  switches/s   84964  threads 66
+    stock     ladder1    5.64 /   5.56 CPUs   219.5 us/req     0.15 /    0.84 /    1.03  switches/s   86573  threads 66
+    ours      ladder0    5.62 /   5.50 CPUs   218.7 us/req     0.15 /    1.10 /    1.32  switches/s   81644  threads 63
+    ours      ladder1    5.66 /   5.56 CPUs   220.3 us/req     0.16 /    0.95 /    1.23  switches/s   79190  threads 65
+    pr138808  ladder0    3.94 /   3.89 CPUs   153.2 us/req     0.16 /    0.88 /    1.01  switches/s   71214  threads 66
+    pr138808  ladder1    3.98 /   3.91 CPUs   155.0 us/req     0.16 /    0.93 /    1.06  switches/s   71512  threads 65
+    ours-pr   ladder0    3.96 /   3.91 CPUs   154.3 us/req     0.16 /    0.81 /    0.96  switches/s   67961  threads 65
+    ours-pr   ladder1    3.94 /   3.88 CPUs   153.5 us/req     0.16 /    0.81 /    0.96  switches/s   70065  threads 65
+  4 x R1 = 51368/s
+    stock     ladder0    9.24 /   9.10 CPUs   179.9 us/req     0.17 /    0.96 /    3.30  switches/s   98531  threads 62
+    stock     ladder1    9.14 /   9.01 CPUs   178.0 us/req     0.16 /    0.98 /    1.18  switches/s   98020  threads 62
+    ours      ladder0    9.17 /   9.04 CPUs   178.5 us/req     0.16 /    0.89 /    1.14  switches/s  101360  threads 61
+    ours      ladder1    9.25 /   9.12 CPUs   180.1 us/req     0.16 /    0.97 /    1.28  switches/s  103847  threads 62
+    pr138808  ladder0    6.99 /   6.89 CPUs   136.1 us/req     0.16 /    1.40 /    2.24  switches/s   67224  threads 61
+    pr138808  ladder1    6.88 /   6.78 CPUs   133.9 us/req     0.16 /    1.07 /    1.67  switches/s   70926  threads 62
+    ours-pr   ladder0    6.86 /   6.79 CPUs   133.5 us/req     0.16 /    0.92 /    1.37  switches/s   68826  threads 61
+    ours-pr   ladder1    7.00 /   6.92 CPUs   136.3 us/req     0.16 /    1.27 /    1.94  switches/s   78728  threads 63
+  8 x R1 = 102736/s
+    stock     ladder0   12.17 /  12.08 CPUs   118.5 us/req     0.20 /    2.34 /    3.98  switches/s   86789  threads 63
+    stock     ladder1   12.16 /  12.04 CPUs   118.4 us/req     0.19 /    2.56 /    5.25  switches/s   92779  threads 63
+    ours      ladder0   12.16 /  12.03 CPUs   118.3 us/req     0.22 /    2.90 /    4.03  switches/s   78209  threads 60
+    ours      ladder1   12.11 /  12.01 CPUs   117.9 us/req     0.20 /    2.59 /    4.78  switches/s   82605  threads 62
+    pr138808  ladder0   11.82 /  11.76 CPUs   115.1 us/req     0.20 /    2.07 /    3.30  switches/s   68962  threads 59
+    pr138808  ladder1   11.90 /  11.83 CPUs   115.8 us/req     0.19 /    2.17 /    6.67  switches/s   89626  threads 62
+    ours-pr   ladder0   11.96 /  11.91 CPUs   116.4 us/req     0.19 /    2.44 /    3.76  switches/s   82985  threads 61
+    ours-pr   ladder1   11.85 /  11.75 CPUs   115.3 us/req     0.21 /    2.44 /    3.33  switches/s   67216  threads 62
