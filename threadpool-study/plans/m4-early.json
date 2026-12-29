@@ -6,10 +6,10 @@
    "host": "/tmp/threadpool-study/arms/stock/dotnet"
   },
   "standalone": {
-   "host": "/tmp/threadpool-study/arms/pws3/dotnet"
+   "host": "/tmp/threadpool-study/arms/pws4/dotnet"
   },
   "with-pr": {
-   "host": "/tmp/threadpool-study/arms/pw4/dotnet"
+   "host": "/tmp/threadpool-study/arms/pw5/dotnet"
   }
  },
  "cases": {

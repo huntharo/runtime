@@ -9,7 +9,7 @@
    }
   },
   "standalone": {
-   "host": "/tmp/threadpool-study/arms/pws3/dotnet",
+   "host": "/tmp/threadpool-study/arms/pws4/dotnet",
    "env": {
     "DOTNET_PROCESSOR_COUNT": "4"
    }

@@ -1,0 +1,22 @@
+{
+ "dll": "/tmp/threadpool-study/bench-out/tpbench.dll",
+ "timeout": 40,
+ "arms": {
+  "stock": {
+   "host": "/tmp/threadpool-study/arms/stock/dotnet"
+  },
+  "short-only": {
+   "host": "/tmp/threadpool-study/arms/pws3/dotnet"
+  },
+  "final": {
+   "host": "/tmp/threadpool-study/arms/pws4/dotnet"
+  }
+ },
+ "cases": {
+  "mixed-block24": "scen=mixed rate=2000 ops=800 work=400 warm=60 cpu=2 block=24",
+  "mixed-cpu18": "scen=mixed rate=2000 ops=800 work=400 warm=60 cpu=18 block=0",
+  "chain-c8": "scen=chain c=8 work=50 ops=600000",
+  "chain-c64": "scen=chain c=64 work=50 ops=600000",
+  "io-c10": "scen=io c=10 work=100 ops=80000"
+ }
+}
