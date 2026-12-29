@@ -1,0 +1,10 @@
+pw2-System.Collections.Concurrent.Tests: Total: 2468, Errors: 0, Failed: 0, Skipped: 0, Time: 9.196s
+pw2-System.Threading.Channels.Tests: Total: 1597, Errors: 0, Failed: 0, Skipped: 2, Time: 1.235s
+pw2-System.Threading.Tasks.Tests: Total: 998, Errors: 0, Failed: 0, Skipped: 8, Time: 36.527s
+pw2-System.Threading.Tests: Total: 758, Errors: 0, Failed: 0, Skipped: 17, Time: 17.248s
+pw2-System.Threading.ThreadPool.Tests: Total: 72, Errors: 0, Failed: 0, Skipped: 2, Time: 7.539s
+pw2assert-System.Collections.Concurrent.Tests: Total: 2468, Errors: 0, Failed: 0, Skipped: 0, Time: 9.446s
+pw2assert-System.Threading.Channels.Tests: Total: 1597, Errors: 0, Failed: 0, Skipped: 2, Time: 1.305s
+pw2assert-System.Threading.Tasks.Tests: Total: 998, Errors: 0, Failed: 0, Skipped: 8, Time: 35.560s
+pw2assert-System.Threading.Tests: Total: 758, Errors: 0, Failed: 0, Skipped: 17, Time: 17.435s
+pw2assert-System.Threading.ThreadPool.Tests: Total: 72, Errors: 0, Failed: 0, Skipped: 2, Time: 8.018s
