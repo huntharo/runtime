@@ -43,3 +43,28 @@ For an independent burst bandwidth check, stop both HTTP controllers and the app
 Copy `results-SESSION.jsonl` with `h_get` repeatedly during each run. Read only complete lines. For every completed run of sequence number N, use the session filename without `.jsonl`, a dash and N padded to four digits as the stem. Pull `traces/STEM.bin`, `plans/STEM.json` and `plans/STEM.total` from the client's working directory. Check the trace digest before treating that window as saved. Also save both route files, setup and controller logs, server hashes and system info, build manifests, archive hashes and matching fixture hashes. The controller deletes warm-up traces. Never publish private state, raw traces or guest identities.
 
 For each session save the parameters of each distinct verified plan, with `record` and the returned digest in place of its routes, as a JSON list in `mcp-SESSION.json`. Run `python3 aws/export_results.py "$PAIR_DIR" "$PUBLIC_DIR" smoke netsmoke file net`, adding any extra session names. It requires complete ordered runs, replays the traces, verifies the plan receipts and removes private fields. Independently scan the files before committing. A partial session should be preserved privately and investigated, never presented as a complete block.
+
+## Optional GC diagnostics
+
+When the tuning pair has enough time after the socket session, use `python3 aws/gc_probe.py "$PAIR_DIR" "$GUEST_NOW"`. The helper uses the measured file R1. It needs at least 84 seconds left for two fresh processes and 155 seconds for four. It writes a separate controller with a UTC timestamp just before signaling the driver, plus a session file. Verify time synchronization on both guests. Copy `gc.json` and `ctl-gc.py` to the client. Run `python3 ctl-gc.py gc.json` once. Export as for other sessions. For each run with sequence number N, copy `release-N.txt` from the client. From the server take only the trace corresponding to that service process, name it `gc-N.nettrace` locally and verify the digests. Keep these files private.
+
+With the .NET SDK selected by the reader's global.json, build in `../gc-reader` using `dotnet build -c Release`. Back in websvc, run the following against the private traces and the exported pair directory.
+
+```sh
+dotnet ../gc-reader/bin/Release/net8.0/gc-reader.dll "$PAIR_DIR"/gc-*.nettrace
+python3 aws/gc_metrics.py "$PAIR_DIR" "$PUBLIC_DIR"
+```
+
+The first command records UTC microseconds for GC events in private files. It fails on lost events. The second compares each request's send-to-validation interval with GC suspension through restart, allowing 1 ms at both ends for the event clock origin and release marker. It also shifts the request starts by 7 ms modulo the measured duration as a control. Only the aggregate overlap counts, relative durations and file digests go into `gc-overlap.csv`. The last percentile comprises the slowest 1% by due-to-validation time, rounded up. These diagnostics are separate from the primary results.
+
+## Rebuilding the candidate
+
+The fourth revision is the managed CoreLib diff between the study base and local commit `3e60b5c6783`. Generate `defer4.patch` from the repository root with the following command. The tree includes the adaptive spin changes as well as deferral.
+
+```sh
+git diff --abbrev=11 9dc8f5c93b2838af1b63d5c410698d6df3951b28 3e60b5c6783 -- src/libraries/System.Private.CoreLib >threadpool-study/websvc/local-state/defer4.patch
+```
+
+Use a separately checked-out single On-Demand 8xlarge build guest in the same family and region. No benchmark guests may be in use by this study in that region. Use the same launch and cleanup helpers. Send the patch to `~/in/patches/` and the [build script](rebuild.sh) to `~/in/`. Run it there with Bash. Compare the input digests, copy `extra.tar.zst` and `extra.sha` back, verify and close the guest and checkout. Run `bash aws/repack.sh ORIGINAL_DIR EXTRA_DIR OUTPUT_DIR ARCH` from websvc. The helper adds candidate and repeat stock libraries to a copy of the original bundle. Check all original digests and the new manifest. Use `python3 aws/confirm.py "$PAIR_DIR"` on freshly generated primary configs to prepare the candidate comparison. Switch the socket smoke to the same candidate. Recheck the short-width result in reverse order only if sufficient time remains.
+
+Run `python3 aws/test_analysis.py` for offline regression tests. Use `python3 aws/sensitivity.py ../results/web-round2` to rebuild the settings summary. All offline summary tools operate on the redacted files unless explicitly described as requiring private traces.
