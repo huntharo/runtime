@@ -164,6 +164,16 @@ static class P
             return;
         }
 
+        if (what == "fork")
+        {
+            // Sweep both sides of the same fork/join across short and longer work items.
+            foreach (int workUs in new[] { 1, 5, 10, 25, 50, 100 })
+            {
+                ForkJoin(Math.Min(20000, 250000 / workUs), workUs);
+            }
+            return;
+        }
+
         if (what is "all" or "stall")
         {
             foreach (bool local in new[] { false, true })

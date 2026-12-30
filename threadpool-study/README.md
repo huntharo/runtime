@@ -10,8 +10,8 @@ Use an unmodified runtime under `stock` and the patched runtime under `deferopt`
 | --- | --- | --- |
 | Stock | Unset | Original scheduling |
 | Patched | Unset or 0 | Original scheduling |
-| Patched | 1 | A worker can cover its own enqueue |
-| Patched | 2 | Eligible workers can also cover external requests |
+| Patched | 1 | Full deferral, including requests from external producers |
+| Patched | 2 | Only eligible workers can defer their own enqueue. Requests from I/O pollers and other external producers wake workers normally |
 
 Run `bash deferral-check/run.sh deferopt` with `ARMS` pointing to the directory containing complete runtime roots. The probe checks the effective setting at 1, 2 and 16 reported processors. It uses reflection and needs the patched build.
 
@@ -23,8 +23,10 @@ probe=../websvc/local-state/probe/deferprobe.dll
 unset DOTNET_ThreadPool_WorkerRequestDeferral
 "$ARMS/stock/dotnet" "$probe" compare
 "$ARMS/deferopt/dotnet" "$probe" compare
-DOTNET_ThreadPool_WorkerRequestDeferral=2 "$ARMS/deferopt/dotnet" "$probe" compare
+DOTNET_ThreadPool_WorkerRequestDeferral=1 "$ARMS/deferopt/dotnet" "$probe" compare
 ```
+
+Use `fork` in place of `compare` to vary the work per side from 1 to 100 µs. Compare elapsed time with process CPU time. These probes isolate scheduling decisions. They do not simulate the mix of operations in a web service.
 
 ## HTTP measurements
 
@@ -40,7 +42,9 @@ Run the client and server on separate, isolated Linux hosts. This harness assume
 python3 aws/mkcfg.py local-state/run "$SERVER" "$CLIENT" file
 ```
 
-The default candidate is `deferopt+DOTNET_ThreadPool_WorkerRequestDeferral=2`. To compare stock with the patched default, use `--candidate deferopt` in a separate run directory. To check explicit off, use `--candidate deferopt+DOTNET_ThreadPool_WorkerRequestDeferral=0`. The server clears inherited runtime variables, so exporting a setting only on the controller will not configure the service.
+To replay the four configurations on a 16-vCPU server, pass `--compare-modes --reference RATE` to `mkcfg.py`. The file session runs stock, full, off and worker-only, then reverses that order. The TCP session starts with off and worker-only. The reference rates for the file and TCP demos were 18,962 and 16,454 requests/s on x86 and 12,648 and 11,730 on Arm.
+
+The default candidate is `deferopt+DOTNET_ThreadPool_WorkerRequestDeferral=1`. To compare stock with the patched default, use `--candidate deferopt` in a separate run directory. To check explicit off, use `--candidate deferopt+DOTNET_ThreadPool_WorkerRequestDeferral=0`. The server clears inherited runtime variables, so exporting a setting only on the controller will not configure the service.
 
 By default the controller finds the best stock rate on one CPU over 32, 128 and 512 persistent connections. Use `--scale` to measure both builds across CPU limits, or `--reference 18962` to replay an existing request rate. Use `--candidate NAME` to select a different directory under `roots/`.
 

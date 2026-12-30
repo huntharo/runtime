@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Generate a two-runtime comparison for ctl.py. Keep the config with the private run files."""
+"""Generate a runtime comparison for ctl.py. Keep the config with the private run files."""
 import argparse
 import json
 import time
 from pathlib import Path
 
 
-DEFAULT_CANDIDATE = "deferopt+DOTNET_ThreadPool_WorkerRequestDeferral=2"
+DEFERRAL = "deferopt+DOTNET_ThreadPool_WorkerRequestDeferral="
+DEFAULT_CANDIDATE = DEFERRAL + "1"
 
 
 def start(spec, cores=0):
@@ -21,7 +22,7 @@ def capacity(lanes, tag):
     return {"run": {"mode": "capacity", "lanes": lanes, "seconds": 6, "tag": tag, "workers": 12}}
 
 
-def steps(mode, candidate, reference, scale):
+def steps(mode, candidate, reference, scale, compare_modes=False):
     arms = ("stock", candidate)
     if reference is None:
         # Calibrate on stock alone unless the full closed-loop sweep was requested.
@@ -35,6 +36,12 @@ def steps(mode, candidate, reference, scale):
         yield {"ref": {"name": "R1", "where": {"arm": "stock", "env": {}, "cores": 1, "tag": "cap"}}}
     else:
         yield {"set": {"name": "R1", "value": reference}}
+
+    if compare_modes:
+        # Rotate the outer pair between handlers and reverse the entire order below.
+        arms = ("stock", DEFAULT_CANDIDATE, DEFERRAL + "0", DEFERRAL + "2")
+        if mode == "net":
+            arms = arms[2:] + arms[:2]
 
     # Give each runtime the full server and reverse the order in the second block.
     for block, order in enumerate((arms, arms[::-1])):
@@ -53,7 +60,9 @@ def main():
     parser.add_argument("server")
     parser.add_argument("client")
     parser.add_argument("mode", choices=("file", "net"))
-    parser.add_argument("--candidate", default=DEFAULT_CANDIDATE, help="Server runtime directory, optionally +DOTNET_NAME=value")
+    comparison = parser.add_mutually_exclusive_group()
+    comparison.add_argument("--compare-modes", action="store_true", help="Compare stock and deferral modes 1, 0 and 2")
+    comparison.add_argument("--candidate", default=DEFAULT_CANDIDATE, help="Server runtime directory, optionally +DOTNET_NAME=value")
     calibration = parser.add_mutually_exclusive_group()
     calibration.add_argument("--reference", type=int, help="Reuse a stock one-CPU rate in requests/s")
     calibration.add_argument("--scale", action="store_true", help="Run the full capacity sweep during calibration")
@@ -70,7 +79,7 @@ def main():
                routes=f"routes-{record}.json", driver="./crush-driver", workers=12, deadline_us=5000,
                results=f"results-{args.mode}.jsonl", keep=True, audit_client=True, budget_s=budget,
                stop_at=args.stop_at if args.stop_at is not None else int(time.time()) + budget,
-               steps=list(steps(args.mode, args.candidate, args.reference, args.scale)))
+               steps=list(steps(args.mode, args.candidate, args.reference, args.scale, args.compare_modes)))
     args.folder.mkdir(parents=True, exist_ok=True)
     (args.folder / f"{args.mode}.json").write_text(json.dumps(cfg) + "\n")
 
