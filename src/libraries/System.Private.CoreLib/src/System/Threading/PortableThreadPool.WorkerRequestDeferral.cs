@@ -15,8 +15,8 @@ namespace System.Threading
         // Defer only while the watcher is active. It checks for work left behind by workers that
         // block without notifying the pool or take longer than expected.
         private const int WorkerRequestDeferralOff = 0;
-        private const int WorkerRequestDeferralForWorkers = 1; // only for work items that a hot worker queues
-        private const int WorkerRequestDeferralForAll = 2;
+        private const int WorkerRequestDeferralForAll = 1;
+        private const int WorkerRequestDeferralForWorkers = 2;
 
         private static readonly int s_workerRequestDeferral = GetWorkerRequestDeferral();
 
@@ -94,7 +94,8 @@ namespace System.Threading
                 // Keep sampling even when requesting a worker, so the next chain of continuations can defer again.
                 long queuedAt = Stopwatch.GetTimestamp();
                 workerState.firstQueueTimestamp = queuedAt;
-                if (workerState.averageRemainingTicks >= s_maxHotWorkItemTicks / 8)
+                // If the producer keeps computing after enqueue, a helper can run the work in parallel.
+                if (workerState.averageRemainingTicks >= s_maxHotWorkItemTicks / 32)
                 {
                     return false;
                 }

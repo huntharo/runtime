@@ -1467,7 +1467,7 @@ namespace System.Threading.ThreadPools.Tests
         public static void DeferredWorkerRequestMakesProgress(bool notifyBlocking)
         {
             var options = new RemoteInvokeOptions();
-            options.StartInfo.EnvironmentVariables["DOTNET_ThreadPool_WorkerRequestDeferral"] = "2";
+            options.StartInfo.EnvironmentVariables["DOTNET_ThreadPool_WorkerRequestDeferral"] = "1";
             options.StartInfo.EnvironmentVariables["DOTNET_ThreadPool_WorkerRequestDeferralMaxWorkItemUsec"] = "10000";
 
             RemoteExecutor.Invoke(static notifyBlockingArg =>

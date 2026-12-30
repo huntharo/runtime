@@ -197,11 +197,11 @@ namespace System.Threading
                     // See `TryIncrementProcessingWork` for details about Saturated state.
                 } while (!TryRemoveWorkingWorker(threadPoolInstance, out numProcessingWork));
 
-                // If the next external enqueue can defer its request to a worker still dispatching short items,
-                // it won't signal the semaphore. Skip polling for that signal. This is only a hint: WaitNoSpin
-                // claims an intervening signal or registers a waiter as usual if the decision changes.
+                // When just one worker remains, let the next idle worker spin as usual. The producer
+                // may need help before it returns to the queue. With more workers, skip spinning
+                // if the next external request can be covered without signaling the semaphore.
                 if (s_workerRequestDeferral == WorkerRequestDeferralForAll &&
-                    numProcessingWork > 0 && threadPoolInstance.CanDeferNextExternalRequest())
+                    numProcessingWork > 1 && threadPoolInstance.CanDeferNextExternalRequest())
                 {
                     return true;
                 }
