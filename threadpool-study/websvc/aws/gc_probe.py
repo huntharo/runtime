@@ -9,7 +9,7 @@ from pathlib import Path
 import json
 import sys
 
-from mkcfg import start
+from mkcfg import DEFAULT_CANDIDATE, start
 
 TRACE = {"DOTNET_EnableEventPipe": "1", "DOTNET_EventPipeRundown": "0",
          "DOTNET_EventPipeConfig": "Microsoft-Windows-DotNETRuntime:1:4",
@@ -25,7 +25,7 @@ def config(root, now):
     ref, = [r["value"] for r in map(json.loads, (root / "results-file.jsonl").open())
             if r["type"] == "ref" and r["name"] == "R1"]
     steps = [{"set": {"name": "R1", "value": ref}}]
-    order = ["stock", "defer5-base"]
+    order = ["stock", DEFAULT_CANDIDATE]
     if root.name.startswith("a"):
         order.reverse()
     if remaining >= 155:

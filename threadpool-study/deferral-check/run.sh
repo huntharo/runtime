@@ -15,7 +15,7 @@ for mode in default 0 1 2; do
     for n in 1 2 16; do
         expected=$mode
         if [[ $mode == default ]]; then
-            if [[ $n == 1 ]]; then expected=0; else expected=2; fi
+            expected=0
         fi
         printf 'requested=%s\t' "$mode"
         DOTNET_PROCESSOR_COUNT="$n" perl -e 'alarm 30; exec @ARGV' "$runtime" \

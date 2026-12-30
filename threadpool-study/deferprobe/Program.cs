@@ -153,6 +153,17 @@ static class P
         }
         Chains(8, 20000, 1, false);
 
+        if (what == "compare")
+        {
+            // Keep the work fixed across stock, the default build and the opt-in setting.
+            Chains(1, 200000, 1, false);
+            Chains(1, 200000, 1, true);
+            Chains(8, 100000, 1, false);
+            Chains(1, 20000, 20, false);
+            ForkJoin(20000, 10);
+            return;
+        }
+
         if (what is "all" or "stall")
         {
             foreach (bool local in new[] { false, true })

@@ -8,7 +8,7 @@ import statistics as st
 import sys
 from pathlib import Path
 
-NAMES = {"stock": "Stock", "defer5-base": "R5 on stock"}
+NAMES = {"stock": "Stock", "deferopt": "Deferral", "defer5-base": "R5 on stock"}
 
 
 def label(row):

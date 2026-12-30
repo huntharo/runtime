@@ -6,6 +6,9 @@ import time
 from pathlib import Path
 
 
+DEFAULT_CANDIDATE = "deferopt+DOTNET_ThreadPool_WorkerRequestDeferral=2"
+
+
 def start(spec, cores=0):
     name, *flags = spec.split("+")
     env = dict(p.split("=", 1) for p in flags)
@@ -50,7 +53,7 @@ def main():
     parser.add_argument("server")
     parser.add_argument("client")
     parser.add_argument("mode", choices=("file", "net"))
-    parser.add_argument("--candidate", default="defer5-base", help="Server runtime directory, optionally +DOTNET_NAME=value")
+    parser.add_argument("--candidate", default=DEFAULT_CANDIDATE, help="Server runtime directory, optionally +DOTNET_NAME=value")
     calibration = parser.add_mutually_exclusive_group()
     calibration.add_argument("--reference", type=int, help="Reuse a stock one-CPU rate in requests/s")
     calibration.add_argument("--scale", action="store_true", help="Run the full capacity sweep during calibration")
