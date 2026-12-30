@@ -4,7 +4,7 @@
 
 **The tradeoff was clearest on Arm TCP.** At 128 connections R5 alone served 4.5% and 2.0% fewer replies per second than stock in the two orders. At four times the reference rate, TCP p99 rose by 227 µs on Arm and 289 µs on x86. The CPU saving held up, but latency and capacity did not improve consistently.
 
-[R5 on stock](#r5-with-stock-spin-settings) · [Charts and standalone patch](https://github.com/huntharo/runtime/pull/3/artifacts/2) · [Interactive comparison](https://github.com/huntharo/runtime/pull/3/artifacts/5) · [Original R5 comparison](#revision-5-at-equal-demand) · [Measurement audit](results/web-round2/CHECKS.md)
+[R5 on stock](#r5-with-stock-spin-settings) · [Runtime change and charts](https://github.com/huntharo/runtime/pull/3) · [Interactive study archive](https://github.com/huntharo/runtime/pull/1) · [Original R5 comparison](#revision-5-at-equal-demand) · [Measurement audit](results/web-round2/CHECKS.md)
 
 | Workload | Requests/s | Stock CPUs | R5 alone CPUs | CPU change | p99 ms, stock → R5 alone | Δp99 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -46,14 +46,14 @@ With a database round trip, R3 cut CPU by 56% on both architectures at 1×. X86 
 
 ## The experiment
 
-A private client sent HTTP/1.1 orders to Kestrel on another EC2 guest. The [ASP.NET Core handler](websvc/Program.cs) reads the JSON body, prepares a profile lookup, awaits the record, deserializes it, builds a price dictionary, computes eight line items, discounts and tax, then serializes a JSON reply. The [fixture generator](websvc/gen.py) computes the expected reply independently. Crush Test checks the status, body bytes and sequence echo. Request logging is off.
+A private client sent HTTP/1.1 orders to Kestrel on another EC2 guest. The [ASP.NET Core handler](https://github.com/huntharo/runtime/blob/bf9b67663324ca5b9c8b755db3ef3ee2ae260168/threadpool-study/websvc/Program.cs) reads the JSON body, prepares a profile lookup, awaits the record, deserializes it, builds a price dictionary, computes eight line items, discounts and tax, then serializes a JSON reply. The [fixture generator](https://github.com/huntharo/runtime/blob/bf9b67663324ca5b9c8b755db3ef3ee2ae260168/threadpool-study/websvc/gen.py) computes the expected reply independently. Crush Test checks the status, body bytes and sequence echo. Request logging is off.
 
 * **File** uses asynchronous random reads of 4,096-byte records from a 16 MiB file. Sixteen deterministic orders select a small working set. The file fits in the Linux page cache. This case exercises async completion and CPU work with very little storage delay.
-* **Socket** sends an eight-byte key over pooled TCP connections to a [Rust database stub](websvc/dbstub.rs) on the client guest. It returns a 2,048-byte record from memory. This adds a network round trip and shifts work to the client guest. Different record sizes mean that a file-to-socket difference cannot be attributed solely to the extra hop.
+* **Socket** sends an eight-byte key over pooled TCP connections to a [Rust database stub](https://github.com/huntharo/runtime/blob/bf9b67663324ca5b9c8b755db3ef3ee2ae260168/threadpool-study/websvc/dbstub.rs) on the client guest. It returns a 2,048-byte record from memory. This adds a network round trip and shifts work to the client guest. Different record sizes mean that a file-to-socket difference cannot be attributed solely to the extra hop.
 
 Each pair consisted of two On-Demand guests on one subnet in one availability zone. In the evidence, `x` and `a` identify x86 and Arm. Pair 2 tested R3, pair 3 varied settings, pairs 4 and 5 tested the two new builds, and pair 6 repeated selected tests with and without spin. Pair 7 tested R5 directly on stock as well as on adaptive spin. The x86 hosts were c7a.4xlarge in us-east-1b. The launcher did not offer c7i.4xlarge. The Arm hosts were c7g.4xlarge in us-east-2b, where the lab had enabled Arm. Each guest exposed 16 processors with one hardware thread per core. Placement checks distinguish guests, disks and boots. They do not establish separate physical chassis. Architecture, host and region change together, so compare runtimes **within** a pair.
 
-**What is a lane?** One persistent HTTP/1.1 connection, with at most one request in flight. At 512 lanes a single driver process normally uses 12 driver workers on a single client guest. The live checks saw 13 OS threads including the control thread. Separate checks of the load generator used eight workers. [The controller](websvc/aws/ctl.py) directly starts the Rust executable on that guest for each run. Changing the lane count does not provision additional AWS resources or set the server worker count. We ran no Lambda functions and provisioned no Lambda pool. The socket backend used a single TCP stub process on the same client guest.
+**What is a lane?** One persistent HTTP/1.1 connection, with at most one request in flight. At 512 lanes a single driver process normally uses 12 driver workers on a single client guest. The live checks saw 13 OS threads including the control thread. Separate checks of the load generator used eight workers. [The controller](https://github.com/huntharo/runtime/blob/bf9b67663324ca5b9c8b755db3ef3ee2ae260168/threadpool-study/websvc/aws/ctl.py) directly starts the Rust executable on that guest for each run. Changing the lane count does not provision additional AWS resources or set the server worker count. We ran no Lambda functions and provisioned no Lambda pool. The socket backend used a single TCP stub process on the same client guest.
 
 ### Two different questions
 
@@ -71,7 +71,7 @@ Deferral must use less service CPU than stock from ¼× through 4× R1 without a
 ### Measurement checks
 
 * Before load testing, we checked the launch records, service settings, binary hashes, fixtures and connection reuse. Three file smoke windows and one socket window each scheduled 8,000 requests per pair. We stopped starting new measurement steps at least five minutes before mandatory termination. The spin controls allowed 37 minutes from launch and the standalone R5 runs allowed 33 minutes to start new steps. We exported complete controller rows, driver plans, totals and binary traces while the sessions ran.
-* Each [trace audit](websvc/aws/audit_traces.py) verified digests, reconstructed arrivals, reconciled reply counts including drain, and recomputed latency and goodput. The [cross-check](results/web-round2/CHECKS.md) compares the public receipts. The [measurement audit](results/web-round2/CHECKS.md) covers 56 sessions and 2,153 windows. Of 755,710,884 measured offers, 755,710,883 returned correct replies. One expired before dispatch. There were no incorrect replies. Screening flagged 122 capacity windows and one fixed-rate window. A failed check on an offered rate removes the same rate and block from **every** variant in the matched table. Individual pair tables retain flagged windows. Closed-loop peaks in this report are observed maxima, including flagged ones.
+* Each trace audit verified digests, reconstructed arrivals, reconciled reply counts including drain, and recomputed latency and goodput. The [cross-check](results/web-round2/CHECKS.md) compares the public receipts. The [measurement audit](results/web-round2/CHECKS.md) covers 56 sessions and 2,153 windows. Of 755,710,884 measured offers, 755,710,883 returned correct replies. One expired before dispatch. There were no incorrect replies. Screening flagged 122 capacity windows and one fixed-rate window. A failed check on an offered rate removes the same rate and block from **every** variant in the matched table. Individual pair tables retain flagged windows. Closed-loop peaks in this report are observed maxima, including flagged ones.
 * We flag a dropped or incorrect reply, under 99% in-window delivery at a scheduled rate, a coefficient of variation over 3% across one-second throughputs, a socket mismatch or a missing or exceeded network allowance counter. Client checks flag CPU use of at least 80% of the driver thread budget or of the full guest including the database stub.
 * We also flag traffic reaching 3,125 Mbit/s in either direction, half the lower of the [published baseline rates](https://docs.aws.amazon.com/ec2/latest/instancetypes/co.html) of 6.25 Gbit/s on c7a and 7.5 Gbit/s on c7g at this size. That is a conservative warning. After HTTP stopped, we measured burst throughput with eight TCP flows in each direction. Allowance counters in those separate tests can rise while the HTTP counters stay flat. A brief burst does not tell us how fast a pair could run indefinitely.
 
@@ -497,7 +497,7 @@ Each lane is one persistent HTTP connection. Rates are medians of two six-second
 | Arm TCP | 128 | 146,135 | 141,346 | −4.5% | −2.0% | None |
 | Arm TCP | 512 | 147,304 | 139,454 | −6.5% | −4.1% | bandwidth |
 
-See [all six rates and both orders](results/web-round2/STANDALONE.md). [Build checks](results/web-round2/build/README.md#r5-on-stock) · [Standalone patch](websvc/aws/patches3/defer5-base.patch)
+See [all six rates and both orders](results/web-round2/STANDALONE.md). [Build checks](results/web-round2/build/README.md#r5-on-stock) · Standalone patch
 
 ## What I would use
 
@@ -515,15 +515,15 @@ Stock is a Release build of dotnet/runtime at `9dc8f5c93b2838af1b63d5c410698d6df
 
 | Label | Source and settings | Git tree on the study base |
 |---|---|---|
-| #138808 | [Adaptive spin patch](websvc/aws/patches3/pr138808.patch), defaults | `0d3bde876d6f0122b42392faca977c390e21fc14` |
-| R3 | [Deferral on #138808](websvc/aws/patches3/defer3.patch), defaults | `ea667311f43a97a5d112b317870edf9f3c3da9f7` |
+| #138808 | Adaptive spin patch, defaults | `0d3bde876d6f0122b42392faca977c390e21fc14` |
+| R3 | Deferral on #138808, defaults | `ea667311f43a97a5d112b317870edf9f3c3da9f7` |
 | R4 | [Rebuild instructions](websvc/aws/ROUND2.md#rebuilding-the-candidate), local commit `3e60b5c6783` | `67bc442a4fb06a016d2409810e960b69d6c68420` |
 | R5 | Post-enqueue time check, local commit `156a6d4d1ac` | `365048a58fd8f411e8f35ae9bb688c10e0b69956` |
-| R5 on stock | [Standalone deferral with stock spin defaults](websvc/aws/patches3/defer5-base.patch) | `3173df944eacfddbdcff9dbb24c07daa1562c490` |
-| R3 on stock | [Same idea without #138808](websvc/aws/patches3/defer3-base.patch) | `f5a08ccbdc5988b9250762386666d4a0e6079622` |
-| #139674 on | [Draft patch](websvc/aws/patches3/draft139674.patch), both features enabled | `7b1ac22ec69f7260991d79edd0990b40edc8e7d9` |
+| R5 on stock | Standalone deferral with stock spin defaults | `3173df944eacfddbdcff9dbb24c07daa1562c490` |
+| R3 on stock | Same idea without #138808 | `f5a08ccbdc5988b9250762386666d4a0e6079622` |
+| #139674 on | Draft patch, both features enabled | `7b1ac22ec69f7260991d79edd0990b40edc8e7d9` |
 
-At the 29 December 2026 check, both upstream PRs were drafts. [#138808](https://github.com/dotnet/runtime/pull/138808) at `8a6e0b5c` keeps spinning enabled. It lets workers park immediately after certain empty dispatches, limits how many can spin, and adjusts spin time in response to measured wake times and work arrivals. The default ceiling is 250 µs. A worker can stop earlier. This build still accepts zero to disable worker semaphore spinning and skips it when the runtime sees a single CPU. The upstream diff matched the patch hunks applied to this study base. Git blob IDs differed on two files. The [#139674 patch](websvc/aws/patches3/draft139674.patch) matched the live diff at `3f1f17d4` byte for byte.
+At the 29 December 2026 check, both upstream PRs were drafts. [#138808](https://github.com/dotnet/runtime/pull/138808) at `8a6e0b5c` keeps spinning enabled. It lets workers park immediately after certain empty dispatches, limits how many can spin, and adjusts spin time in response to measured wake times and work arrivals. The default ceiling is 250 µs. A worker can stop earlier. This build still accepts zero to disable worker semaphore spinning and skips it when the runtime sees a single CPU. The upstream diff matched the patch hunks applied to this study base. Git blob IDs differed on two files. The #139674 patch matched the live diff at `3f1f17d4` byte for byte.
 
 The upstream [draft #139674](https://github.com/dotnet/runtime/pull/139674) includes a run-next slot and a 100 µs watcher setting. We set both `DOTNET_ThreadPool_RunNext=1` and `DOTNET_ThreadPool_DeferWorkerRequests=1` and installed the draft’s own `libSystem.Native.so`. The other arms shared the same native code. “Spin 0” means `DOTNET_ThreadPool_UnfairSemaphoreSpinLimit=0`. No other worker or spin settings apply unless shown. All variants used the same published service, .NET 12 development runtime family and ASP.NET Core framework within a pair.
 

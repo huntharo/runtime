@@ -1,4 +1,6 @@
-# Reproducing the web-service measurements
+# Original web service measurement procedure
+
+This records the commands used during the study. The source files, historical patches and private run state referenced below are excluded from the archive. Use the [two-runtime harness](https://github.com/huntharo/runtime/pull/2) to compare stock and standalone deferral.
 
 Start in `threadpool-study/websvc`. The [web report](../../REPORT-web.md) explains interpretation. [Round 2 results](../../results/web-round2/) contain the exact step lists and per-window data. The public configuration omits deployment fields and absolute cutoffs.
 
@@ -29,9 +31,9 @@ On the original controller, `python3 aws/audit_traces.py local-state/x2 smoke ne
 
 ## New measurements
 
-A new run needs its own authorization, budget, dedicated two-host checkout, private state and unique launch tokens. Follow the fleet runbook and [handoff](../../HANDOFF.md) for placement and the `lab.sh` helpers. Use the approved region and On-Demand type for both roles. Verify the matching account, two distinct guests, private addresses, boot IDs, disks and common subnet and AZ before measuring. Only the temporary peer groups may provide access. Reserve time to copy the data, shut down the exact hosts, remove both peer groups, check the disks and shared ingress, then release the reservation.
+A new run needs its own authorization, budget, dedicated two-host checkout, private state and unique launch tokens. Follow the fleet runbook and handoff for placement and the `lab.sh` helpers. Use the approved region and On-Demand type for both roles. Verify the matching account, two distinct guests, private addresses, boot IDs, disks and common subnet and AZ before measuring. Only the temporary peer groups may provide access. Reserve time to copy the data, shut down the exact hosts, remove both peer groups, check the disks and shared ingress, then release the reservation.
 
-Use the [base and patches](patches3/) from the report. Verify the architecture-specific bundle and service archive before use, plus the installed CoreLib, native support library, driver and database stub hashes. Use `setup-server.sh 4096 2048` on the server. On the client, install the matching `crush-driver`, `dbstub`, `gen.py` and `ctl.py` together. From that directory, generate and verify the same data as the server. Record the stub PID to enable the CPU counter.
+Use the base and patches from the report. Verify the architecture-specific bundle and service archive before use, plus the installed CoreLib, native support library, driver and database stub hashes. Use `setup-server.sh 4096 2048` on the server. On the client, install the matching `crush-driver`, `dbstub`, `gen.py` and `ctl.py` together. From that directory, generate and verify the same data as the server. Record the stub PID to enable the CPU counter.
 
 ```sh
 python3 gen.py data 4096 4096
@@ -85,7 +87,7 @@ git diff --abbrev=11 9dc8f5c93b2838af1b63d5c410698d6df3951b28 3e60b5c6783 -- src
 git diff --abbrev=11 9dc8f5c93b2838af1b63d5c410698d6df3951b28 156a6d4d1ac -- src/libraries/System.Private.CoreLib >threadpool-study/websvc/local-state/defer5.patch
 ```
 
-Use a separately checked-out single On-Demand 8xlarge build guest in the same family and region. No benchmark guests may be in use by this study in that region. Use the same launch and cleanup helpers. For the first x86 validation bundle, use only the first patch. For the combined bundle, send both patches in the same build session. Send the patch files to `~/in/patches/` and the [build script](rebuild.sh) to `~/in/`. Run it there with Bash. Compare the input digests, copy `extra.tar.zst` and `extra.sha` back, verify and close the guest and checkout. Run `bash aws/repack.sh ORIGINAL_DIR EXTRA_DIR OUTPUT_DIR ARCH` from websvc. The helper adds candidate and repeat stock libraries to a copy of the original bundle. Check all original digests and the new manifest. Use `python3 aws/confirm.py "$PAIR_DIR"` on freshly generated primary configs to compare R4 against R3. For the R5 versus R4 comparison, append `5` to the command and use the combined bundle. Switch the socket smoke to the same candidate. Recheck the short-width result in reverse order only if sufficient time remains.
+Use a separately checked-out single On-Demand 8xlarge build guest in the same family and region. No benchmark guests may be in use by this study in that region. Use the same launch and cleanup helpers. For the first x86 validation bundle, use only the first patch. For the combined bundle, send both patches in the same build session. Send the patch files to `~/in/patches/` and the build script to `~/in/`. Run it there with Bash. Compare the input digests, copy `extra.tar.zst` and `extra.sha` back, verify and close the guest and checkout. Run `bash aws/repack.sh ORIGINAL_DIR EXTRA_DIR OUTPUT_DIR ARCH` from websvc. The helper adds candidate and repeat stock libraries to a copy of the original bundle. Check all original digests and the new manifest. Use `python3 aws/confirm.py "$PAIR_DIR"` on freshly generated primary configs to compare R4 against R3. For the R5 versus R4 comparison, append `5` to the command and use the combined bundle. Switch the socket smoke to the same candidate. Recheck the short-width result in reverse order only if sufficient time remains.
 
 The validation sessions use six-second windows, two fixed-rate blocks in opposite order for each database and the original 128- and 512-lane unrestricted tests after the first block. The file calibration runs all four default variants on one, two and four processors. At wider settings and for sockets it compares stock with the candidate. The draft runs with both features enabled in the unrestricted tests.
 
@@ -97,18 +99,18 @@ The fixed rates reuse the preceding R5 pair's stock one-CPU reference for each m
 
 ## Local functional checks
 
-The five library suites use a previously built Release testhost and test assemblies as described in [the handoff](../../HANDOFF.md). The [mode checks](../../deferral-check/Program.cs) use separate processes for each worker request mode and processor count. On the Mac, from the repository root, after installing each matching testhost under `artifacts/tp-arms`, run the following. Neither command measures performance.
+The five library suites use a previously built Release testhost and test assemblies as described in the handoff. The [mode checks](https://github.com/huntharo/runtime/blob/bf9b67663324ca5b9c8b755db3ef3ee2ae260168/threadpool-study/deferral-check/Program.cs) use separate processes for each worker request mode and processor count. On the Mac, from the repository root, after installing each matching testhost under `artifacts/tp-arms`, run the following. Neither command measures performance.
 
 ```sh
 bash threadpool-study/deferprobe/suites.sh defer5
 bash threadpool-study/deferral-check/run.sh defer5
 ```
 
-Use `defer4` in both commands to verify that version. The one-processor default in these two versions differs from revision 3. Any run of the [timing probe](../../deferprobe/Program.cs) on the study machine requires its own whole-machine CPU reservation through command exit.
+Use `defer4` in both commands to verify that version. The one-processor default in these two versions differs from revision 3. Any run of the [timing probe](https://github.com/huntharo/runtime/blob/bf9b67663324ca5b9c8b755db3ef3ee2ae260168/threadpool-study/deferprobe/Program.cs) on the study machine requires its own whole-machine CPU reservation through command exit.
 
 ## R5 on stock
 
-The comparison uses four Release CoreLibs. Stock, #138808, R5 alone and R5 on #138808 form a two-by-two design. Apply the [standalone patch](patches3/defer5-base.patch) directly to stock at `9dc8f5c93b2838af1b63d5c410698d6df3951b28`. Its source tree is `3173df944eacfddbdcff9dbb24c07daa1562c490`. The [build record](../../results/web-round2/build/README.md#r5-on-stock) identifies the other three controls and the checks on cross-compilation.
+The comparison uses four Release CoreLibs. Stock, #138808, R5 alone and R5 on #138808 form a two-by-two design. Apply the standalone patch directly to stock at `9dc8f5c93b2838af1b63d5c410698d6df3951b28`. Its source tree is `3173df944eacfddbdcff9dbb24c07daa1562c490`. The [build record](../../results/web-round2/build/README.md#r5-on-stock) identifies the other three controls and the checks on cross-compilation.
 
 Generate the usual three private configs using `round2.py` on a fresh verified pair. Then run one of these commands before upload. These use the earlier one-CPU stock reference rates. Each pair gets its own fresh stock measurements at those rates.
 

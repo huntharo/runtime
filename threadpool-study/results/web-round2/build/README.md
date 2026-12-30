@@ -32,7 +32,7 @@ The [rebuild instructions](../../../websvc/aws/ROUND2.md#rebuilding-the-candidat
 
 ## R5 on stock
 
-The [standalone patch](../../../websvc/aws/patches3/defer5-base.patch) has SHA-256 `2d3cceaf6d00fa4547ab743df549b4d32391027be4d97b0210e729969c796a1f`. Applying it directly to stock gives Git tree `3173df944eacfddbdcff9dbb24c07daa1562c490`. This port takes the standalone R3 hooks, adds the same conditional parking decision as R4 and adds R5’s check for work done after enqueue. It preserves stock’s semaphore, backoff and spin configuration. The worker may still call the existing `WaitNoSpin` for an individual wait. The port needs eight CoreLib files because stock lacks hooks that #138808 supplies to the four-file stacked version.
+The standalone patch has SHA-256 `2d3cceaf6d00fa4547ab743df549b4d32391027be4d97b0210e729969c796a1f`. Applying it directly to stock gives Git tree `3173df944eacfddbdcff9dbb24c07daa1562c490`. This port takes the standalone R3 hooks, adds the same conditional parking decision as R4 and adds R5’s check for work done after enqueue. It preserves stock’s semaphore, backoff and spin configuration. The worker may still call the existing `WaitNoSpin` for an individual wait. The port needs eight CoreLib files because stock lacks hooks that #138808 supplies to the four-file stacked version.
 
 The [source table](../../../REPORT-web.md#evidence-and-reproducibility) identifies all four trees. Each b7 bundle uses four new Linux Release CoreLibs, the original b5 native runtime and shared frameworks, the same service archive, the same driver and the same TCP data stub. Only the CoreLib changes within each pair.
 
@@ -46,7 +46,7 @@ We cross-compiled all four controls for each target on an Arm Mac using the exis
     "/p:ILLinkTrimOutputPath=$trim_dir" /m:8 /nr:false
 ```
 
-The [byte comparison](corelib-parity.json) records independent hashes for all six controls with previous Linux builds. Each matched its earlier copy except for 171–174 bytes of PE and CodeView timestamps, PDB identifiers, paths and hashes, perf map IDs and the module version ID. Every other byte, including the compiled instructions, matched. The [verifier](../../../websvc/aws/compare_corelib.py) reads the debug directory and metadata streams directly and fails on any difference outside those fields. It does not edit the images. There was no previous standalone R5 binary.
+The [byte comparison](corelib-parity.json) records independent hashes for all six controls with previous Linux builds. Each matched its earlier copy except for 171–174 bytes of PE and CodeView timestamps, PDB identifiers, paths and hashes, perf map IDs and the module version ID. Every other byte, including the compiled instructions, matched. The verifier reads the debug directory and metadata streams directly and fails on any difference outside those fields. It does not edit the images. There was no previous standalone R5 binary.
 
 ```sh
 python3 aws/compare_corelib.py local-state/bundles5 local-state/bundles7

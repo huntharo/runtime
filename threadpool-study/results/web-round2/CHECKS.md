@@ -18,7 +18,7 @@ Each row covers one pair of guests. Counts include smoke tests, diagnostic sessi
 | [a7](a7/TABLES.md) | 4 | 132 | 46,987,633 | 46,987,633 | 0 | 0 | 3 | 0 |
 | Total | 56 | 2,153 | 755,710,884 | 755,710,883 | 1 | 0 | 122 | 1 |
 
-The [offline check](../../websvc/aws/overview.py) compares the installed binary receipts with the build manifests and checks the common service and database digests, session boundaries, step order, driver plans, unique trace digests, counts and latency breakdowns. It cannot replay the private traces.
+The offline check compares the installed binary receipts with the build manifests and checks the common service and database digests, session boundaries, step order, driver plans, unique trace digests, counts and latency breakdowns. It cannot replay the private traces.
 
 ## Direction of change through 4×
 
