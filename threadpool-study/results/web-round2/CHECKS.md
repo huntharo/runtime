@@ -14,7 +14,9 @@ Each row covers one pair of guests. Counts include smoke tests, diagnostic sessi
 | [a5](a5/TABLES.md) | 5 | 210 | 59,501,611 | 59,501,611 | 0 | 0 | 5 | 0 |
 | [x6](x6/TABLES.md) | 4 | 104 | 48,879,482 | 48,879,482 | 0 | 0 | 15 | 0 |
 | [a6](a6/TABLES.md) | 4 | 104 | 33,807,004 | 33,807,004 | 0 | 0 | 2 | 0 |
-| Total | 48 | 1,889 | 645,399,227 | 645,399,226 | 1 | 0 | 102 | 1 |
+| [x7](x7/TABLES.md) | 4 | 132 | 63,324,024 | 63,324,024 | 0 | 0 | 17 | 0 |
+| [a7](a7/TABLES.md) | 4 | 132 | 46,987,633 | 46,987,633 | 0 | 0 | 3 | 0 |
+| Total | 56 | 2,153 | 755,710,884 | 755,710,883 | 1 | 0 | 122 | 1 |
 
 The [offline check](../../websvc/aws/overview.py) compares the installed binary receipts with the build manifests and checks the common service and database digests, session boundaries, step order, driver plans, unique trace digests, counts and latency breakdowns. It cannot replay the private traces.
 
@@ -52,3 +54,11 @@ Count each block and offered rate once. Keep a window only if stock, #138808 and
 | [x6](x6/TABLES.md) | socket | R5 | 6 | 0 | 6 | 6 | 5 | 1 | 4 |
 | [a6](a6/TABLES.md) | file | R5 | 6 | 0 | 6 | 6 | 5 | 1 | 3 |
 | [a6](a6/TABLES.md) | socket | R5 | 6 | 0 | 6 | 6 | 6 | 2 | 5 |
+| [x7](x7/TABLES.md) | file | R5 | 10 | 0 | 10 | 10 | 0 | 0 | 0 |
+| [x7](x7/TABLES.md) | file | R5 on stock | 10 | 0 | 10 | 8 | 3 | 1 | 5 |
+| [x7](x7/TABLES.md) | socket | R5 | 10 | 0 | 10 | 10 | 10 | 3 | 4 |
+| [x7](x7/TABLES.md) | socket | R5 on stock | 10 | 0 | 10 | 6 | 6 | 1 | 2 |
+| [a7](a7/TABLES.md) | file | R5 | 10 | 0 | 10 | 10 | 1 | 0 | 3 |
+| [a7](a7/TABLES.md) | file | R5 on stock | 10 | 0 | 10 | 10 | 1 | 0 | 3 |
+| [a7](a7/TABLES.md) | socket | R5 | 10 | 0 | 10 | 8 | 8 | 1 | 6 |
+| [a7](a7/TABLES.md) | socket | R5 on stock | 10 | 0 | 10 | 6 | 9 | 3 | 4 |

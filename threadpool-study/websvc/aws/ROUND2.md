@@ -105,3 +105,28 @@ bash threadpool-study/deferral-check/run.sh defer5
 ```
 
 Use `defer4` in both commands to verify that version. The one-processor default in these two versions differs from revision 3. Any run of the [timing probe](../../deferprobe/Program.cs) on the study machine requires its own whole-machine CPU reservation through command exit.
+
+## R5 on stock
+
+The comparison uses four Release CoreLibs. Stock, #138808, R5 alone and R5 on #138808 form a two-by-two design. Apply the [standalone patch](patches3/defer5-base.patch) directly to stock at `9dc8f5c93b2838af1b63d5c410698d6df3951b28`. Its source tree is `3173df944eacfddbdcff9dbb24c07daa1562c490`. The [build record](../../results/web-round2/build/README.md#r5-on-stock) identifies the other three controls and the checks on cross-compilation.
+
+Generate the usual three private configs using `round2.py` on a fresh verified pair. Then run one of these commands before upload. These use the earlier one-CPU stock reference rates. Each pair gets its own fresh stock measurements at those rates.
+
+```sh
+python3 aws/standalone.py local-state/x7 ../results/web-round2/x5
+python3 aws/standalone.py local-state/a7 ../results/web-round2/a5
+```
+
+Leave spin and worker settings at their defaults. Use the standalone build in the socket smoke. Each mode uses all 16 vCPUs and two opposite orders of the four runtimes. The fixed schedule goes from ¼× to 8× on 256 persistent connections. Each service process then runs a closed loop at 128 and 512 connections. Each window lasts six seconds. The 820-second per-mode budget sits under a hard cutoff for starting new steps 33 minutes after launch. Copy the traces and driver plans during the run, then check both boots and the idle link and close the pair.
+
+Run the normal audit, redaction and table generation steps. Extract counts from the private traces before reproducing the standalone report. The last two commands only need the redacted files.
+
+```sh
+for pair in x7 a7; do
+    PYTHONPATH=aws python3 -c 'from pathlib import Path
+import sys, thresholds
+thresholds.load(Path("../results/web-round2") / sys.argv[1], Path("local-state"))' "$pair"
+done
+python3 aws/standalone_results.py ../results/web-round2
+python3 aws/overview.py ../results/web-round2
+```
