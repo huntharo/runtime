@@ -1,0 +1,86 @@
+{
+  "x64/stock": {
+    "cross": "578b14acf2ae4e1a3f05c781e3ba551f47f35515e0079d550992085117519b73",
+    "original": "a73c64e266fe4efca921d711f288ab3c0770163e0da196e446821be4b5a4a4cb",
+    "size": 15263744,
+    "differences": {
+      "pe-timestamp": 4,
+      "codeview-timestamp": 4,
+      "pdb-id": 16,
+      "pdb-path": 84,
+      "pdb-hash": 32,
+      "perfmap-id": 16,
+      "module-id": 16
+    }
+  },
+  "x64/pr138808": {
+    "cross": "4b8f22a5b9a5e426f9003c2c7816cc50d14a0937d6fc180e17ec0f5a9b03c8d6",
+    "original": "6c1024d5f6d0eb980c9b7c777642e49cfeed54af5350b3485040d1ba46d0caa5",
+    "size": 15272960,
+    "differences": {
+      "pe-timestamp": 4,
+      "codeview-timestamp": 4,
+      "pdb-id": 16,
+      "pdb-path": 84,
+      "pdb-hash": 32,
+      "perfmap-id": 16,
+      "module-id": 15
+    }
+  },
+  "x64/defer5": {
+    "cross": "7aaa56f8e549e5eea6f521a823e7d3c5b1faa226af6cea438b15a015a05f033e",
+    "original": "2319734ba570a143f4a37083c1622c870fbf004317d69d9c676e45cf03d16f8d",
+    "size": 15282176,
+    "differences": {
+      "pe-timestamp": 4,
+      "codeview-timestamp": 4,
+      "pdb-id": 16,
+      "pdb-path": 84,
+      "pdb-hash": 32,
+      "perfmap-id": 16,
+      "module-id": 16
+    }
+  },
+  "arm64/stock": {
+    "cross": "e5f042ba1fd803eda4467fd5afb861de937fd3805f327863229e76b3633d9b6b",
+    "original": "ffd90b417376ea57738d614f30dbe48996c65d1f020780755a22fca6abe3a087",
+    "size": 16413696,
+    "differences": {
+      "pe-timestamp": 4,
+      "codeview-timestamp": 4,
+      "pdb-id": 16,
+      "pdb-path": 86,
+      "pdb-hash": 32,
+      "perfmap-id": 16,
+      "module-id": 16
+    }
+  },
+  "arm64/pr138808": {
+    "cross": "ac178f31538537a9db27dfcccca4ed69b08c85a2702fbe39d9da0da97ff4d5fd",
+    "original": "de32f1f0fe3fb1fb82bdfeb895fc314cfaa9661155fb9b9a3ae9676689ed862e",
+    "size": 16423936,
+    "differences": {
+      "pe-timestamp": 4,
+      "codeview-timestamp": 4,
+      "pdb-id": 15,
+      "pdb-path": 86,
+      "pdb-hash": 31,
+      "perfmap-id": 16,
+      "module-id": 15
+    }
+  },
+  "arm64/defer5": {
+    "cross": "59878528df7ab93b01ee8befd5b12b08ee8020fe6b3719c2c8a3732087fbaf78",
+    "original": "f89c2014c0a2bba9f6186605636cabd4989a5f9f620f8263e25b725ec5bc7c85",
+    "size": 16434176,
+    "differences": {
+      "pe-timestamp": 4,
+      "codeview-timestamp": 4,
+      "pdb-id": 16,
+      "pdb-path": 86,
+      "pdb-hash": 32,
+      "perfmap-id": 16,
+      "module-id": 16
+    }
+  }
+}

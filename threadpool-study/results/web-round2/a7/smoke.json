@@ -1,0 +1,80 @@
+{
+  "record": 4096,
+  "mode": "file",
+  "routes": "routes-4096.json",
+  "driver": "./crush-driver",
+  "workers": 12,
+  "deadline_us": 5000,
+  "results": "results-smoke.jsonl",
+  "steps": [
+    {
+      "set": {
+        "name": "R1",
+        "value": 4000
+      }
+    },
+    {
+      "set": {
+        "name": "CAP",
+        "value": 5000
+      }
+    },
+    {
+      "server": {
+        "arm": "stock",
+        "cores": 0,
+        "env": {}
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 2,
+        "rate": "R1*1.0",
+        "k": 1.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "server": {
+        "arm": "defer5",
+        "cores": 0,
+        "env": {}
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 2,
+        "rate": "R1*1.0",
+        "k": 1.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "server": {
+        "arm": "defer5-base",
+        "cores": 0,
+        "env": {}
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 2,
+        "rate": "R1*1.0",
+        "k": 1.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    }
+  ],
+  "keep": true,
+  "audit_client": true,
+  "budget_s": 80
+}
