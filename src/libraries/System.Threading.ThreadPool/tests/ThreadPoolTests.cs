@@ -1461,6 +1461,55 @@ namespace System.Threading.ThreadPools.Tests
             }, ioCompletionPortCount.ToString()).Dispose();
         }
 
+        [ConditionalTheory(typeof(ThreadPoolTests), nameof(IsThreadingAndRemoteExecutorSupported), nameof(UsePortableThreadPool))]
+        [InlineData(false)]
+        [InlineData(true)]
+        public static void DeferredWorkerRequestMakesProgress(bool notifyBlocking)
+        {
+            var options = new RemoteInvokeOptions();
+            options.StartInfo.EnvironmentVariables["DOTNET_ThreadPool_WorkerRequestDeferral"] = "2";
+            options.StartInfo.EnvironmentVariables["DOTNET_ThreadPool_WorkerRequestDeferralMaxWorkItemUsec"] = "10000";
+
+            RemoteExecutor.Invoke(static notifyBlockingArg =>
+            {
+                bool notifyBlocking = bool.Parse(notifyBlockingArg);
+                ThreadPool.GetMaxThreads(out _, out int maxIO);
+                ThreadPool.GetMinThreads(out _, out int minIO);
+                Assert.True(ThreadPool.SetMinThreads(1, minIO));
+                Assert.True(ThreadPool.SetMaxThreads(1, maxIO));
+
+                // Run a chain of short items on one worker so it can defer its next request.
+                using var completed = new ManualResetEvent(false);
+                void Run(int remaining)
+                {
+                    if (remaining > 0)
+                    {
+                        ThreadPool.UnsafeQueueUserWorkItem(Run, remaining - 1, preferLocal: true);
+                        return;
+                    }
+
+                    // Allow a second worker to pick up the dependency while this worker is occupied.
+                    Assert.True(ThreadPool.SetMaxThreads(2, maxIO));
+                    Assert.True(ThreadPool.SetMinThreads(2, minIO));
+                    var dependency = new TaskCompletionSource();
+                    ThreadPool.UnsafeQueueUserWorkItem(static source => source.SetResult(), dependency, preferLocal: true);
+                    if (notifyBlocking)
+                    {
+                        dependency.Task.Wait();
+                    }
+                    else
+                    {
+                        // The pool receives no blocking notification. The watcher must ensure progress.
+                        Assert.True(SpinWait.SpinUntil(() => dependency.Task.IsCompleted, UnexpectedTimeoutMilliseconds));
+                    }
+
+                    completed.Set();
+                }
+
+                ThreadPool.UnsafeQueueUserWorkItem(Run, 512, preferLocal: false);
+                completed.CheckedWait();
+            }, notifyBlocking.ToString(), options).Dispose();
+        }
 
         [ConditionalFact(typeof(ThreadPoolTests), nameof(IsThreadingAndRemoteExecutorSupported))]
         [PlatformSpecific(TestPlatforms.Windows)]

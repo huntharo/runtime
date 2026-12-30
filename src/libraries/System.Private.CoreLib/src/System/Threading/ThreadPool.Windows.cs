@@ -184,6 +184,18 @@ namespace System.Threading
             }
         }
 
+        internal static void RequestWorkerForDispatch(bool missedSteal)
+        {
+            if (ThreadPool.UseWindowsThreadPool)
+            {
+                WindowsThreadPool.EnsureWorkerRequested();
+            }
+            else
+            {
+                PortableThreadPool.ThreadPoolInstance.RequestWorkerForDispatch(missedSteal);
+            }
+        }
+
         internal static void ReportThreadStatus(bool isWorking)
         {
             Debug.Assert(!ThreadPool.UseWindowsThreadPool);

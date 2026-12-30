@@ -842,6 +842,53 @@ namespace System.Threading
             return true;
         }
 
+#if FEATURE_MULTITHREADING
+        // Whether any queue that the worker threads share appears to hold a work item
+        internal bool HasSharedWorkItems()
+        {
+            if (!workItems.IsEmpty || !highPriorityWorkItems.IsEmpty)
+            {
+                return true;
+            }
+
+#if CORECLR
+            if (s_prioritizationExperiment && !lowPriorityWorkItems.IsEmpty)
+            {
+                return true;
+            }
+#endif
+
+            for (int i = 0; i < s_assignableWorkItemQueueCount; i++)
+            {
+                if (!_assignableWorkItemQueues[i].IsEmpty)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        // Whether any queue appears to hold a work item, including the worker threads' own queues
+        internal bool HasWorkItems()
+        {
+            if (HasSharedWorkItems())
+            {
+                return true;
+            }
+
+            foreach (WorkStealingQueue workStealingQueue in WorkStealingQueueList.Queues)
+            {
+                if (workStealingQueue.CanSteal)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+#endif
+
         public static long LocalCount
         {
             get
@@ -927,7 +974,11 @@ namespace System.Threading
             // In a worst case the current workitem will indirectly depend on progress of other
             // items and that would lead to a deadlock if no one else checks the queue.
             // We must ensure at least one more worker is coming if the queue is not empty.
+#if FEATURE_MULTITHREADING
+            ThreadPool.RequestWorkerForDispatch(missedSteal);
+#else
             ThreadPool.EnsureWorkerRequested();
+#endif
 
             //
             // After this point, this method is no longer responsible for ensuring thread requests except for missed steals
