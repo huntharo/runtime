@@ -1,0 +1,11 @@
+defer3 System.Threading.Channels.Tests rc=0 Total: 1597, Errors: 0, Failed: 0, Skipped: 2, Time: 1.491s
+defer3 System.Collections.Concurrent.Tests rc=0 Total: 2468, Errors: 0, Failed: 0, Skipped: 0, Time: 9.638s
+defer3 System.Threading.Tasks.Tests rc=0 Total: 998, Errors: 0, Failed: 0, Skipped: 8, Time: 43.230s
+defer3 System.Threading.Tests rc=0 Total: 758, Errors: 0, Failed: 0, Skipped: 17, Time: 62.375s
+defer3 System.Threading.ThreadPool.Tests rc=1 Total: 75, Errors: 0, Failed: 1, Skipped: 2, Time: 77.183s
+defer3base System.Threading.Channels.Tests rc=0 Total: 1597, Errors: 0, Failed: 0, Skipped: 2, Time: 1.504s
+defer3base System.Collections.Concurrent.Tests rc=0 Total: 2468, Errors: 0, Failed: 0, Skipped: 0, Time: 9.575s
+defer3base System.Threading.Tasks.Tests rc=0 Total: 998, Errors: 0, Failed: 0, Skipped: 8, Time: 40.916s
+defer3base System.Threading.Tests rc=0 Total: 758, Errors: 0, Failed: 0, Skipped: 17, Time: 62.335s
+defer3base System.Threading.ThreadPool.Tests rc=1 Total: 75, Errors: 0, Failed: 1, Skipped: 2, Time: 70.967s
+   2     System.Threading.ThreadPools.Tests.ThreadPoolTests.WorkItemsAreNotStarvedByWorkItemsThatKeepQueuingWorkItemsTest(processorCount: 36) [FAIL]

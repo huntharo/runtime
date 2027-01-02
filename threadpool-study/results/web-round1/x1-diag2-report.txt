@@ -1,0 +1,16 @@
+6 runs, 0 errors/stops, arms: stock+UnfairSemaphoreSpinLimit=0, ours+UnfairSemaphoreSpinLimit=0
+runs with a wrong or failed reply: 0; network allowance exceeded in: 0; max load generator CPUs: 0.786; max steal: 0.0
+  R1 = 19034
+  CAP = 174225
+  warm stock+UnfairSemaphoreSpinLimit=0 cores=2  passes [7314, 32001, 33536, 36930, 35656, 35271, 35156, 35827, 35879, 36024, 35921, 34473]
+  warm stock+UnfairSemaphoreSpinLimit=0 cores=4  passes [15834, 66986, 68939, 68870, 69964]
+  warm stock+PerfMapEnabled=1+UnfairSemaphoreSpinLimit=0 cores=0  passes [51414, 179128, 180966, 184023, 181290]
+  warm ours+UnfairSemaphoreSpinLimit=0 cores=2  passes [9262, 31982, 33147, 33804, 33386, 34058, 32911, 33022, 34614, 33801, 32852, 33724]
+
+Closed loop: requests/s (CPUs used by the service; whole-system busy CPUs), best lane count per cell
+  2 cpu    | stock+UnfairSemaphoreSpinLimit=0:    34663 ( 1.99;  1.99) L128 | ours+UnfairSemaphoreSpinLimit=0:    33770 ( 1.99;  1.99) L128 | ours+UnfairSemaphoreSpinLimit=0/stock+UnfairSemaphoreSpinLimit=0 0.974
+  4 cpu    | stock+UnfairSemaphoreSpinLimit=0:    67497 ( 3.93;  3.92) L128 | ours+UnfairSemaphoreSpinLimit=0: -
+  by lane count:
+     2 stock+UnfairSemaphoreSpinLimit=0 L32: 33725 p99 1.8ms  L128: 34663 p99 6.4ms
+     2 ours+UnfairSemaphoreSpinLimit=0 L32: 33588 p99 1.9ms  L128: 33770 p99 6.3ms
+     4 stock+UnfairSemaphoreSpinLimit=0 L32: 65525 p99 1.0ms  L128: 67497 p99 3.3ms

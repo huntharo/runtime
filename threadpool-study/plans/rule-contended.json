@@ -1,0 +1,23 @@
+{
+ "dll": "/tmp/threadpool-study/bench-out/tpbench.dll",
+ "timeout": 40,
+ "arms": {
+  "stock": {
+   "host": "/tmp/threadpool-study/arms/stock/dotnet"
+  },
+  "fix3": {
+   "host": "/tmp/threadpool-study/arms/fix3/dotnet"
+  },
+  "fix4": {
+   "host": "/tmp/threadpool-study/arms/fix4/dotnet"
+  }
+ },
+ "cases": {
+  "io-c10": "scen=io c=10 work=100 ops=80000",
+  "io-c64": "scen=io c=64 work=100 ops=150000",
+  "fanext-c64-1us": "scen=fan ext=1 c=64 work=600 ops=100000",
+  "fanext-c16-10us": "scen=fan ext=1 c=16 work=5000 ops=30000",
+  "chain-c8": "scen=chain c=8 work=50 ops=600000",
+  "tcs-c48": "scen=chain hop=tcs c=48 work=80 ops=250000"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "dll": "/tmp/threadpool-study/bench-out/tpbench.dll",
+ "timeout": 40,
+ "arms": {
+  "stock": {
+   "host": "/tmp/threadpool-study/arms/stock/dotnet"
+  },
+  "standalone": {
+   "host": "/tmp/threadpool-study/arms/pws/dotnet"
+  },
+  "with-pr": {
+   "host": "/tmp/threadpool-study/arms/pw2/dotnet"
+  }
+ },
+ "cases": {
+  "k-pingpong-c6": "scen=pingpong c=6 work=60 ops=400000",
+  "k-io-c6-h4": "scen=io c=6 hops=4 work=120 ops=60000",
+  "k-io-c40-h2": "scen=io c=40 hops=2 work=90 ops=150000",
+  "k-io-c3": "scen=io c=3 hops=3 work=100 ops=40000",
+  "k-fan-c32-4us": "scen=fan c=32 work=2000 ops=60000",
+  "k-fanext-c24-3us": "scen=fan ext=1 c=24 work=1500 ops=60000"
+ }
+}

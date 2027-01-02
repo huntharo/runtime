@@ -1,0 +1,19 @@
+active samples 3046, waiting 10589
+ 63.3%  Thread_SpinWait
+  9.0%  mach_absolute_time
+  4.4%  __psynch_cvsignal
+  4.3%  uint64 [tpbench] Program::Work(uint64,int32)
+  3.4%  object ThreadPoolWorkQueue::Dequeue(class ThreadPoolWorkQueueThreadLocals,bool&)[O
+  2.4%  swtch_pri
+  1.1%  bool LowLevelLifoSemaphore::WaitSlow(int32)
+  1.1%  void [tpbench] Program+IoState+<Handle>d__14::MoveNext()
+  0.8%  __psynch_mutexwait
+  0.8%  void ThreadPoolWorkQueue::UnassignWorkItemQueue(class ThreadPoolWorkQueueThreadLoc
+  0.7%  stub WriteBarrier<WriteBarrier>
+  0.7%  bool ConcurrentQueueSegment`1[System.Int32]::TryEnqueue(!0)
+  0.7%  bool ConcurrentQueueSegment`1[System.__Canon]::TryEnqueue(!0)
+  0.7%  void ThreadPoolWorkQueue::Enqueue(object,bool)
+  0.6%  void PortableThreadPool+WorkerThread::MaybeAddWorkingWorker(class PortableThreadPool)[Optim
+  0.5%  mach_timebase_info
+  0.5%  void [tpbench] Program+<>c__DisplayClass27_0::<Io>b__0()
+  0.4%  void LowLevelLock::SpinAndAcquire()

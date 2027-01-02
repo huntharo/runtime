@@ -1,0 +1,20 @@
+active samples 16050, waiting 13188
+ 48.0%  instance bool ConcurrentQueueSegment`1[System.__Canon]::TryDequeue(!0&)[Optimized]
+ 11.9%  __poll_nocancel
+  8.3%  mach_absolute_time
+  7.6%  swtch_pri
+  7.6%  Thread_SpinWait
+  5.9%  uint64 [tpbench] Program::Work(uint64,int32)[Optimized]
+  2.9%  instance bool ConcurrentQueueSegment`1[System.__Canon]::TryEnqueue(!0)[Optimized]
+  1.3%  instance object ThreadPoolWorkQueue::Dequeue(class ThreadPoolWorkQueueThreadLocals,bool&)[O
+  0.8%  stub WriteBarrier<WriteBarrier>
+  0.7%  bool PortableThreadPool+WorkerThread::TryRemoveWorkingWorker(class PortableThreadPool,int16
+  0.4%  valuetype ThreadPoolWorkQueue/DispatchResult ThreadPoolWorkQueue::Dispatch()[Optimized]
+  0.3%  instance void ThreadPoolWorkQueue::Enqueue(object,bool)[Optimized]
+  0.3%  bool PortableThreadPool+WorkerThread::WorkerDoWork(class PortableThreadPool)[Optimized]
+  0.3%  instance void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1[System.UInt64,Prog
+  0.3%  ???
+  0.2%  instance bool LowLevelLifoSemaphore::WaitSlow(int32)[Optimized]
+  0.2%  instance void SpinWait::SpinOnceCore(int32)[Optimized]
+  0.2%  __psynch_cvsignal
+  0.2%  void PortableThreadPool+WorkerThread::MaybeAddWorkingWorker(class PortableThreadPool)[Optim

@@ -1,0 +1,34 @@
+{
+ "dll": "/tmp/threadpool-study/bench-out/tpbench.dll",
+ "timeout": 40,
+ "arms": {
+  "stock": {
+   "host": "/tmp/threadpool-study/arms/stock/dotnet",
+   "env": {},
+   "args": ""
+  },
+  "q6": {
+   "host": "/tmp/threadpool-study/arms/q6/dotnet",
+   "env": {},
+   "args": ""
+  },
+  "q4": {
+   "host": "/tmp/threadpool-study/arms/q4/dotnet",
+   "env": {},
+   "args": ""
+  },
+  "aside": {
+   "host": "/tmp/threadpool-study/arms/aside/dotnet",
+   "env": {},
+   "args": ""
+  }
+ },
+ "cases": {
+  "chain-c8": "scen=chain c=8 work=50 ops=600000",
+  "chain-c64": "scen=chain c=64 work=50 ops=600000",
+  "chain-c8-5us": "scen=chain c=8 work=2500 ops=60000",
+  "fan16-10us-ext": "scen=fan ext=1 c=16 work=5000 ops=30000",
+  "io-c64": "scen=io c=64 work=100 ops=150000",
+  "fan64-10us": "scen=fan c=64 work=5000 ops=30000"
+ }
+}

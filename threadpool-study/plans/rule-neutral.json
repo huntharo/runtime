@@ -1,0 +1,23 @@
+{
+ "dll": "/tmp/threadpool-study/bench-out/tpbench.dll",
+ "timeout": 40,
+ "arms": {
+  "stock": {
+   "host": "/tmp/threadpool-study/arms/stock/dotnet"
+  },
+  "fix3": {
+   "host": "/tmp/threadpool-study/arms/fix3/dotnet"
+  },
+  "fix4": {
+   "host": "/tmp/threadpool-study/arms/fix4/dotnet"
+  }
+ },
+ "cases": {
+  "chain-c1": "scen=chain c=1 work=50 ops=200000",
+  "tcs-c1": "scen=chain hop=tcs c=1 work=50 ops=100000",
+  "pingpong-c1": "scen=pingpong c=1 work=50 ops=150000",
+  "io-c1": "scen=io c=1 work=100 ops=20000",
+  "rate-20k-b16": "scen=rate rate=20000 burst=16 ops=8000 work=500 warm=1600",
+  "rate-150k": "scen=rate rate=150000 ops=45000 work=300 warm=10000"
+ }
+}

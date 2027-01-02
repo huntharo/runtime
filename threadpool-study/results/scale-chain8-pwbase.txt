@@ -1,0 +1,3 @@
+stock          w1  11.63M/s 1.00x @ 1.0 cpus 0.083 us/op | w2   7.59M/s 0.65x @ 2.0 cpus 0.252 us/op | w4   9.75M/s 0.84x @ 3.9 cpus 0.399 us/op |
+pwbase         w1  12.83M/s 1.00x @ 1.0 cpus 0.078 us/op | w2  25.89M/s 2.02x @ 2.0 cpus 0.073 us/op | w4  43.39M/s 3.38x @ 3.8 cpus 0.090 us/op |
+pw1            w1  12.64M/s 1.00x @ 1.0 cpus 0.079 us/op | w2  24.95M/s 1.97x @ 2.0 cpus 0.080 us/op | w4  41.79M/s 3.31x @ 3.9 cpus 0.093 us/op |

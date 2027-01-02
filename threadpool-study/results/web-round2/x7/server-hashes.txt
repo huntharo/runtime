@@ -1,0 +1,9 @@
+9d8024696a25fc216b8211dcc8cec59a0225256888edd32fc583732de84160b6  roots/defer5-base/shared/Microsoft.NETCore.App/12.0.0-alpha.1.26609.104/System.Private.CoreLib.dll
+7aaa56f8e549e5eea6f521a823e7d3c5b1faa226af6cea438b15a015a05f033e  roots/defer5/shared/Microsoft.NETCore.App/12.0.0-alpha.1.26609.104/System.Private.CoreLib.dll
+4b8f22a5b9a5e426f9003c2c7816cc50d14a0937d6fc180e17ec0f5a9b03c8d6  roots/pr138808/shared/Microsoft.NETCore.App/12.0.0-alpha.1.26609.104/System.Private.CoreLib.dll
+578b14acf2ae4e1a3f05c781e3ba551f47f35515e0079d550992085117519b73  roots/stock/shared/Microsoft.NETCore.App/12.0.0-alpha.1.26609.104/System.Private.CoreLib.dll
+46b90d0df7ab1041008da53f4bc8402b7cd8d567398ab0818f3b0080b574dd12  roots/defer5-base/shared/Microsoft.NETCore.App/12.0.0-alpha.1.26609.104/libSystem.Native.so
+46b90d0df7ab1041008da53f4bc8402b7cd8d567398ab0818f3b0080b574dd12  roots/defer5/shared/Microsoft.NETCore.App/12.0.0-alpha.1.26609.104/libSystem.Native.so
+46b90d0df7ab1041008da53f4bc8402b7cd8d567398ab0818f3b0080b574dd12  roots/pr138808/shared/Microsoft.NETCore.App/12.0.0-alpha.1.26609.104/libSystem.Native.so
+46b90d0df7ab1041008da53f4bc8402b7cd8d567398ab0818f3b0080b574dd12  roots/stock/shared/Microsoft.NETCore.App/12.0.0-alpha.1.26609.104/libSystem.Native.so
+ddddf6794b65237d1ad0c61912c48dfad3350d752ecd313a9e7b66d9528e298c  app/ordersvc.dll

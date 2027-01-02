@@ -1,0 +1,33 @@
+{
+ "dll": "/tmp/threadpool-study/bench-out/tpbench.dll",
+ "timeout": 30,
+ "arms": {
+  "adaptive": {
+   "host": "/tmp/threadpool-study/arms/stock/dotnet"
+  },
+  "w1": {
+   "host": "/tmp/threadpool-study/arms/stock/dotnet",
+   "args": "workers=1"
+  },
+  "w2": {
+   "host": "/tmp/threadpool-study/arms/stock/dotnet",
+   "args": "workers=2"
+  },
+  "w4": {
+   "host": "/tmp/threadpool-study/arms/stock/dotnet",
+   "args": "workers=4"
+  },
+  "w8": {
+   "host": "/tmp/threadpool-study/arms/stock/dotnet",
+   "args": "workers=8"
+  }
+ },
+ "cases": {
+  "chain-c1": "scen=chain c=1 work=50 ops=200000",
+  "pingpong-c1": "scen=pingpong c=1 work=50 ops=150000",
+  "tcs-c1": "scen=chain hop=tcs c=1 work=50 ops=100000",
+  "chain-c8": "scen=chain c=8 work=50 ops=600000",
+  "fan64-10us": "scen=fan c=64 work=5000 ops=30000",
+  "io-c10": "scen=io c=10 work=100 ops=80000"
+ }
+}

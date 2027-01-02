@@ -1,0 +1,764 @@
+{
+  "record": 2048,
+  "mode": "net",
+  "routes": "routes-2048.json",
+  "driver": "./crush-driver",
+  "workers": 12,
+  "deadline_us": 5000,
+  "results": "results-net.jsonl",
+  "steps": [
+    {
+      "set": {
+        "name": "R1",
+        "value": 16454
+      }
+    },
+    {
+      "server": {
+        "arm": "pr138808",
+        "cores": 0,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*0.25",
+        "k": 0.25,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*0.5",
+        "k": 0.5,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*1",
+        "k": 1,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*2",
+        "k": 2,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*4",
+        "k": 4,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*8",
+        "k": 8,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6,
+        "tag": "unrestricted0",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6,
+        "tag": "unrestricted0",
+        "workers": 12
+      }
+    },
+    {
+      "server": {
+        "arm": "defer5",
+        "cores": 0,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*0.25",
+        "k": 0.25,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*0.5",
+        "k": 0.5,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*1",
+        "k": 1,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*2",
+        "k": 2,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*4",
+        "k": 4,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*8",
+        "k": 8,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6,
+        "tag": "unrestricted0",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6,
+        "tag": "unrestricted0",
+        "workers": 12
+      }
+    },
+    {
+      "server": {
+        "arm": "stock",
+        "cores": 0,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*0.25",
+        "k": 0.25,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*0.5",
+        "k": 0.5,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*1",
+        "k": 1,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*2",
+        "k": 2,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*4",
+        "k": 4,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*8",
+        "k": 8,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6,
+        "tag": "unrestricted0",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6,
+        "tag": "unrestricted0",
+        "workers": 12
+      }
+    },
+    {
+      "server": {
+        "arm": "defer5-base",
+        "cores": 0,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*0.25",
+        "k": 0.25,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*0.5",
+        "k": 0.5,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*1",
+        "k": 1,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*2",
+        "k": 2,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*4",
+        "k": 4,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*8",
+        "k": 8,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6,
+        "tag": "unrestricted0",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6,
+        "tag": "unrestricted0",
+        "workers": 12
+      }
+    },
+    {
+      "server": {
+        "arm": "defer5-base",
+        "cores": 0,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*0.25",
+        "k": 0.25,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*0.5",
+        "k": 0.5,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*1",
+        "k": 1,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*2",
+        "k": 2,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*4",
+        "k": 4,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*8",
+        "k": 8,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6,
+        "tag": "unrestricted1",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6,
+        "tag": "unrestricted1",
+        "workers": 12
+      }
+    },
+    {
+      "server": {
+        "arm": "stock",
+        "cores": 0,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*0.25",
+        "k": 0.25,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*0.5",
+        "k": 0.5,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*1",
+        "k": 1,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*2",
+        "k": 2,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*4",
+        "k": 4,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*8",
+        "k": 8,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6,
+        "tag": "unrestricted1",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6,
+        "tag": "unrestricted1",
+        "workers": 12
+      }
+    },
+    {
+      "server": {
+        "arm": "defer5",
+        "cores": 0,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*0.25",
+        "k": 0.25,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*0.5",
+        "k": 0.5,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*1",
+        "k": 1,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*2",
+        "k": 2,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*4",
+        "k": 4,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*8",
+        "k": 8,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6,
+        "tag": "unrestricted1",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6,
+        "tag": "unrestricted1",
+        "workers": 12
+      }
+    },
+    {
+      "server": {
+        "arm": "pr138808",
+        "cores": 0,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*0.25",
+        "k": 0.25,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*0.5",
+        "k": 0.5,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*1",
+        "k": 1,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*2",
+        "k": 2,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*4",
+        "k": 4,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "rate": "R1*8",
+        "k": 8,
+        "seconds": 6,
+        "tag": "ladder1"
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6,
+        "tag": "unrestricted1",
+        "workers": 12
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6,
+        "tag": "unrestricted1",
+        "workers": 12
+      }
+    }
+  ],
+  "keep": true,
+  "audit_client": true,
+  "budget_s": 820
+}

@@ -1,0 +1,142 @@
+{
+  "record": 4096,
+  "mode": "file",
+  "routes": "routes-4096.json",
+  "driver": "./crush-driver",
+  "workers": 12,
+  "deadline_us": 5000,
+  "results": "results-gc.jsonl",
+  "steps": [
+    {
+      "set": {
+        "name": "R1",
+        "value": 13090
+      }
+    },
+    {
+      "server": {
+        "arm": "defer3",
+        "cores": 0,
+        "env": {
+          "DOTNET_EnableEventPipe": "1",
+          "DOTNET_EventPipeRundown": "0",
+          "DOTNET_EventPipeConfig": "Microsoft-Windows-DotNETRuntime:1:4",
+          "DOTNET_EventPipeOutputPath": "gc-{pid}.nettrace"
+        }
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "rate": "R1*1",
+        "k": 1,
+        "lanes": 256,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "server": {
+        "arm": "stock",
+        "cores": 0,
+        "env": {
+          "DOTNET_EnableEventPipe": "1",
+          "DOTNET_EventPipeRundown": "0",
+          "DOTNET_EventPipeConfig": "Microsoft-Windows-DotNETRuntime:1:4",
+          "DOTNET_EventPipeOutputPath": "gc-{pid}.nettrace"
+        }
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "rate": "R1*1",
+        "k": 1,
+        "lanes": 256,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "server": {
+        "arm": "stock",
+        "cores": 0,
+        "env": {
+          "DOTNET_GCDynamicAdaptationMode": "0",
+          "DOTNET_EnableEventPipe": "1",
+          "DOTNET_EventPipeRundown": "0",
+          "DOTNET_EventPipeConfig": "Microsoft-Windows-DotNETRuntime:1:4",
+          "DOTNET_EventPipeOutputPath": "gc-{pid}.nettrace"
+        }
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "rate": "R1*1",
+        "k": 1,
+        "lanes": 256,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    },
+    {
+      "server": {
+        "arm": "defer3",
+        "cores": 0,
+        "env": {
+          "DOTNET_GCDynamicAdaptationMode": "0",
+          "DOTNET_EnableEventPipe": "1",
+          "DOTNET_EventPipeRundown": "0",
+          "DOTNET_EventPipeConfig": "Microsoft-Windows-DotNETRuntime:1:4",
+          "DOTNET_EventPipeOutputPath": "gc-{pid}.nettrace"
+        }
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "rate": "R1*1",
+        "k": 1,
+        "lanes": 256,
+        "seconds": 6,
+        "tag": "ladder0"
+      }
+    }
+  ],
+  "keep": true,
+  "audit_client": true,
+  "budget_s": 261
+}

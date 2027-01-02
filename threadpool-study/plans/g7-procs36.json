@@ -1,0 +1,24 @@
+{
+ "dll": "/tmp/threadpool-study/bench-out/tpbench.dll",
+ "timeout": 40,
+ "arms": {
+  "stock": {
+   "host": "/tmp/threadpool-study/arms/stock/dotnet",
+   "env": {
+    "DOTNET_PROCESSOR_COUNT": "36"
+   }
+  },
+  "fix": {
+   "host": "/tmp/threadpool-study/arms/fix5/dotnet",
+   "env": {
+    "DOTNET_PROCESSOR_COUNT": "36"
+   }
+  }
+ },
+ "cases": {
+  "p36-chain-c144": "scen=chain c=144 work=50 ops=600000",
+  "p36-tcs-c96": "scen=chain hop=tcs c=96 work=80 ops=300000",
+  "p36-io-c64": "scen=io c=64 work=100 ops=150000",
+  "p36-chain-c1": "scen=chain c=1 work=50 ops=200000"
+ }
+}

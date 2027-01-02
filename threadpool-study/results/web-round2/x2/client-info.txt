@@ -1,0 +1,12 @@
+65f4d841668d81e2e3dae17239b45756e65409ae758f6e359cfdc7e5bc20382c  crush-driver
+5fbdb89c0b9c17997c99b0c280f92d1bb33bdc9d36f49acabe523d8514d6158c  dbstub
+efe09d7b9a63e54f8f49e4f2ee748eb10e0988a71e355e55dccf5b340494f21b  ctl.py
+b87087777857577069c8b8968b30a9d19de0d0559746868491c55e00d01d3a0e  gen.py
+Linux 7.0.0-1021-aws x86_64
+16
+Model name:                              AMD EPYC 9R14
+Thread(s) per core:                      1
+Core(s) per socket:                      16
+Socket(s):                               1
+L2 cache:                                16 MiB (16 instances)
+L3 cache:                                64 MiB (2 instances)

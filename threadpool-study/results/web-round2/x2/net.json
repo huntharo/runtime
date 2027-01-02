@@ -1,0 +1,890 @@
+{
+  "record": 2048,
+  "mode": "net",
+  "routes": "routes-2048.json",
+  "driver": "./crush-driver",
+  "workers": 12,
+  "deadline_us": 5000,
+  "results": "results-net.jsonl",
+  "steps": [
+    {
+      "server": {
+        "arm": "stock",
+        "cores": 1,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 12,
+        "max": 26,
+        "tol": 0.03
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 32,
+        "seconds": 6,
+        "tag": "cap"
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6,
+        "tag": "cap"
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6,
+        "tag": "cap"
+      }
+    },
+    {
+      "server": {
+        "arm": "defer3",
+        "cores": 1,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 12,
+        "max": 26,
+        "tol": 0.03
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 32,
+        "seconds": 6,
+        "tag": "cap"
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6,
+        "tag": "cap"
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6,
+        "tag": "cap"
+      }
+    },
+    {
+      "server": {
+        "arm": "defer3",
+        "cores": 16,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26,
+        "tol": 0.03
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 32,
+        "seconds": 6,
+        "tag": "cap"
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6,
+        "tag": "cap"
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6,
+        "tag": "cap"
+      }
+    },
+    {
+      "server": {
+        "arm": "stock",
+        "cores": 16,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26,
+        "tol": 0.03
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 32,
+        "seconds": 6,
+        "tag": "cap"
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6,
+        "tag": "cap"
+      }
+    },
+    {
+      "run": {
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6,
+        "tag": "cap"
+      }
+    },
+    {
+      "ref": {
+        "name": "R1",
+        "where": {
+          "arm": "stock",
+          "env": {},
+          "cores": 1,
+          "tag": "cap"
+        }
+      }
+    },
+    {
+      "ref": {
+        "name": "CAP",
+        "where": {
+          "arm": "stock",
+          "env": {},
+          "cores": 16,
+          "tag": "cap"
+        },
+        "scale": 0.85
+      }
+    },
+    {
+      "server": {
+        "arm": "defer3",
+        "cores": 0,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26,
+        "tol": 0.03
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*0.25",
+        "k": 0.25,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*0.5",
+        "k": 0.5,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*1.0",
+        "k": 1.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*2.0",
+        "k": 2.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*4.0",
+        "k": 4.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*8.0",
+        "k": 8.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "tag": "unrestricted",
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6
+      }
+    },
+    {
+      "run": {
+        "tag": "unrestricted",
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6
+      }
+    },
+    {
+      "server": {
+        "arm": "defer3-base",
+        "cores": 0,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26,
+        "tol": 0.03
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*0.25",
+        "k": 0.25,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*0.5",
+        "k": 0.5,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*1.0",
+        "k": 1.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*2.0",
+        "k": 2.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*4.0",
+        "k": 4.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*8.0",
+        "k": 8.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "tag": "unrestricted",
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6
+      }
+    },
+    {
+      "run": {
+        "tag": "unrestricted",
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6
+      }
+    },
+    {
+      "server": {
+        "arm": "pr138808",
+        "cores": 0,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26,
+        "tol": 0.03
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*0.25",
+        "k": 0.25,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*0.5",
+        "k": 0.5,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*1.0",
+        "k": 1.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*2.0",
+        "k": 2.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*4.0",
+        "k": 4.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*8.0",
+        "k": 8.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "tag": "unrestricted",
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6
+      }
+    },
+    {
+      "run": {
+        "tag": "unrestricted",
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6
+      }
+    },
+    {
+      "server": {
+        "arm": "defer3",
+        "cores": 0,
+        "env": {
+          "DOTNET_ThreadPool_UnfairSemaphoreSpinLimit": "0"
+        }
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26,
+        "tol": 0.03
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*0.25",
+        "k": 0.25,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*0.5",
+        "k": 0.5,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*1.0",
+        "k": 1.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*2.0",
+        "k": 2.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*4.0",
+        "k": 4.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*8.0",
+        "k": 8.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "tag": "unrestricted",
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6
+      }
+    },
+    {
+      "run": {
+        "tag": "unrestricted",
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6
+      }
+    },
+    {
+      "server": {
+        "arm": "draft139674",
+        "cores": 0,
+        "env": {
+          "DOTNET_ThreadPool_RunNext": "1",
+          "DOTNET_ThreadPool_DeferWorkerRequests": "1"
+        }
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26,
+        "tol": 0.03
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*0.25",
+        "k": 0.25,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*0.5",
+        "k": 0.5,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*1.0",
+        "k": 1.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*2.0",
+        "k": 2.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*4.0",
+        "k": 4.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*8.0",
+        "k": 8.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "tag": "unrestricted",
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6
+      }
+    },
+    {
+      "run": {
+        "tag": "unrestricted",
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6
+      }
+    },
+    {
+      "server": {
+        "arm": "stock",
+        "cores": 0,
+        "env": {}
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26,
+        "tol": 0.03
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*0.25",
+        "k": 0.25,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*0.5",
+        "k": 0.5,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*1.0",
+        "k": 1.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*2.0",
+        "k": 2.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*4.0",
+        "k": 4.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*8.0",
+        "k": 8.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "tag": "unrestricted",
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6
+      }
+    },
+    {
+      "run": {
+        "tag": "unrestricted",
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6
+      }
+    },
+    {
+      "server": {
+        "arm": "stock",
+        "cores": 0,
+        "env": {
+          "DOTNET_ThreadPool_UnfairSemaphoreSpinLimit": "0"
+        }
+      }
+    },
+    {
+      "warm": {
+        "lanes": 128,
+        "seconds": 4,
+        "min": 5,
+        "max": 26,
+        "tol": 0.03
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*0.25",
+        "k": 0.25,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*0.5",
+        "k": 0.5,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*1.0",
+        "k": 1.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*2.0",
+        "k": 2.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*4.0",
+        "k": 4.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "mode": "queued",
+        "lanes": 256,
+        "seconds": 8,
+        "rate": "R1*8.0",
+        "k": 8.0,
+        "limit": "CAP",
+        "tag": "ladder0"
+      }
+    },
+    {
+      "run": {
+        "tag": "unrestricted",
+        "mode": "capacity",
+        "lanes": 128,
+        "seconds": 6
+      }
+    },
+    {
+      "run": {
+        "tag": "unrestricted",
+        "mode": "capacity",
+        "lanes": 512,
+        "seconds": 6
+      }
+    }
+  ],
+  "keep": true,
+  "audit_client": true,
+  "budget_s": 1020
+}

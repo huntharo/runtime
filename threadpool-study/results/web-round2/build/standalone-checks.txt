@@ -1,0 +1,20 @@
+defer5base System.Threading.Channels.Tests rc=0 Total: 1597, Errors: 0, Failed: 0, Skipped: 2
+defer5base System.Collections.Concurrent.Tests rc=0 Total: 2468, Errors: 0, Failed: 0, Skipped: 0
+defer5base System.Threading.Tasks.Tests rc=0 Total: 998, Errors: 0, Failed: 0, Skipped: 8
+defer5base System.Threading.Tests rc=0 Total: 758, Errors: 0, Failed: 0, Skipped: 17
+defer5base System.Threading.ThreadPool.Tests rc=1 Total: 75, Errors: 0, Failed: 1, Skipped: 2
+Failure in System.Threading.ThreadPool.Tests
+WorkItemsAreNotStarvedByWorkItemsThatKeepQueuingWorkItemsTest(processorCount: 36)
+
+requested=default	processors=1 effective=0 completed=40000 blockingWait=passed
+requested=default	processors=2 effective=2 completed=40000 blockingWait=passed
+requested=default	processors=16 effective=2 completed=40000 blockingWait=passed
+requested=0	processors=1 effective=0 completed=40000 blockingWait=passed
+requested=0	processors=2 effective=0 completed=40000 blockingWait=passed
+requested=0	processors=16 effective=0 completed=40000 blockingWait=passed
+requested=1	processors=1 effective=1 completed=40000 blockingWait=passed
+requested=1	processors=2 effective=1 completed=40000 blockingWait=passed
+requested=1	processors=16 effective=1 completed=40000 blockingWait=passed
+requested=2	processors=1 effective=2 completed=40000 blockingWait=passed
+requested=2	processors=2 effective=2 completed=40000 blockingWait=passed
+requested=2	processors=16 effective=2 completed=40000 blockingWait=passed

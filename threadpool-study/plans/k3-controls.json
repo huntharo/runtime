@@ -1,0 +1,24 @@
+{
+ "dll": "/tmp/threadpool-study/bench-out/tpbench.dll",
+ "timeout": 40,
+ "arms": {
+  "stock": {
+   "host": "/tmp/threadpool-study/arms/stock/dotnet"
+  },
+  "standalone": {
+   "host": "/tmp/threadpool-study/arms/pws/dotnet"
+  },
+  "with-pr": {
+   "host": "/tmp/threadpool-study/arms/pw2/dotnet"
+  }
+ },
+ "cases": {
+  "k-rate-3k": "scen=rate rate=3000 ops=1200 work=300 warm=200",
+  "k-rate-30k-b4": "scen=rate rate=30000 burst=4 ops=9000 work=300 warm=2000",
+  "k-rate-90k": "scen=rate rate=90000 ops=27000 work=300 warm=6000",
+  "k-mixed-6cpu-12blk": "scen=mixed rate=2000 ops=800 work=400 warm=60 cpu=6 block=12",
+  "k-mixed-cpu18": "scen=mixed rate=2000 ops=800 work=400 warm=60 cpu=18 block=0",
+  "k-mixed-block24": "scen=mixed rate=2000 ops=800 work=400 warm=60 cpu=2 block=24",
+  "k-idle": "scen=idle ops=400 warm=10 warmms=1"
+ }
+}

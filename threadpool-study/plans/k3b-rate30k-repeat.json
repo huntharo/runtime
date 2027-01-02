@@ -1,0 +1,18 @@
+{
+ "dll": "/tmp/threadpool-study/bench-out/tpbench.dll",
+ "timeout": 40,
+ "arms": {
+  "stock": {
+   "host": "/tmp/threadpool-study/arms/stock/dotnet"
+  },
+  "standalone": {
+   "host": "/tmp/threadpool-study/arms/pws/dotnet"
+  },
+  "with-pr": {
+   "host": "/tmp/threadpool-study/arms/pw2/dotnet"
+  }
+ },
+ "cases": {
+  "k-rate-30k-b4": "scen=rate rate=30000 burst=4 ops=9000 work=300 warm=2000"
+ }
+}

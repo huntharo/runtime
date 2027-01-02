@@ -1,0 +1,12 @@
+scen=chain c=8 work=50 ops=600000 workers=4 sample=1 | tput 10694830 cpus 3.90 running 5.0
+   per op: items=1.000 global=1.000 spin_us=0.001 disp_us=0.434 ensurecall=1.000 dq_ok=1.000 dq_caslost=0.517 dq_wait_slot_unfilled=0.001 dq_calls=1.000
+   spurious dispatch 33%  spins ending in park 17%  spin time/(spin+dispatch) 0%
+scen=chain c=8 work=50 ops=600000 workers=18 sample=1 | tput 5298134 cpus 16.10 running 18.5
+   per op: signal=0.002 spinstart=0.002 spinclaim=0.002 disp_regular=0.002 disp_spurious=0.001 items=1.000 global=1.000 spin_us=0.013 disp_us=4.571 reqfirst=0.002 ensurecall=1.002 newrequest=0.002 dq_ok=1.000 dq_caslost=8.255 dq_empty=0.002 dq_wait_slot_unfilled=0.049 dq_wait_stale_head=0.001 dq_lapped=0.037 dq_calls=1.002
+   spurious dispatch 29%  spins ending in park 5%  spin time/(spin+dispatch) 0%
+scen=chain c=8 work=50 ops=600000 workers=18 sample=1 | tput 5435802 cpus 17.17 running 18.5
+   per op: signal=0.002 spinstart=0.002 spinclaim=0.002 disp_regular=0.001 disp_spurious=0.001 items=1.000 global=1.000 spin_us=0.014 disp_us=4.486 reqfirst=0.001 ensurecall=1.001 newrequest=0.002 dq_ok=1.000 dq_caslost=8.193 dq_empty=0.002 dq_wait_slot_unfilled=0.027 dq_lapped=0.030 dq_calls=1.002
+   spurious dispatch 35%  spins ending in park 5%  spin time/(spin+dispatch) 0%
+scen=chain c=8 work=2500 ops=60000 workers=18 sample=1 | tput 1625961 cpus 12.31 running 13.7
+   per op: signal=0.318 fastclaim=0.053 spinstart=0.265 spinclaim=0.259 spinout=0.006 park=0.025 wake=0.025 wakenosignal=0.020 disp_regular=0.122 disp_spurious=0.196 items=1.000 global=1.000 spin_us=1.923 disp_us=4.893 reqfirst=0.122 ensurecall=1.122 newrequest=0.318 dq_ok=1.000 dq_caslost=0.786 dq_empty=0.318 dq_wait_slot_unfilled=0.052 dq_lapped=0.002 dq_calls=1.318
+   spurious dispatch 62%  spins ending in park 2%  spin time/(spin+dispatch) 28%

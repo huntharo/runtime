@@ -1,0 +1,23 @@
+{
+ "dll": "/tmp/threadpool-study/bench-out/tpbench.dll",
+ "timeout": 30,
+ "arms": {
+  "stock": {
+   "host": "/tmp/threadpool-study/arms/stock/dotnet"
+  },
+  "fix": {
+   "host": "/tmp/threadpool-study/arms/fix/dotnet"
+  }
+ },
+ "cases": {
+  "h-chain-c16-0.3us": "scen=chain c=16 work=200 ops=400000",
+  "h-chain-c32-1us": "scen=chain c=32 work=600 ops=300000",
+  "h-chain-c3": "scen=chain c=3 work=50 ops=300000",
+  "h-tcs-c32": "scen=chain hop=tcs c=32 work=100 ops=250000",
+  "h-pingpong-c16": "scen=pingpong c=16 work=50 ops=600000",
+  "h-io-c32-h2": "scen=io c=32 hops=2 work=200 ops=120000",
+  "h-io-c128": "scen=io c=128 hops=3 work=60 ops=200000",
+  "h-fanext-c64-1us": "scen=fan ext=1 c=64 work=600 ops=100000",
+  "h-fan-c128-5us": "scen=fan c=128 work=2500 ops=60000"
+ }
+}

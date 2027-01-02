@@ -1,0 +1,31 @@
+12 runs, 0 errors/stops, arms: stock+UnfairSemaphoreSpinLimit=0, pr138808+UnfairSemaphoreSpinLimit=0
+runs with a wrong or failed reply: 0; network allowance exceeded in: 0; max load generator CPUs: 3.143; max steal: 0.0
+  R1 = 19034
+  CAP = 174225
+  warm stock+UnfairSemaphoreSpinLimit=0 cores=0  passes [68763, 184953, 184406, 181954, 183302]
+  warm pr138808+UnfairSemaphoreSpinLimit=0 cores=0  passes [64814, 181133, 184543, 180168, 180741]
+  warm stock+PerfMapEnabled=1 cores=0  passes [55552, 174298, 178676, 178984, 182018]
+  warm pr138808+PerfMapEnabled=1 cores=0  passes [50578, 189116, 191068, 194521, 189716]
+
+Closed loop: requests/s (CPUs used by the service; whole-system busy CPUs), best lane count per cell
+  default  | stock+UnfairSemaphoreSpinLimit=0:   204196 (13.40; 13.37) L512 | pr138808+UnfairSemaphoreSpinLimit=0:   202846 (13.31; 13.21) L512 | pr138808+UnfairSemaphoreSpinLimit=0/stock+UnfairSemaphoreSpinLimit=0 0.993
+  by lane count:
+     0 stock+UnfairSemaphoreSpinLimit=0 L512: 204196 p99 5.2ms
+     0 pr138808+UnfairSemaphoreSpinLimit=0 L512: 202846 p99 5.2ms
+
+Fixed arrival rate on defaults: CPUs used by the service / whole system, CPU microseconds per request, p50 / p99 / p99.9 latency (ms)
+  0.25 x R1 = 4758/s
+    stock+UnfairSemaphoreSpinLimit=0 ladder-spin0   0.47 /   0.45 CPUs    99.0 us/req     0.28 /    0.33 /    0.88  switches/s   25967  threads 76
+    pr138808+UnfairSemaphoreSpinLimit=0 ladder-spin0   0.45 /   0.43 CPUs    94.8 us/req     0.28 /    0.33 /    1.09  switches/s   21765  threads 76
+  1 x R1 = 19034/s
+    stock+UnfairSemaphoreSpinLimit=0 ladder-spin0   1.63 /   1.60 CPUs    85.8 us/req     0.26 /    0.55 /    0.77  switches/s   78068  threads 68
+    pr138808+UnfairSemaphoreSpinLimit=0 ladder-spin0   1.61 /   1.56 CPUs    84.9 us/req     0.26 /    0.59 /    0.79  switches/s   81697  threads 73
+  2 x R1 = 38068/s
+    stock+UnfairSemaphoreSpinLimit=0 ladder-spin0   2.99 /   2.98 CPUs    78.5 us/req     0.27 /    0.76 /    1.02  switches/s  122499  threads 62
+    pr138808+UnfairSemaphoreSpinLimit=0 ladder-spin0   3.01 /   2.98 CPUs    79.0 us/req     0.27 /    0.97 /    1.13  switches/s  120866  threads 60
+  4 x R1 = 76136/s
+    stock+UnfairSemaphoreSpinLimit=0 ladder-spin0   5.38 /   5.37 CPUs    70.6 us/req     0.28 /    0.92 /    1.61  switches/s  145978  threads 64
+    pr138808+UnfairSemaphoreSpinLimit=0 ladder-spin0   5.50 /   5.53 CPUs    72.2 us/req     0.28 /    0.90 /    2.16  switches/s  150009  threads 61
+  8 x R1 = 152272/s
+    stock+UnfairSemaphoreSpinLimit=0 ladder-spin0  10.18 /  10.00 CPUs    66.9 us/req     0.46 /    3.49 /    8.29  switches/s   75072  threads 64
+    pr138808+UnfairSemaphoreSpinLimit=0 ladder-spin0  10.24 /  10.00 CPUs    67.2 us/req     0.44 /    2.70 /    7.55  switches/s   74909  threads 63

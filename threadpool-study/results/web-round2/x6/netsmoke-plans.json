@@ -1,0 +1,15 @@
+[
+  {
+    "record": 2048,
+    "sha256": "509a897aab807470249d3f4309e4d4b944e1d30c6638b1a67e707f469f6216f3",
+    "mode": "queued",
+    "lanes": 256,
+    "rate": 4000,
+    "seconds": 2,
+    "warmup_ms": 1000,
+    "burst": 1,
+    "deadline_us": 5000,
+    "workers": 12,
+    "seed": 20261229
+  }
+]

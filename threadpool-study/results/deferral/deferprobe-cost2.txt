@@ -1,0 +1,120 @@
+== stock
+procs=18 minWorkers=18 corelib=186bf116-d1e6-4a40-abf4-c205a065df32 deferral=default
+chains=8  links=20000 work=1us local=False wall=41ms cpu=652ms cpus=15.99 items/s=3926894
+chains=1  links=400000 work=1us local=False wall=652ms cpu=5226ms cpus=8.01 items/s=613248
+chains=2  links=400000 work=1us local=False wall=675ms cpu=5850ms cpus=8.67 items/s=1185493
+chains=4  links=400000 work=1us local=False wall=731ms cpu=8325ms cpus=11.39 items/s=2188905
+chains=8  links=400000 work=1us local=False wall=800ms cpu=11569ms cpus=14.46 items/s=4000447
+chains=16 links=400000 work=1us local=False wall=1207ms cpu=19043ms cpus=15.77 items/s=5300308
+chains=1  links=400000 work=1us local=True  wall=561ms cpu=3742ms cpus=6.67 items/s=713021
+chains=2  links=400000 work=1us local=True  wall=552ms cpu=4921ms cpus=8.91 items/s=1448356
+chains=4  links=400000 work=1us local=True  wall=534ms cpu=5943ms cpus=11.12 items/s=2993717
+chains=8  links=400000 work=1us local=True  wall=544ms cpu=8344ms cpus=15.34 items/s=5882552
+chains=16 links=400000 work=1us local=True  wall=506ms cpu=7626ms cpus=15.08 items/s=12651627
+chains=1  links=100000 work=20us local=False wall=2091ms cpu=4437ms cpus=2.12 items/s=47813
+chains=4  links=100000 work=20us local=False wall=2073ms cpu=10821ms cpus=5.22 items/s=192933
+fork-join rounds=20000 work=10us each: wall=225ms cpu=735ms per round=11us (serial would be 20us)
+fork-join rounds=20000 work=25us each: wall=526ms cpu=1631ms per round=26us (serial would be 50us)
+fork-join rounds=20000 work=50us each: wall=1025ms cpu=2888ms per round=51us (serial would be 100us)
+fork-join rounds=10000 work=100us each: wall=1017ms cpu=2454ms per round=102us (serial would be 200us)
+fork-join rounds=10000 work=200us each: wall=2021ms cpu=4467ms per round=202us (serial would be 400us)
+fork-join rounds=2000 work=2000us each: wall=4006ms cpu=8083ms per round=2003us (serial would be 4000us)
+burst items=20000 work=20us: wall=25.1ms cpu=409ms (one worker would take 400ms, 18 workers 22.2ms)
+burst items=20000 work=20us: wall=24.7ms cpu=407ms (one worker would take 400ms, 18 workers 22.2ms)
+burst items=20000 work=20us: wall=25.2ms cpu=407ms (one worker would take 400ms, 18 workers 22.2ms)
+burst items=2000 work=200us: wall=24.5ms cpu=386ms (one worker would take 400ms, 18 workers 22.2ms)
+burst items=2000 work=200us: wall=24.2ms cpu=393ms (one worker would take 400ms, 18 workers 22.2ms)
+burst items=2000 work=200us: wall=24.4ms cpu=393ms (one worker would take 400ms, 18 workers 22.2ms)
+burst from a worker items=20000 work=20us: wall=25.4ms cpu=408ms
+burst from a worker items=20000 work=20us: wall=24.3ms cpu=360ms
+burst from a worker items=20000 work=20us: wall=25.0ms cpu=408ms
+== pr138808
+procs=18 minWorkers=18 corelib=5334f591-1265-42bb-b17d-1a6719e7c1cf deferral=default
+chains=8  links=20000 work=1us local=False wall=39ms cpu=364ms cpus=9.39 items/s=4132899
+chains=1  links=400000 work=1us local=False wall=582ms cpu=955ms cpus=1.64 items/s=687038
+chains=2  links=400000 work=1us local=False wall=554ms cpu=1471ms cpus=2.66 items/s=1444591
+chains=4  links=400000 work=1us local=False wall=556ms cpu=2615ms cpus=4.70 items/s=2877206
+chains=8  links=400000 work=1us local=False wall=769ms cpu=7577ms cpus=9.85 items/s=4160731
+chains=16 links=400000 work=1us local=False wall=1158ms cpu=18015ms cpus=15.56 items/s=5528128
+chains=1  links=400000 work=1us local=True  wall=537ms cpu=891ms cpus=1.66 items/s=744345
+chains=2  links=400000 work=1us local=True  wall=479ms cpu=1302ms cpus=2.72 items/s=1670309
+chains=4  links=400000 work=1us local=True  wall=456ms cpu=2157ms cpus=4.73 items/s=3511019
+chains=8  links=400000 work=1us local=True  wall=478ms cpu=3981ms cpus=8.33 items/s=6696418
+chains=16 links=400000 work=1us local=True  wall=487ms cpu=7173ms cpus=14.73 items/s=13142272
+chains=1  links=100000 work=20us local=False wall=2081ms cpu=2334ms cpus=1.12 items/s=48050
+chains=4  links=100000 work=20us local=False wall=2073ms cpu=8607ms cpus=4.15 items/s=192965
+fork-join rounds=20000 work=10us each: wall=232ms cpu=513ms per round=12us (serial would be 20us)
+fork-join rounds=20000 work=25us each: wall=530ms cpu=1107ms per round=27us (serial would be 50us)
+fork-join rounds=20000 work=50us each: wall=1035ms cpu=2118ms per round=52us (serial would be 100us)
+fork-join rounds=10000 work=100us each: wall=1022ms cpu=2072ms per round=102us (serial would be 200us)
+fork-join rounds=10000 work=200us each: wall=2027ms cpu=4077ms per round=203us (serial would be 400us)
+fork-join rounds=2000 work=2000us each: wall=4006ms cpu=8016ms per round=2003us (serial would be 4000us)
+burst items=20000 work=20us: wall=25.9ms cpu=407ms (one worker would take 400ms, 18 workers 22.2ms)
+burst items=20000 work=20us: wall=27.2ms cpu=407ms (one worker would take 400ms, 18 workers 22.2ms)
+burst items=20000 work=20us: wall=25.4ms cpu=406ms (one worker would take 400ms, 18 workers 22.2ms)
+burst items=2000 work=200us: wall=23.9ms cpu=393ms (one worker would take 400ms, 18 workers 22.2ms)
+burst items=2000 work=200us: wall=24.3ms cpu=391ms (one worker would take 400ms, 18 workers 22.2ms)
+burst items=2000 work=200us: wall=24.7ms cpu=388ms (one worker would take 400ms, 18 workers 22.2ms)
+burst from a worker items=20000 work=20us: wall=24.4ms cpu=406ms
+burst from a worker items=20000 work=20us: wall=23.8ms cpu=407ms
+burst from a worker items=20000 work=20us: wall=24.1ms cpu=407ms
+== defer2base
+procs=18 minWorkers=18 corelib=a443009f-42f6-472d-8c54-3a88812f0aa3 deferral=default
+chains=8  links=20000 work=1us local=False wall=41ms cpu=322ms cpus=7.85 items/s=3894192
+chains=1  links=400000 work=1us local=False wall=440ms cpu=447ms cpus=1.02 items/s=908884
+chains=2  links=400000 work=1us local=False wall=528ms cpu=1062ms cpus=2.01 items/s=1516544
+chains=4  links=400000 work=1us local=False wall=552ms cpu=2199ms cpus=3.98 items/s=2899631
+chains=8  links=400000 work=1us local=False wall=802ms cpu=6387ms cpus=7.97 items/s=3992184
+chains=16 links=400000 work=1us local=False wall=1179ms cpu=18587ms cpus=15.77 items/s=5428966
+chains=1  links=400000 work=1us local=True  wall=423ms cpu=426ms cpus=1.01 items/s=946006
+chains=2  links=400000 work=1us local=True  wall=462ms cpu=926ms cpus=2.01 items/s=1732938
+chains=4  links=400000 work=1us local=True  wall=465ms cpu=1849ms cpus=3.98 items/s=3441156
+chains=8  links=400000 work=1us local=True  wall=562ms cpu=4452ms cpus=7.93 items/s=5698714
+chains=16 links=400000 work=1us local=True  wall=773ms cpu=11621ms cpus=15.04 items/s=8282581
+chains=1  links=100000 work=20us local=False wall=2008ms cpu=2015ms cpus=1.00 items/s=49798
+chains=4  links=100000 work=20us local=False wall=2035ms cpu=8136ms cpus=4.00 items/s=196540
+fork-join rounds=20000 work=10us each: wall=405ms cpu=422ms per round=20us (serial would be 20us)
+fork-join rounds=20000 work=25us each: wall=853ms cpu=1088ms per round=43us (serial would be 50us)
+fork-join rounds=20000 work=50us each: wall=1030ms cpu=2127ms per round=52us (serial would be 100us)
+fork-join rounds=10000 work=100us each: wall=1019ms cpu=2066ms per round=102us (serial would be 200us)
+fork-join rounds=10000 work=200us each: wall=2021ms cpu=4074ms per round=202us (serial would be 400us)
+fork-join rounds=2000 work=2000us each: wall=4006ms cpu=8016ms per round=2003us (serial would be 4000us)
+burst items=20000 work=20us: wall=24.3ms cpu=412ms (one worker would take 400ms, 18 workers 22.2ms)
+burst items=20000 work=20us: wall=23.4ms cpu=412ms (one worker would take 400ms, 18 workers 22.2ms)
+burst items=20000 work=20us: wall=25.2ms cpu=398ms (one worker would take 400ms, 18 workers 22.2ms)
+burst items=2000 work=200us: wall=24.3ms cpu=394ms (one worker would take 400ms, 18 workers 22.2ms)
+burst items=2000 work=200us: wall=24.2ms cpu=393ms (one worker would take 400ms, 18 workers 22.2ms)
+burst items=2000 work=200us: wall=24.0ms cpu=397ms (one worker would take 400ms, 18 workers 22.2ms)
+burst from a worker items=20000 work=20us: wall=25.3ms cpu=411ms
+burst from a worker items=20000 work=20us: wall=24.6ms cpu=411ms
+burst from a worker items=20000 work=20us: wall=25.0ms cpu=411ms
+== defer2
+procs=18 minWorkers=18 corelib=783b921c-237a-44ad-9126-eac58eb809c7 deferral=default
+chains=8  links=20000 work=1us local=False wall=41ms cpu=321ms cpus=7.90 items/s=3938417
+chains=1  links=400000 work=1us local=False wall=443ms cpu=448ms cpus=1.01 items/s=903890
+chains=2  links=400000 work=1us local=False wall=525ms cpu=1053ms cpus=2.01 items/s=1524905
+chains=4  links=400000 work=1us local=False wall=564ms cpu=2237ms cpus=3.97 items/s=2838716
+chains=8  links=400000 work=1us local=False wall=814ms cpu=6128ms cpus=7.52 items/s=3929081
+chains=16 links=400000 work=1us local=False wall=1204ms cpu=17585ms cpus=14.61 items/s=5317811
+chains=1  links=400000 work=1us local=True  wall=422ms cpu=426ms cpus=1.01 items/s=946918
+chains=2  links=400000 work=1us local=True  wall=461ms cpu=924ms cpus=2.00 items/s=1734702
+chains=4  links=400000 work=1us local=True  wall=471ms cpu=1863ms cpus=3.95 items/s=3397148
+chains=8  links=400000 work=1us local=True  wall=561ms cpu=4397ms cpus=7.84 items/s=5705920
+chains=16 links=400000 work=1us local=True  wall=808ms cpu=12739ms cpus=15.76 items/s=7917073
+chains=1  links=100000 work=20us local=False wall=2008ms cpu=2014ms cpus=1.00 items/s=49807
+chains=4  links=100000 work=20us local=False wall=2038ms cpu=8141ms cpus=4.00 items/s=196289
+fork-join rounds=20000 work=10us each: wall=405ms cpu=414ms per round=20us (serial would be 20us)
+fork-join rounds=20000 work=25us each: wall=586ms cpu=1100ms per round=29us (serial would be 50us)
+fork-join rounds=20000 work=50us each: wall=1034ms cpu=2118ms per round=52us (serial would be 100us)
+fork-join rounds=10000 work=100us each: wall=1021ms cpu=2067ms per round=102us (serial would be 200us)
+fork-join rounds=10000 work=200us each: wall=2022ms cpu=4071ms per round=202us (serial would be 400us)
+fork-join rounds=2000 work=2000us each: wall=4012ms cpu=8015ms per round=2006us (serial would be 4000us)
+burst items=20000 work=20us: wall=25.5ms cpu=411ms (one worker would take 400ms, 18 workers 22.2ms)
+burst items=20000 work=20us: wall=24.9ms cpu=410ms (one worker would take 400ms, 18 workers 22.2ms)
+burst items=20000 work=20us: wall=24.9ms cpu=410ms (one worker would take 400ms, 18 workers 22.2ms)
+burst items=2000 work=200us: wall=24.1ms cpu=397ms (one worker would take 400ms, 18 workers 22.2ms)
+burst items=2000 work=200us: wall=24.1ms cpu=396ms (one worker would take 400ms, 18 workers 22.2ms)
+burst items=2000 work=200us: wall=25.0ms cpu=392ms (one worker would take 400ms, 18 workers 22.2ms)
+burst from a worker items=20000 work=20us: wall=26.9ms cpu=410ms
+burst from a worker items=20000 work=20us: wall=25.8ms cpu=410ms
+burst from a worker items=20000 work=20us: wall=26.2ms cpu=409ms

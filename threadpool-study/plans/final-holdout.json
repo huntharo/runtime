@@ -1,0 +1,22 @@
+{
+ "dll": "/tmp/threadpool-study/bench-out/tpbench.dll",
+ "timeout": 30,
+ "arms": {
+  "stock": {
+   "host": "/tmp/threadpool-study/arms/stock/dotnet"
+  },
+  "fix": {
+   "host": "/tmp/threadpool-study/arms/fix2/dotnet"
+  }
+ },
+ "cases": {
+  "f-chain-c24-0.5us": "scen=chain c=24 work=300 ops=300000",
+  "f-chain-c12-3us": "scen=chain c=12 work=1500 ops=100000",
+  "f-tcs-c48": "scen=chain hop=tcs c=48 work=80 ops=250000",
+  "f-pingpong-c12": "scen=pingpong c=12 work=80 ops=500000",
+  "f-io-c48-h4": "scen=io c=48 hops=4 work=120 ops=100000",
+  "f-io-c16": "scen=io c=16 hops=3 work=150 ops=80000",
+  "f-fan-c96-3us": "scen=fan c=96 work=1500 ops=100000",
+  "f-rate-80k": "scen=rate rate=80000 ops=24000 work=300 warm=6000"
+ }
+}

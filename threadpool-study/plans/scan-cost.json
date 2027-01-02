@@ -1,0 +1,22 @@
+{
+ "dll": "/tmp/threadpool-study/bench-out/tpbench.dll",
+ "timeout": 30,
+ "arms": {
+  "stock": {
+   "host": "/tmp/threadpool-study/arms/stock/dotnet"
+  },
+  "fix": {
+   "host": "/tmp/threadpool-study/arms/fix/dotnet"
+  },
+  "fix2": {
+   "host": "/tmp/threadpool-study/arms/fix2/dotnet"
+  }
+ },
+ "cases": {
+  "pingpong-c16": "scen=pingpong c=16 work=50 ops=600000",
+  "pingpong-c8": "scen=pingpong c=8 work=50 ops=500000",
+  "rate-150k": "scen=rate rate=150000 ops=45000 work=300 warm=10000",
+  "rate-5k": "scen=rate rate=5000 ops=1500 work=300 warm=300",
+  "fanext-c64-1us": "scen=fan ext=1 c=64 work=600 ops=100000"
+ }
+}
