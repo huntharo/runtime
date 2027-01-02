@@ -81,7 +81,7 @@ namespace System.Threading
         private short _legacy_maxIOCompletionThreads;
         private int _numThreadsBeingKeptAlive;
 
-        [StructLayout(LayoutKind.Explicit, Size = Internal.PaddingHelpers.CACHE_LINE_SIZE * 6)]
+        [StructLayout(LayoutKind.Explicit, Size = Internal.PaddingHelpers.CACHE_LINE_SIZE * 7)]
         private struct CacheLineSeparated
         {
             // SAFETY: Overlaps no other field.
@@ -122,6 +122,17 @@ namespace System.Threading
             // SAFETY: Overlaps no other field.
             [FieldOffset(Internal.PaddingHelpers.CACHE_LINE_SIZE * 4 + sizeof(int))]
             public safe int gateThreadRunningState;
+
+            // The number of hot workers, the number of worker requests that were deferred to them and that none of them
+            // has taken over yet, and whether the watcher of deferred requests is running. See TryDeferWorkerRequest.
+            // SAFETY: Overlaps no other field.
+            [FieldOffset(Internal.PaddingHelpers.CACHE_LINE_SIZE * 6)]
+            public safe long deferralState;
+
+            // Stopwatch timestamp of a recent deferred worker request. The watcher keeps running while this is recent.
+            // SAFETY: Overlaps no other field.
+            [FieldOffset(Internal.PaddingHelpers.CACHE_LINE_SIZE * 6 + sizeof(long))]
+            public safe long deferralActivityTimestamp;
         }
 
         private long _currentSampleStartTime;
@@ -369,7 +380,17 @@ namespace System.Threading
                 AdjustMaxWorkersActive();
             }
 
-            return !WorkerThread.ShouldStopProcessingWorkNow(this);
+            if (WorkerThread.ShouldStopProcessingWorkNow(this))
+            {
+                return false;
+            }
+
+            if (s_workerRequestDeferral != WorkerRequestDeferralOff)
+            {
+                TrackWorkItemForDeferral();
+            }
+
+            return true;
         }
 
         internal void NotifyDispatchProgress(int currentTickCount)
@@ -486,12 +507,31 @@ namespace System.Threading
 
         internal void EnsureWorkerRequested()
         {
+            if (s_workerRequestDeferral != WorkerRequestDeferralOff && TryDeferWorkerRequest())
+            {
+                return;
+            }
+
+            RequestWorkerWithoutDeferral();
+        }
+
+        private void RequestWorkerWithoutDeferral()
+        {
             // Only one worker is requested at a time to mitigate Thundering Herd problem.
             if (_separated._hasOutstandingThreadRequest == 0 &&
                 Interlocked.Exchange(ref _separated._hasOutstandingThreadRequest, 1) == 0)
             {
                 WorkerThread.MaybeAddWorkingWorker(this);
                 GateThread.EnsureRunning(this);
+            }
+        }
+
+        internal void RequestWorkerForDispatch(bool missedSteal)
+        {
+            // A dispatching worker may block on the next item. Never defer this request.
+            if (s_workerRequestDeferral == WorkerRequestDeferralOff || missedSteal || ThreadPool.s_workQueue.HasWorkItems())
+            {
+                RequestWorkerWithoutDeferral();
             }
         }
 

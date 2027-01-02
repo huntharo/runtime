@@ -77,6 +77,11 @@ namespace System.Threading
             PortableThreadPool.ThreadPoolInstance.EnsureWorkerRequested();
         }
 
+        internal static void RequestWorkerForDispatch(bool missedSteal)
+        {
+            PortableThreadPool.ThreadPoolInstance.RequestWorkerForDispatch(missedSteal);
+        }
+
         internal static void ReportThreadStatus(bool isWorking)
         {
             PortableThreadPool.ThreadPoolInstance.ReportThreadStatus(isWorking);

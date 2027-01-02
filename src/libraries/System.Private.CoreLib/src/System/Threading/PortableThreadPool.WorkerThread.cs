@@ -154,7 +154,17 @@ namespace System.Threading
                     {
                         // We took the request, now we must Dispatch some work items.
                         threadPoolInstance.NotifyDispatchProgress(Environment.TickCount);
-                        switch (ThreadPoolWorkQueue.Dispatch())
+                        WorkerDeferralState? deferralState =
+                            s_workerRequestDeferral != WorkerRequestDeferralOff
+                                ? threadPoolInstance.StartDispatchForDeferral()
+                                : null;
+                        ThreadPoolWorkQueue.DispatchResult result = ThreadPoolWorkQueue.Dispatch();
+                        if (deferralState is not null && deferralState.isHot)
+                        {
+                            threadPoolInstance.LeaveHot(deferralState);
+                        }
+
+                        switch (result)
                         {
                             case ThreadPoolWorkQueue.DispatchResult.Spurious:
                                 // We were invited but found no work. This is counterproductive. We may want to park.
@@ -186,6 +196,15 @@ namespace System.Threading
                     // back for another try to clear the thread request and do Dispatch - without consuming a signal.
                     // See `TryIncrementProcessingWork` for details about Saturated state.
                 } while (!TryRemoveWorkingWorker(threadPoolInstance, out numProcessingWork));
+
+                // When just one worker remains, let the next idle worker spin as usual. The producer
+                // may need help before it returns to the queue. With more workers, skip spinning
+                // if the next external request can be covered without signaling the semaphore.
+                if (s_workerRequestDeferral == WorkerRequestDeferralForAll &&
+                    numProcessingWork > 1 && threadPoolInstance.CanDeferNextExternalRequest())
+                {
+                    return true;
+                }
 
                 // Parking right away after a spurious dispatch is only worthwhile while other workers remain
                 // processing work and can take the next request. When few workers are left, the next request is

@@ -31,6 +31,11 @@ namespace System.Threading
 
         public bool NotifyThreadBlocked()
         {
+            if (s_workerRequestDeferral != WorkerRequestDeferralOff)
+            {
+                NotifyThreadBlockedForDeferral();
+            }
+
             if (!BlockingConfig.IsCooperativeBlockingEnabled || !Thread.CurrentThread.IsThreadPoolThread)
             {
                 return false;
