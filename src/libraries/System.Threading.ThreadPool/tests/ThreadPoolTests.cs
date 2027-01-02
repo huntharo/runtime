@@ -1518,6 +1518,97 @@ namespace System.Threading.ThreadPools.Tests
             }).Dispose();
         }
 
+        [ConditionalTheory(typeof(ThreadPoolTests), nameof(IsThreadingAndRemoteExecutorSupported), nameof(UsePortableThreadPool))]
+        [InlineData(0)]
+        [InlineData(2)]
+        [InlineData(4)]
+        [InlineData(36)] // more than 32 processors, groups of worker threads share a queue in addition to the global queue
+        public static void WorkItemsAreNotStarvedByWorkItemsThatKeepQueuingWorkItemsTest(int processorCount)
+        {
+            var options = new RemoteInvokeOptions();
+            if (processorCount != 0)
+            {
+                options.StartInfo.EnvironmentVariables["DOTNET_PROCESSOR_COUNT"] = processorCount.ToString();
+            }
+
+            RemoteExecutor.Invoke(() =>
+            {
+                // Queue enough work items that queue themselves again to keep all of the global queues from becoming empty
+                bool stop = false;
+                var chains = new Task[Environment.ProcessorCount * 4];
+                for (int i = 0; i < chains.Length; i++)
+                {
+                    chains[i] = Task.Run(async () =>
+                    {
+                        while (!Volatile.Read(ref stop))
+                        {
+                            await Task.Yield();
+                        }
+                    });
+                }
+
+                for (int i = 0; i < 20; i++)
+                {
+                    // Queued by a thread that is not a thread pool thread
+                    using var started = new ManualResetEvent(false);
+                    ThreadPool.UnsafeQueueUserWorkItem(_ => started.Set(), null);
+                    started.CheckedWait();
+
+                    // Queued by a worker thread that then blocks until the work item has run
+                    using var completed = new ManualResetEvent(false);
+                    ThreadPool.UnsafeQueueUserWorkItem(_ =>
+                    {
+                        using var dependencyCompleted = new ManualResetEvent(false);
+                        ThreadPool.UnsafeQueueUserWorkItem(_ => dependencyCompleted.Set(), null);
+                        dependencyCompleted.CheckedWait();
+                        completed.Set();
+                    }, null);
+                    completed.CheckedWait();
+                }
+
+                Volatile.Write(ref stop, true);
+                Assert.True(Task.WaitAll(chains, UnexpectedTimeoutMilliseconds));
+            }, options).Dispose();
+        }
+
+        [ConditionalFact(typeof(ThreadPoolTests), nameof(IsThreadingAndRemoteExecutorSupported), nameof(UsePortableThreadPool))]
+        public static void WorkItemQueuedByWorkerThatThenBlocksOrKeepsRunningIsRunByAnotherWorkerTest()
+        {
+            RemoteExecutor.Invoke(() =>
+            {
+                for (int i = 0; i < 2000; i++)
+                {
+                    // The work item is the only one in the queue of the worker thread that queues it, and that thread does not
+                    // get back to it, first because it blocks and then because it keeps running
+                    using var blockedCompleted = new ManualResetEvent(false);
+                    ThreadPool.UnsafeQueueUserWorkItem(_ =>
+                    {
+                        using var queuedRan = new ManualResetEvent(false);
+                        ThreadPool.UnsafeQueueUserWorkItem(_ => queuedRan.Set(), null);
+                        queuedRan.CheckedWait();
+                        blockedCompleted.Set();
+                    }, null);
+                    blockedCompleted.CheckedWait();
+
+                    using var runningCompleted = new ManualResetEvent(false);
+                    ThreadPool.UnsafeQueueUserWorkItem(_ =>
+                    {
+                        int queuedRan = 0;
+                        ThreadPool.UnsafeQueueUserWorkItem(_ => Volatile.Write(ref queuedRan, 1), null);
+                        var sw = Stopwatch.StartNew();
+                        while (Volatile.Read(ref queuedRan) == 0)
+                        {
+                            Assert.True(sw.ElapsedMilliseconds < UnexpectedTimeoutMilliseconds);
+                            Thread.SpinWait(1);
+                        }
+
+                        runningCompleted.Set();
+                    }, null);
+                    runningCompleted.CheckedWait();
+                }
+            }).Dispose();
+        }
+
         public static bool IsThreadingAndRemoteExecutorSupported =>
             PlatformDetection.IsMultithreadingSupported && RemoteExecutor.IsSupported;
 
